@@ -1,0 +1,42 @@
+/* Reduced-parameter plot */
+.hero-art { --diagram-width: 395px; }
+.hero-art > svg { margin-block: 8px; }
+
+/* Independent 2009 papers */
+.teams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.teams a {
+  border-top: 2px solid #afc4ec;
+  text-decoration: none;
+  color: var(--ink);
+  padding-top: 15px;
+}
+.teams a:hover { border-color: var(--blue); color: var(--blue); }
+.teams a span { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.teams b { font-size: 16px; font-weight: 650; line-height: 1.4; }
+.teams i { font-style: normal; color: var(--blue); margin-left: 4px; }
+
+/* Keep each channel's parameters together as the pair of cards reflows. */
+.channel .params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 13px 0;
+  border-block: 1px solid #e3ecf6;
+  padding: 12px 0;
+}
+.math { white-space: nowrap; }
+
+@media (max-width: 1050px) {
+  .teams { gap: 14px; }
+  .teams b { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .teams { grid-template-columns: 1fr; gap: 16px; }
+  .teams a { padding-top: 10px; }
+  .teams a span { margin-top: 2px; }
+  .channel .params { column-gap: 15px; }
+}

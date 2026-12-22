@@ -1,0 +1,62 @@
+<section id="deployment" data-nav="When to code">
+  <div class="section-head">
+    <span class="section-number">01</span>
+    <div>
+      <h2>When is it worth sharing the work?</h2>
+      <p>A high-resolution image can push a single convolutional layer past a device’s memory limit or deadline. Splitting the layer across several devices helps with memory, but one slow device can still delay the entire result.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <article class="channel">
+        <span class="label">Local inference</span>
+        <h3>Check the budget first</h3>
+        <p>Can the device process the image directly, scan it in smaller windows, or use a lighter model? If one of these options meets the task requirements, keeping the work local avoids network transfers.</p>
+      </article>
+      <article class="channel">
+        <span class="label">Distributed inference</span>
+        <h3>Code selected layers</h3>
+        <p>For a layer that needs several workers, the key comparison is how much waiting the code saves versus how much time it takes to encode the work, send it, and decode the replies.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="recovery" data-nav="Recovery">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2>Which workers have to finish?</h2>
+      <p>With uncoded partitioning, a missing tile leaves a hole in the output. Flexible Coded Distributed Convolution Computing (FCDCC) mixes the tasks so that several different groups of workers can supply the information needed to reconstruct the same layer.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <div class="formula">
+        <span class="label">Partition the layer</span>
+        <p>We split the input into spatial tiles and keep the neighboring pixels each tile needs at its edges. We also split the filters by output channel. Each worker runs an ordinary real-valued convolution on its encoded inputs.</p>
+      </div>
+      <div class="formula dark">
+        <span class="label">Recovery threshold · ℓ = 2</span>
+        <span class="math"><math aria-label="delta equals k A times k B divided by four"><mi>δ</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>A</mi></msub><msub><mi>k</mi><mi>B</mi></msub></mrow><mn>4</mn></mfrac></math></span>
+        <p>For <i>k</i><sub>A</sub> spatial partitions and <i>k</i><sub>B</sub> output-channel partitions, any admissible set of δ workers suffices under the construction’s distinct-point and full-rank conditions.</p>
+      </div>
+    </div>
+    <details>
+      <summary>What makes a set of replies admissible?</summary>
+      <p>The code uses circulant and rotation matrix embeddings. The evaluation points must be distinct, and the decoding system for the returned workers must have full rank. This lets the coordinator solve for the original output blocks.</p>
+    </details>
+  </div>
+</section>
+<section id="experiments" data-nav="Measurements">
+  <div class="section-head">
+    <span class="section-number">03</span>
+    <div>
+      <h2>Does faster recovery preserve the prediction?</h2>
+      <p>Changing which workers return changes the numerical system used to decode the layer. We checked both the recovered values and the downstream predictions.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="callout">In the tested configurations, every admissible group of replies passed the numerical recovery check. The downstream predictions were preserved in the remote-sensing tests.</p>
+    <p class="explain">We also injected delays into workers on a Raspberry Pi cluster. Across those tests, the 95th-percentile latency ranged from <strong>1.50 to 5.25 seconds</strong> with uncoded partitioning and from <strong>0.24 to 0.43 seconds</strong> with FCDCC. The benefit depends on the delays and the cost of cooperation on the target hardware.</p>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<section id="partition" data-nav="Partitioning">
+  <div class="section-head">
+    <span class="section-number">01</span>
+    <div>
+      <h2>Where do we cut a convolution?</h2>
+      <p>Cut an image in half and a filter near the cut will need pixels from both halves. We start by choosing which output rows each strip should produce. That tells us exactly how much of the input to keep.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <div class="channel">
+        <span class="label">Input · spatial rows</span>
+        <h3>Share the boundary pixels</h3>
+        <p class="explain">In the figure, a 3 × 3 filter moves one pixel at a time without padding. Output rows 1–2 need input rows 1–4. Output rows 3–4 need input rows 3–6. The input strips overlap by two rows.</p>
+      </div>
+      <div class="channel">
+        <span class="label">Filters · output channels</span>
+        <h3>Keep each filter intact</h3>
+        <p class="explain">Each filter produces one output channel. Grouping whole filters lets us compute different channels independently. Pair one input strip with one filter group and we get a block of the output tensor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="recovery" data-nav="Recovery">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2>Five workers. Any four replies.</h2>
+      <p>Take four input strips and four filter groups. Their 16 pairings give 16 output blocks. If a worker alone held the only copy of a block, its delay would stall the layer.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>We use rotation matrices to mix the strips and the filter groups separately. Each worker receives two coded strips and two coded filter groups. It computes all four pairwise convolutions and sends the results back together.</p>
+    <p class="callout">The first four workers to reply supply enough information to recover all 16 blocks. It makes no difference which worker finishes last.</p>
+    <details>
+      <summary>How many replies does the decoder need?</summary>
+      <p>With even partition counts <span class="math">k<sub>A</sub></span> and <span class="math">k<sub>B</sub></span>, the paper’s rotation-based scheme has recovery threshold <span class="math">δ = k<sub>A</sub>k<sub>B</sub>/4</span>. Here <span class="math">δ = 4 × 4 / 4 = 4</span>. The code ensures that any four replies give an invertible system in exact arithmetic. See <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A</a>.</p>
+    </details>
+  </div>
+</section>
+<section id="stability" data-nav="Stability">
+  <div class="section-head">
+    <span class="section-number">03</span>
+    <div>
+      <h2>What happens when the arithmetic rounds?</h2>
+      <p>Even an invertible system can magnify small rounding errors. The condition number measures how sensitive the decoder can be to those errors.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>We tested the fourth convolutional layer of VGGNet in five configurations, ranging from 5 to 60 workers. Among the methods compared, our rotation-based scheme gave the lowest mean squared error and the lowest decoding condition number in all five tests.</p>
+    <p class="explain"><a href="https://arxiv.org/pdf/2411.01579v3#page=13">Figures 3 and 4</a> report the measurements. The recovery threshold follows from the code construction.</p>
+  </div>
+</section>

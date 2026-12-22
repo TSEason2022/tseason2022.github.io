@@ -1,0 +1,20 @@
+<article class="publication-card" id="@ANCHOR@" aria-labelledby="title-@SLUG@">
+  <h4 class="paper-title" id="title-@SLUG@"><a class="title-link" href="@PATH@">@HEADING@</a></h4>
+  <div class="authors-section">
+    <p class="authors-list">@BYLINE@</p>
+    <div class="publication-meta">@META@</div>
+    @DOI@
+  </div>
+  <p class="paper-question">@QUESTION@</p>
+  <div class="highlights">
+    @INTRO@
+    <p><strong>@ANSWER@</strong> @SUMMARY@</p>
+  </div>
+  <div class="action-buttons" aria-label="Resources for @SHORT@">
+    <a href="@PATH@" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
+    @RESOURCES@
+    <button type="button" class="btn citation-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 16H3V3h12v1"/></svg>Cite</button>
+    <button type="button" class="btn share-btn" aria-label="Share @SHORT@"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2"/></svg>Share</button>
+  </div>
+  <template class="entry">@BIBTEX@</template>
+</article>

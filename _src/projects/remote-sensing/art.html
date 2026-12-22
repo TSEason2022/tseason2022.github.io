@@ -1,0 +1,40 @@
+<div class="art-top"><strong>95th-percentile latency</strong><span>Raspberry Pi</span></div>
+<svg viewBox="0 0 420 306" role="img" aria-labelledby="rs-latency-title rs-latency-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="rs-latency-title">Latency under injected worker delays</title>
+  <desc id="rs-latency-desc">On a shared linear scale from zero to six seconds, reported 95th-percentile latencies ranged from 1.50 to 5.25 seconds for uncoded partitioning and from 0.24 to 0.43 seconds for FCDCC.</desc>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" fill="#203a5d">
+    <g fill="#fff" stroke="#cbd9ea">
+      <rect x="11" y="12" width="398" height="94" rx="11"/>
+      <rect x="11" y="121" width="398" height="94" rx="11"/>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="30" y="46">Uncoded</text>
+      <text x="30" y="155">FCDCC</text>
+    </g>
+    <g text-anchor="end" font-size="22" font-weight="650" style="font-variant-numeric:tabular-nums">
+      <text x="390" y="47" fill="#2454d5">1.50–5.25 s</text>
+      <text x="390" y="156" fill="#146c61">0.24–0.43 s</text>
+    </g>
+    <!-- The same 60 SVG units represent one second in both rows. -->
+    <path d="M30 76H390 M30 185H390" fill="none" stroke="#d2deed" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#9badc6" stroke-width="1.3" fill="none">
+      <path d="M30 70v12 M90 70v12 M150 70v12 M210 70v12 M270 70v12 M330 70v12 M390 70v12"/>
+      <path d="M30 179v12 M90 179v12 M150 179v12 M210 179v12 M270 179v12 M330 179v12 M390 179v12"/>
+      <path d="M30 230H390 M30 230v6 M90 230v6 M150 230v6 M210 230v6 M270 230v6 M330 230v6 M390 230v6"/>
+    </g>
+    <g stroke="#2454d5">
+      <path d="M120 76H345" stroke-width="7"/>
+      <path d="M120 65v22 M345 65v22" stroke-width="3"/>
+    </g>
+    <g stroke="#146c61">
+      <path d="M44.4 185H55.8" stroke-width="7"/>
+      <path d="M44.4 174v22 M55.8 174v22" stroke-width="3"/>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#425978">
+      <text x="30" y="256">0</text><text x="90" y="256">1</text><text x="150" y="256">2</text>
+      <text x="210" y="256">3</text><text x="270" y="256">4</text><text x="330" y="256">5</text><text x="390" y="256">6</text>
+      <text x="210" y="287">Time in seconds</text>
+    </g>
+  </g>
+</svg>
+<figcaption>Each line spans the reported 95th-percentile latencies across tests with injected worker delays. Both use the same time scale.</figcaption>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7eef8">
+  <title>@SHORT@ · Shuo Tan</title>
+  <meta name="description" content="@DESCRIPTION@">
+  <link rel="canonical" href="@CANONICAL@">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="@TITLE@">
+  <meta property="og:description" content="@DESCRIPTION@">
+  <meta property="og:url" content="@CANONICAL@">
+  @METATAGS@
+  <script type="application/ld+json">
+    @SCHEMA@
+  </script>
+  <link rel="stylesheet" href="/assets/projects.css">
+  <script defer src="/assets/site.js"></script>
+  @LOCAL@
+</head>
+<body data-project="@SLUG@">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/">Shuo Tan <span>/ Research</span></a>
+    <nav class="toplinks" aria-label="Site navigation">
+      <a href="/#publications">All publications</a>
+      <a href="@SOURCE_URL@" class="hide-small">@SOURCE_LABEL@ ↗</a>
+      <a href="#read">Cite</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">@EYEBROW@</p>
+        <h1>@HEADING@</h1>
+        <p class="lede"><strong>@QUESTION@</strong></p>
+        <p class="summary"><strong>@ANSWER@</strong> @SUMMARY@</p>
+        <p class="authors">@AUTHORS@</p>
+        <p class="affiliation">@NOTE@</p>
+        <div class="actions" aria-label="Project resources">
+          @ACTIONS@
+          <a class="button" href="#read">Cite</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        @ART@
+      </figure>
+    </div>
+    @TAKEAWAY@
+    <nav class="section-nav" aria-label="On this page">
+      @NAV@
+    </nav>
+    @SECTIONS@
+    <section id="read" aria-labelledby="read-title">
+      <div class="section-head">
+        <span class="section-number">@NUMBER@</span>
+        <div>
+          <h2 id="read-title">Read &amp; cite</h2>
+          <p>@REFERENCE@</p>
+        </div>
+      </div>
+      <div class="section-body reading-grid">
+        <ul class="reading-list">
+          @LINKS@
+        </ul>
+        <div class="citation">
+          <div class="citation-head">
+            <h3>BibTeX</h3>
+            <button class="button" id="copy-citation" type="button">Copy citation</button>
+          </div>
+          <pre id="bibtex">@BIBTEX@</pre>
+          <p id="citation-status" class="citation-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Shuo Tan · UC Irvine</span>
+    <nav class="footer-links" aria-label="More research">
+      <a href="/#@ANCHOR@">Back to publication</a>
+      <a href="@NEXT_PATH@">Next · @NEXT_SHORT@ →</a>
+      <a href="#main">Back to top ↑</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,370 @@
+/* The three-user upload–broadcast project. Site-wide styles live in projects.css. */
+
+/* Joint minima under the network figure */
+.art-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 14px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: #405984;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.art-bottom strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font: 22px var(--serif);
+  white-space: nowrap;
+}
+.takeaway, .model-grid, .equations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.3vw, 28px);
+}
+.takeaway {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.takeaway > div, .scope-note { display: flex; align-items: flex-start; gap: 12px; }
+.takeaway .num { flex: none; white-space: nowrap; color: var(--blue); font: 27px/1.2 var(--serif); }
+.takeaway p { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
+.takeaway strong, .case strong, .cost-stat strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* 01 · Observation, upload and broadcast */
+.model-step {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid #b8c7f0;
+  padding-top: 20px;
+}
+.model-step .step-label, .resource .resource-label {
+  font: 11px/1.55 var(--mono);
+  letter-spacing: .8px;
+  color: var(--blue);
+  margin: 0 0 12px;
+}
+.model-step h3, .blocklength h3, .joint-grid h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  letter-spacing: -.3px;
+}
+.model-step p, .joint-grid p, .resource p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.model-formula, .upload-list {
+  background: #f6f9ff;
+  border: 1px solid #dbe7f5;
+  border-radius: 12px;
+}
+.model-formula {
+  margin-top: auto;
+  padding: 12px 14px;
+  font: 17px/1.55 var(--serif);
+  color: var(--ink);
+}
+.scope-note { margin-top: 26px; font-size: 13px; }
+.scope-note strong { white-space: nowrap; }
+.scope-note p { margin: 0; }
+
+/* 02 · Budget region and linear blocklength */
+.result-grid, .joint-grid, .resources, .blocklength {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+.result-grid { align-items: start; }
+.evidence, .resource .evidence {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 15px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--teal);
+}
+.evidence::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.result-equation {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 12px;
+  padding: clamp(17px, 2.3vw, 28px);
+  margin-bottom: 21px;
+}
+.result-equation .math {
+  display: block;
+  color: inherit;
+  font-size: clamp(21px, 2.4vw, 26px);
+  line-height: 1.5;
+  white-space: normal;
+}
+.result-equation .small {
+  display: block;
+  color: #c8d8f0;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 11px;
+}
+.definition {
+  display: grid;
+  grid-template-columns: 33px 1fr;
+  gap: 11px;
+  margin: 15px 0;
+  font-size: 14px;
+}
+.definition .math { color: var(--blue); font-size: 20px; line-height: 1.4; }
+.demo, .resource, .region-plot {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #25416c08;
+}
+.region-plot { margin: 0; padding: 15px 18px; }
+.region-plot svg { display: block; width: 100%; height: auto; }
+.figure-caption, .theorem-ref, .joint-caption {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+.region-note { font-size: 13px; margin: 18px 0 0; }
+.blocklength {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  grid-template-columns: .72fr 1fr;
+}
+.blocklength p { font-size: 13px; margin: 0; }
+.cases { display: flex; gap: 20px; }
+.case { display: flex; align-items: center; gap: 12px; flex: 1; }
+.case .big { font: 42px var(--serif); color: var(--blue); }
+.case p { line-height: 1.55; }
+.theorem-ref, .joint-caption { margin-top: 20px; }
+
+/* 03 · Interactive two-instance binary example */
+.demo { overflow: hidden; }
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 25px;
+  background: #eff5ff;
+  border-bottom: 1px solid var(--line);
+}
+.demo-head h3 { font-size: 16px; line-height: 1.5; margin: 0 0 3px; }
+.demo-head p, .demo-instruction p, .cost-stat p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.demo-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.demo-controls button { background: var(--white); padding: 7px 11px; }
+.demo-body { padding: 25px; }
+.demo-input-row {
+  display: grid;
+  grid-template-columns: .8fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.demo h4 { color: var(--ink); margin: 0 0 8px; }
+.bit-table { border-collapse: separate; border-spacing: 7px 6px; width: 100%; table-layout: fixed; }
+.bit-table th { font: italic 17px var(--serif); text-align: center; color: var(--muted); }
+.bit-table .row-label { font: 12px var(--sans); text-align: left; width: 65px; white-space: nowrap; }
+.bit-table td { padding: 0; }
+.bit {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #c9d7e8;
+  border-radius: 6px;
+  background: #f4f7fb;
+  color: #435c7d;
+  font: 600 18px var(--mono);
+  cursor: pointer;
+}
+.bit[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.bit:hover { border-color: var(--blue); box-shadow: 0 0 0 2px #2454d515; }
+.bit:focus-visible { outline-offset: 2px; }
+.demo-flow {
+  display: grid;
+  grid-template-columns: 1fr 42px 1.1fr;
+  margin-bottom: 22px;
+}
+.upload-list, .broadcast-box { min-width: 0; padding: 19px; }
+.flow-label {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+.message, .decoded-line, .comparison {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.message + .message { margin-top: 9px; }
+.message .math { font-size: 15px; }
+.bit-value { font: 13px var(--mono); color: var(--blue); letter-spacing: 3px; white-space: nowrap; }
+.flow-arrow { display: grid; place-items: center; color: #6883b5; font-size: 25px; }
+.broadcast-box { background: #edf1ff; border: 1px solid #d8e0fc; border-radius: 12px; }
+.broadcast-bits {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(3, max-content minmax(0, 44px));
+  gap: clamp(4px, 1.2vw, 10px);
+  margin-bottom: 12px;
+}
+.broadcast-bit {
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 5px;
+  text-align: center;
+  font: 20px/44px var(--mono);
+}
+.bit-name { font: italic 15px var(--serif); color: #445d8c; }
+.broadcast-formula { font: 15px/1.85 var(--serif); color: #334b78; margin: 0; }
+.decoders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.decoder { border: 1px solid #dce5e4; border-radius: 10px; padding: 16px; }
+.decoder h4 { font-size: 14px; }
+.decoder p { font-size: 13px; margin: 0 0 5px; line-height: 1.6; }
+.decoded-line {
+  border-top: 1px solid #e4ebe9;
+  margin-top: 12px;
+  padding-top: 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--teal);
+}
+.decoded-line output { font: 15px var(--mono); letter-spacing: 3px; color: var(--ink); white-space: nowrap; }
+.demo-status { font-size: 13px; color: var(--teal); margin: 17px 0 0; min-height: 20px; }
+.demo-foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  background: #f6f9ff;
+}
+.cost-stat { display: flex; align-items: center; gap: 16px; padding: 20px 24px; }
+.cost-stat:first-child { border-right: 1px solid var(--line); }
+.cost-stat .fraction { flex: none; font: 25px var(--serif); color: var(--blue); white-space: nowrap; }
+.equations { margin-top: 18px; font: 16px/1.9 var(--serif); color: var(--ink); }
+.equations strong { display: block; color: var(--blue); font: 600 11px var(--sans); margin-bottom: 8px; }
+
+/* 04 · Comparison of separately and jointly designed codes */
+.joint-grid > div { display: flex; flex-direction: column; }
+.joint-grid .math { white-space: normal; }
+.comparison {
+  flex-wrap: wrap;
+  background: #eff4fb;
+  padding: 16px 18px;
+  margin-top: auto;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.comparison .math { font-size: 21px; white-space: nowrap; }
+.comparison.good { background: #e9f2ee; }
+.comparison.good .math { color: var(--teal); }
+
+/* 05 · Algorithm and formal proofs */
+.resources { gap: 22px; }
+.resource { display: flex; flex-direction: column; padding: clamp(18px, 2.3vw, 27px); }
+.resource .resource-main { flex: 1; }
+.resource h3 { font-size: 23px; font-weight: 600; letter-spacing: -.5px; line-height: 1.3; margin: 0 0 14px; }
+.resource ul { margin: 0 0 22px; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+.resource li { padding-left: 4px; margin-bottom: 7px; }
+.resource .small-link { display: inline-block; margin-top: 15px; font-size: 12px; }
+.resource .evidence { margin-bottom: 8px; }
+.resource .record { padding-top: 16px; border-top: 1px solid var(--line); margin: 12px 0 0; font-size: 12px; }
+.boundary { font-size: 13px; margin: 20px 0 0; padding-left: 14px; border-left: 2px solid #b7c7ec; }
+
+/* Compact diagrams and stack the demo in reading order on small screens. */
+@media (max-width: 1050px) {
+  .art-bottom { gap: 8px; font-size: 11px; }
+  .art-bottom strong { font-size: 20px; }
+  .blocklength { grid-template-columns: 1fr 1.2fr; }
+  .demo-flow { grid-template-columns: 1fr 34px 1.1fr; }
+  .cost-stat { gap: 12px; padding: 16px 18px; }
+}
+@media (max-width: 840px) {
+  .blocklength, .demo-input-row { grid-template-columns: 1fr; gap: 15px; }
+  .demo-head, .demo-body { padding: 19px; }
+  .demo-head { flex-wrap: wrap; gap: 12px; }
+  .decoder { padding: 12px; }
+  .upload-list, .broadcast-box { padding: 14px; }
+  .takeaway > div { gap: 8px; }
+  .takeaway .num { font-size: 23px; }
+  .cost-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+@media (max-width: 720px) {
+  .takeaway, .model-grid, .result-grid, .equations, .joint-grid, .resources, .decoders, .demo-foot {
+    grid-template-columns: 1fr;
+  }
+  .takeaway strong { display: inline; margin-right: 4px; }
+  .takeaway > div { gap: 12px; }
+  .scope-note { display: block; }
+  .region-plot { padding: 14px 12px; }
+  .cases { gap: 13px; }
+  .case { gap: 9px; }
+  .case .big { font-size: 33px; }
+  .demo-flow { grid-template-columns: 1fr; gap: 10px; }
+  .flow-arrow { line-height: 1; justify-self: center; transform: rotate(90deg); }
+  .decoder { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .decoder h4 { grid-column: 1/-1; }
+  .decoded-line {
+    grid-column: 2;
+    grid-row: 2/4;
+    margin: 0;
+    padding: 0 0 0 12px;
+    border-top: 0;
+    border-left: 1px solid #e4ebe9;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+  .cost-stat { flex-direction: row; align-items: center; gap: 15px; }
+  .cost-stat:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+  .cost-stat .fraction { font-size: 22px; min-width: 96px; }
+}
+@media (max-width: 480px) {
+  .art-bottom { font-size: 10px; gap: 6px; }
+  .art-bottom strong { font-size: 17px; }
+  .demo-head { padding: 16px; }
+  .demo-body { padding: 14px; }
+  .bit-table { border-spacing: 4px 6px; }
+  .bit-table .row-label { font-size: 11px; width: 54px; }
+  .message .math { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .art-bottom { grid-template-columns: 1fr; }
+  .art-bottom > div { display: grid; grid-template-columns: 58px 1fr; align-items: baseline; font-size: 11px; }
+  .art-bottom strong { margin-bottom: 0; }
+  .cases { flex-direction: column; }
+  .bit-table { border-spacing: 3px 6px; }
+  .decoder { display: block; }
+  .decoded-line { flex-direction: row; justify-content: space-between; border: 0; padding: 8px 0 0; }
+  .cost-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
