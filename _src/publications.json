@@ -1,0 +1,384 @@
+[
+  {
+    "slug": "wlcbc",
+    "key": "tan2026wireless",
+    "kind": "journal",
+    "anchor": "wlcbc-article",
+    "short": "Wireless computation",
+    "title": "Wireless Linear Computation Broadcast",
+    "authors": [
+      "Shuo Tan",
+      "Syed A. Jafar"
+    ],
+    "date": "2026-10-12",
+    "role": "First Author",
+    "source": "IEEE Transactions on Communications",
+    "question": "Can one wireless broadcast deliver a different answer to each receiver?",
+    "answer": "One signal. Different estimates.",
+    "summary": "Each receiver combines the broadcast with its own noisy observations. We design the transmitted signal and the receiver estimates together to reduce their weighted mean-square error.",
+    "resources": [
+      [
+        "IEEE",
+        "https://ieeexplore.ieee.org/document/11733873",
+        "Published article in IEEE Transactions on Communications."
+      ],
+      [
+        "PDF",
+        "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11733873",
+        "Publisher PDF."
+      ],
+      [
+        "arXiv",
+        "https://arxiv.org/abs/2608.05692",
+        "Open preprint and version history."
+      ],
+      [
+        "Code",
+        "https://github.com/TSEason2022/WLCBC-core",
+        "Reference implementation for the joint design."
+      ],
+      [
+        "Open PDF",
+        "https://arxiv.org/pdf/2608.05692",
+        "Freely accessible preprint, including Algorithm 1."
+      ]
+    ],
+    "actions": [
+      "IEEE",
+      "PDF",
+      "arXiv",
+      "Code"
+    ],
+    "doi": "10.1109/TCOMM.2026.3742805",
+    "volume": "74",
+    "pages": "15832–15845",
+    "author_note": "Electrical Engineering & Computer Science · UC Irvine"
+  },
+  {
+    "slug": "remote-sensing",
+    "key": "liu2026flexible",
+    "kind": "journal",
+    "anchor": "remote-sensing-article",
+    "short": "Remote sensing",
+    "title": "Flexible Coded Distributed Convolution Computing for Resource-Constrained Remote-Sensing CNN Inference",
+    "authors": [
+      "Rui Liu",
+      "Shuo Tan",
+      "Xuesong Han",
+      "Chuan Fu",
+      "Fulin Luo",
+      "Kai Wan",
+      "Linqi Song",
+      "Can Pu",
+      "Yong Li"
+    ],
+    "date": "2026-10-05",
+    "role": "Co-author",
+    "source": "IEEE Journal on Miniaturization for Air and Space Systems",
+    "question": "When is coding faster than waiting for the slowest device?",
+    "answer": "The cost of waiting.",
+    "summary": "We code selected layers of a remote-sensing CNN. In Raspberry Pi tests with injected delays, the 95th-percentile latency fell from 1.50–5.25 seconds without coding to 0.24–0.43 seconds with coding.",
+    "resources": [
+      [
+        "IEEE",
+        "https://ieeexplore.ieee.org/document/11720299/",
+        "Published journal article."
+      ],
+      [
+        "PDF",
+        "https://ieeexplore.ieee.org/iel8/8253411/8938823/11720299.pdf",
+        "Full text from IEEE Xplore."
+      ],
+      [
+        "Research record",
+        "https://scholars.cityu.edu.hk/en/publications/flexible-coded-distributed-convolution-computing-for-resource-con/",
+        "Abstract, authors and experiment summary at City University of Hong Kong."
+      ],
+      [
+        "Earlier preprint",
+        "/papers/coded-convolution/",
+        "The underlying coded convolution construction."
+      ]
+    ],
+    "actions": [
+      "IEEE",
+      "PDF"
+    ],
+    "doi": "10.1109/JMASS.2026.3740417"
+  },
+  {
+    "slug": "noisy-interference",
+    "key": "tan2026noisy",
+    "kind": "preprint",
+    "anchor": "noisy-interference-preprint",
+    "short": "Noisy interference",
+    "title": "An Exact Universal Noisy-Interference Region in Reduced Parameters for the Two-User Gaussian Interference Channel",
+    "authors": [
+      "Shuo Tan",
+      "Syed A. Jafar"
+    ],
+    "date": "2026-12-20",
+    "role": "First Author",
+    "source": "arXiv:2612.33640v1",
+    "question": "In 2009, three teams stopped at the same triangle. Was that the limit?",
+    "answer": "17 years later, we prove the exact region is a quarter disk.",
+    "summary": "With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class=\"parameter\">(u₁, u₂)</span> if and only if <strong class=\"parameter\">u₁² + u₂² ≤ 1</strong>.",
+    "resources": [
+      [
+        "arXiv",
+        "https://arxiv.org/abs/2612.33640",
+        "Abstract and version history."
+      ],
+      [
+        "PDF",
+        "https://arxiv.org/pdf/2612.33640",
+        "Full paper with the converse and necessity proofs."
+      ],
+      [
+        "The regions in pictures",
+        "https://arxiv.org/pdf/2612.33640#page=2",
+        "Figures 1 and 2 compare the conditions in reduced and symmetric channel parameters."
+      ],
+      [
+        "Theorems 1 and 2",
+        "https://arxiv.org/pdf/2612.33640#page=3",
+        "The universal region and a broader sufficient condition for individual channels."
+      ],
+      [
+        "Time division outside the disk",
+        "https://arxiv.org/pdf/2612.33640#page=12",
+        "Appendix B constructs a counterexample for each point outside the quarter disk."
+      ]
+    ],
+    "actions": [
+      "arXiv",
+      "PDF"
+    ],
+    "arxiv": "2612.33640",
+    "category": "cs.IT",
+    "author_note": "Electrical Engineering & Computer Science · UC Irvine",
+    "intro": "<a href=\"https://doi.org/10.1109/TIT.2008.2009793\">Shang, Kramer &amp; Chen</a>, <a href=\"https://doi.org/10.1109/TIT.2008.2009807\">Motahari &amp; Khandani</a>, and <a href=\"https://doi.org/10.1109/TIT.2009.2021380\">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class=\"parameter\">u₁ + u₂ ≤ 1</strong>."
+  },
+  {
+    "slug": "three-user",
+    "key": "tan2026upload",
+    "kind": "preprint",
+    "anchor": "three-user-preprint",
+    "short": "Three-user computation",
+    "title": "The Upload–Broadcast Cost Region of Three-User Linear Computation",
+    "authors": [
+      "Shuo Tan",
+      "Syed A. Jafar"
+    ],
+    "date": "2026-11-16",
+    "role": "First Author",
+    "source": "eScholarship",
+    "question": "Can upload and download be simultaneously optimal?",
+    "answer": "Both minima. One code.",
+    "summary": "For every feasible three-user linear task, we minimize total upload and common broadcast together. A linear code over the original field achieves both minima using at most two instances.",
+    "resources": [
+      [
+        "Preprint",
+        "https://escholarship.org/uc/item/8w39n9nm",
+        "University of California, Irvine · eScholarship."
+      ],
+      [
+        "PDF",
+        "https://escholarship.org/content/qt8w39n9nm/qt8w39n9nm.pdf",
+        "Full preprint."
+      ],
+      [
+        "Algorithm",
+        "https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/tree/main/algorithm",
+        "Finite-field construction and examples."
+      ],
+      [
+        "Lean proofs",
+        "https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/tree/main/lean",
+        "Formal statements and proofs."
+      ],
+      [
+        "Project repository",
+        "https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation",
+        "Algorithm code, formal proofs, and technical documentation."
+      ],
+      [
+        "Reproduce the recorded checks",
+        "https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/docs/REPRODUCING.md",
+        "Commands, pinned environments, and verification boundaries."
+      ],
+      [
+        "Full technical overview",
+        "https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/docs/TECHNICAL_OVERVIEW.md",
+        "Operational costs, matrix certificates, and theorem entry points."
+      ]
+    ],
+    "actions": [
+      "Preprint",
+      "PDF",
+      "Algorithm",
+      "Lean proofs"
+    ],
+    "author_note": "Electrical Engineering & Computer Science · UC Irvine"
+  },
+  {
+    "slug": "qrac",
+    "key": "tan2026optimal",
+    "kind": "preprint",
+    "anchor": "qrac-preprint",
+    "short": "Quantum random access",
+    "title": "Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes",
+    "authors": [
+      "Shuo Tan",
+      "Syed A. Jafar"
+    ],
+    "date": "2026-07-11",
+    "role": "First Author",
+    "source": "arXiv:2607.10414v3",
+    "question": "Six bits. Three qubits. How well can we recover a bit chosen after encoding?",
+    "answer": "Three pairs are enough.",
+    "summary": "The long version proves that three independent two-bit codes attain the optimum for (6, 3). We also determine the exact average success probability for the (n, n−1) and (n, n−2) families.",
+    "resources": [
+      [
+        "arXiv",
+        "https://arxiv.org/abs/2607.10414v3",
+        "Version 3, revised October 23, 2026."
+      ],
+      [
+        "PDF",
+        "https://arxiv.org/pdf/2607.10414v3",
+        "arXiv manuscript."
+      ],
+      [
+        "Long version",
+        "/papers/qrac/qrac-long-version.pdf",
+        "Full PDF, including the (6, 3) result in Corollary 2."
+      ],
+      [
+        "Code",
+        "https://github.com/TSEason2022/QRAC-LP",
+        "Linear programming toolkit."
+      ],
+      [
+        "eScholarship",
+        "https://escholarship.org/uc/item/5910g713",
+        "Long version deposited at UC Irvine on October 21, 2026."
+      ]
+    ],
+    "actions": [
+      "arXiv",
+      "PDF",
+      "Long version",
+      "Code"
+    ],
+    "arxiv": "2607.10414",
+    "category": "quant-ph",
+    "updated": "2026-10-23",
+    "author_note": "Electrical Engineering & Computer Science · UC Irvine",
+    "long_pdf": "/papers/qrac/qrac-long-version.pdf",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "slug": "coded-convolution",
+    "key": "tan2024flexible",
+    "kind": "preprint",
+    "anchor": "coded-convolution-preprint",
+    "short": "Coded convolution",
+    "title": "Flexible Coded Distributed Convolution Computing for Enhanced Straggler Resilience and Numerical Stability in Distributed CNNs",
+    "authors": [
+      "Shuo Tan",
+      "Rui Liu",
+      "Xuesong Han",
+      "Xianlei Long",
+      "Kai Wan",
+      "Linqi Song",
+      "Yong Li"
+    ],
+    "date": "2024-11-03",
+    "role": "First Author",
+    "source": "arXiv:2411.01579v3",
+    "question": "Can a convolution finish before its slowest worker?",
+    "answer": "Any four of five.",
+    "summary": "We encode overlapping input strips and groups of filters. In a five-worker example, the first four replies suffice to recover the full convolution. Rotation matrices help control numerical error during decoding.",
+    "resources": [
+      [
+        "arXiv",
+        "https://arxiv.org/abs/2411.01579",
+        "First posted in November 2024 and revised in September 2025."
+      ],
+      [
+        "PDF",
+        "https://arxiv.org/pdf/2411.01579v3",
+        "Full preprint, version 3."
+      ],
+      [
+        "Partitioning",
+        "https://arxiv.org/pdf/2411.01579v3#page=7",
+        "Figure 2 shows how adjacent input strips overlap."
+      ],
+      [
+        "Numerical stability",
+        "https://arxiv.org/pdf/2411.01579v3#page=13",
+        "Figures 3 and 4 compare decoding performance."
+      ],
+      [
+        "Remote-sensing application",
+        "/papers/remote-sensing/",
+        "The later journal article on selective deployment."
+      ]
+    ],
+    "actions": [
+      "arXiv",
+      "PDF"
+    ],
+    "arxiv": "2411.01579",
+    "category": "cs.DC",
+    "updated": "2025-09-07"
+  },
+  {
+    "slug": "coded-cnn-patent",
+    "key": "li2025convolution",
+    "kind": "patent",
+    "anchor": "coded-cnn-patent",
+    "short": "Convolution patent",
+    "title": "A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing",
+    "authors": [
+      "Yong Li",
+      "Shuo Tan",
+      "Rui Liu"
+    ],
+    "date": "2025-09-23",
+    "role": "Co-inventor",
+    "source": "Chinese patent · ZL 2024 1 1553774.7",
+    "question": "Can 16 of 18 workers finish an entire convolutional layer?",
+    "answer": "Two workers can be late.",
+    "summary": "In the patent’s AlexNet example, we encode the input and the filters so the first 16 replies recover all 16 output blocks. The next layer can start immediately.",
+    "resources": [
+      [
+        "Patent",
+        "https://patents.google.com/patent/CN119514606B/zh",
+        "Chinese grant CN119514606B, published September 23, 2025."
+      ],
+      [
+        "English",
+        "https://patents.google.com/patent/CN119514606B/en",
+        "Machine translation of the Chinese grant."
+      ],
+      [
+        "Application",
+        "https://patents.google.com/patent/CN119514606A/zh",
+        "Filed on November 3, 2024 and published on February 25, 2025."
+      ],
+      [
+        "Application PDF",
+        "https://patentimages.storage.googleapis.com/6c/3e/b1/97b82c27772946/CN119514606A.pdf",
+        "Original published application CN119514606A."
+      ]
+    ],
+    "actions": [
+      "Patent",
+      "English"
+    ],
+    "number": "CN119514606B"
+  }
+]

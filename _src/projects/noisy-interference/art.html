@@ -1,0 +1,50 @@
+<div class="art-top"><strong>Triangle to quarter disk</strong><span>2009 – 2026</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
+  <title id="tin-region-title">From the 2009 triangle to the 2026 quarter disk</title>
+  <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the green triangle. Adding the blue region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
+
+  <!-- Equal scales on both axes. The origin is (42, 360) and one unit is 310. -->
+  <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#bdd0ff"/>
+  <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#c1e5dc"/>
+  <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#146c61" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#2454d5" stroke-width="3.5"/>
+
+  <g fill="none" stroke="#172845" stroke-width="1.85">
+    <path d="M42 17 V360 H388"/>
+    <path d="M36 50 H42 M352 360 V366"/>
+  </g>
+  <path d="M42 9 L37 22 L42 20 L47 22 Z M395 360 L382 355 L384 360 L382 365 Z" fill="#172845"/>
+  <g fill="#172845" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <g font-size="24">
+      <text x="65" y="26"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">2</tspan></text>
+      <text x="414" y="366"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">1</tspan></text>
+    </g>
+    <g font-size="21">
+      <text x="23" y="57">1</text>
+      <text x="352" y="387">1</text>
+      <text x="24" y="384">0</text>
+    </g>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
+    <text x="135" y="266" fill="#146c61">2009</text>
+    <text x="355" y="103" fill="#2454d5">2026</text>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="26">
+    <text x="135" y="301" text-anchor="middle" fill="#114f49"><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
+    <text x="292" y="139" fill="#163fa8"><tspan font-style="italic">u</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345" font-style="italic">u</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
+  </g>
+  <path d="M290 174 L307 157 H404" stroke="#2454d5" stroke-width="1.5" fill="none"/>
+
+  <g id="tin-example" fill="#172845">
+    <path id="tin-leader" d="M228 112 V60" stroke="#172845" stroke-width="1.35"/>
+    <circle id="tin-point" cx="228" cy="112" r="6.5" stroke="white" stroke-width="2.5"/>
+    <text id="tin-label" x="228" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22">(0.6, 0.8)</text>
+  </g>
+</svg>
+<div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
+  <button type="button" aria-pressed="false" data-u="0.2">2009 line</button>
+  <button type="button" aria-pressed="true" data-u="0.6">2026 arc</button>
+  <button type="button" aria-pressed="false" data-u="0.8">Outside</button>
+</div>
+<figcaption id="point-caption" aria-live="polite" aria-atomic="true">0.6 + 0.8 = 1.4, yet 0.6² + 0.8² = 1. Even here, treating interference as noise achieves sum capacity on every channel with this pair.</figcaption>

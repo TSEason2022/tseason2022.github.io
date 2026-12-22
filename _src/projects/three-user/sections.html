@@ -1,0 +1,602 @@
+<section id="model" data-nav="The model" aria-labelledby="model-title">
+  <div class="section-head">
+    <span class="section-number">01</span>
+    <div>
+      <h2 id="model-title">Compute what is needed.<br />Communicate only what is necessary.</h2>
+      <p>
+        Each user sees a different linear view of the same source and wants a prescribed linear function. A
+        relay connects their information, but starts with none of its own.
+      </p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="model-grid">
+      <div class="model-step">
+        <p class="step-label">LOCAL INFORMATION</p>
+        <h3>Three views of one source</h3>
+        <p>
+          For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes
+          <span class="math">w′<sub>i</sub> = x<sup>T</sup>V′<sub>i</sub></span> and requests
+          <span class="math">w<sub>i</sub> = x<sup>T</sup>V<sub>i</sub></span
+          >. The observation and demand matrices are known when the code is designed.
+        </p>
+        <div class="model-formula">User i: &nbsp; w′<sub>i</sub> → w<sub>i</sub></div>
+      </div>
+      <div class="model-step">
+        <p class="step-label">UPLOAD</p>
+        <h3>Local encoders, separate links</h3>
+        <p>
+          Each user sends one noninteractive message computed only from its own observations. The relay
+          receives all three messages individually. The upload cost adds the three users’ contributions.
+        </p>
+        <div class="model-formula">U = total upload per instance</div>
+      </div>
+      <div class="model-step">
+        <p class="step-label">BROADCAST / DOWNLOAD</p>
+        <h3>One message serves everyone</h3>
+        <p>
+          The relay sends a common broadcast. Each user combines it with its own observations to recover its
+          demand, with zero error for every source realization.
+        </p>
+        <div class="model-formula">D = common broadcast per instance</div>
+      </div>
+    </div>
+    <div class="scope-note">
+      <strong>Model scope</strong>
+      <p>
+        The model has three users, noiseless links and fixed-length messages over any finite field. The
+        demands must lie in the users’ joint observation span. Costs are normalized by blocklength and
+        measured in <span class="math">q</span>-ary units. Download means the common broadcast cost, counted
+        once.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="result" data-nav="The result" aria-labelledby="result-title">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2 id="result-title">Both minima. One optimal corner.</h2>
+      <p>
+        For every feasible three-user linear task, the upload–broadcast budget region is a rectangle.
+        Achieving the best upload cost does not require sacrificing the best broadcast cost—provided the
+        code is designed jointly.
+      </p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="result-grid">
+      <div>
+        <p class="evidence">Proven in the preprint · Theorem 1</p>
+        <div class="result-equation">
+          <span class="math">ℛ<sub>2</sub> = [U*, ∞) × [D*, ∞)</span
+          ><span class="small">Also equals the closed achievable budget region over all blocklengths.</span>
+        </div>
+        <div class="definition">
+          <span class="math">U*</span
+          ><span><strong>Minimum total upload</strong> when the broadcast budget is unrestricted.</span>
+        </div>
+        <div class="definition">
+          <span class="math">D*</span
+          ><span
+            ><strong>Minimum broadcast</strong> when the server knows the entire source—the fully informed
+            benchmark.</span
+          >
+        </div>
+        <p class="region-note">
+          A linear code attains <span class="math">(U*, D*)</span> over the original field. The converse
+          allows arbitrary nonlinear codes and arbitrary blocklengths.
+        </p>
+      </div>
+      <figure class="region-plot" style="margin: 0">
+        <svg viewBox="0 0 420 295" role="img" aria-labelledby="region-title region-desc">
+          <title id="region-title">Rectangular upload–broadcast budget region</title>
+          <desc id="region-desc">
+            Horizontal axis is total upload budget U. Vertical axis is broadcast budget D. The feasible
+            region lies at or above U star and D star. Their intersection is an attainable optimal corner.
+          </desc>
+          <defs>
+            <pattern id="region-grid" width="19" height="19" patternUnits="userSpaceOnUse">
+              <path d="M19 0H0V19" fill="none" stroke="#ced9f9" stroke-width=".6" />
+            </pattern>
+            <marker
+              id="axis-arr"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto"
+            >
+              <path d="M0 0L10 5L0 10Z" fill="#71819d" />
+            </marker>
+          </defs>
+          <rect x="150" y="32" width="220" height="145" fill="#edf1ff" />
+          <rect x="150" y="32" width="220" height="145" fill="url(#region-grid)" />
+          <path
+            d="M65 245H388 M65 245V17"
+            stroke="#71819d"
+            stroke-width="1.3"
+            fill="none"
+            marker-end="url(#axis-arr)"
+          />
+          <path d="M150 32V177H370" stroke="#2454d5" stroke-width="2.1" fill="none" />
+          <path
+            d="M65 177H150V245"
+            stroke="#8799bd"
+            stroke-width="1.2"
+            stroke-dasharray="4 5"
+            fill="none"
+          />
+          <circle cx="150" cy="177" r="7" fill="#2454d5" stroke="#fff" stroke-width="3" />
+          <g font-family="Georgia,serif" fill="#263c62" font-size="18">
+            <text x="142" y="267">U*</text>
+            <text x="30" y="183">D*</text>
+            <text x="387" y="266">U</text>
+            <text x="37" y="24">D</text>
+          </g>
+          <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle">
+            <text x="259" y="98" font-size="13" fill="#2454d5" font-weight="650">Achievable budgets</text>
+            <text x="259" y="120" font-size="11" fill="#60749b">U ≥ U* and D ≥ D*</text>
+            <text x="222" y="200" font-size="10" fill="#2454d5">One code attains both minima</text>
+            <text x="250" y="287" font-size="9" fill="#74819a">TOTAL UPLOAD BUDGET</text>
+          </g>
+        </svg>
+        <figcaption class="figure-caption">
+          Schematic. Budgets are upper bounds on code costs; the rectangle is not a claim that every exact
+          pair of message costs occurs.
+        </figcaption>
+      </figure>
+    </div>
+    <div class="blocklength">
+      <div>
+        <h3>How many instances must be coded together?</h3>
+        <p>The minimum linear blocklength is determined exactly by the two optimal costs.</p>
+      </div>
+      <div class="cases">
+        <div class="case">
+          <span class="big">1</span>
+          <p><strong>One instance</strong>if both U* and D* are integers.</p>
+        </div>
+        <div class="case">
+          <span class="big">2</span>
+          <p><strong>Two instances</strong>otherwise. No larger field is needed.</p>
+        </div>
+      </div>
+    </div>
+    <p class="theorem-ref">
+      Source:
+      <a href="https://escholarship.org/content/qt8w39n9nm/qt8w39n9nm.pdf#page=5"
+        >Theorem 1, equations (17)–(18)</a
+      >. This integrality criterion concerns linear codes. The paper also gives a binary example requiring
+      two instances even when nonlinear codes are allowed.
+    </p>
+  </div>
+</section>
+
+<section id="example" data-nav="Try an example" aria-labelledby="example-title">
+  <div class="section-head">
+    <span class="section-number">03</span>
+    <div>
+      <h2 id="example-title">Eight bits up. Three bits down.<br />Two computations, together.</h2>
+      <p>
+        Try the paper’s binary example. Each instance contains five source bits. Jointly coding two
+        instances reaches <span class="math">U* = 4</span> and <span class="math">D* = 3/2</span>. Here
+        every “+” is XOR.
+      </p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="demo" id="binary-demo">
+      <div class="demo-head">
+        <div>
+          <h3>A live zero-error code over 𝔽₂</h3>
+          <p>Paper, equations (1)–(3) · Illustration of the construction</p>
+        </div>
+        <div class="demo-controls">
+          <button class="button" id="next-example" type="button">Next input ↻</button
+          ><button class="button" id="reset-example" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-input-row">
+          <div class="demo-instruction">
+            <h4>Choose the source bits</h4>
+            <p>
+              Toggle any bit. Uploads, the relay’s three broadcast bits, and all six recovered demand bits
+              update immediately.
+            </p>
+          </div>
+          <table class="bit-table" aria-label="Source bits for two computation instances">
+            <thead>
+              <tr>
+                <th class="row-label" scope="col"><span class="sr-only">Instance</span></th>
+                <th scope="col">a</th>
+                <th scope="col">b</th>
+                <th scope="col">c</th>
+                <th scope="col">u</th>
+                <th scope="col">v</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="row-label" scope="row">Instance 1</th>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="0"
+                    aria-label="a, instance 1"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="1"
+                    aria-label="b, instance 1"
+                    aria-pressed="false"
+                    type="button"
+                  >
+                    0
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="2"
+                    aria-label="c, instance 1"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="3"
+                    aria-label="u, instance 1"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="4"
+                    aria-label="v, instance 1"
+                    aria-pressed="false"
+                    type="button"
+                  >
+                    0
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <th class="row-label" scope="row">Instance 2</th>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="5"
+                    aria-label="a, instance 2"
+                    aria-pressed="false"
+                    type="button"
+                  >
+                    0
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="6"
+                    aria-label="b, instance 2"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="7"
+                    aria-label="c, instance 2"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="8"
+                    aria-label="u, instance 2"
+                    aria-pressed="false"
+                    type="button"
+                  >
+                    0
+                  </button>
+                </td>
+                <td>
+                  <button
+                    class="bit"
+                    data-index="9"
+                    aria-label="v, instance 2"
+                    aria-pressed="true"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo-flow">
+          <div class="upload-list">
+            <div class="flow-label">01 · Eight uploaded bits</div>
+            <div class="message">
+              <span class="math">User 1: (a₁, u₁, a₂)</span
+              ><output class="bit-value" id="upload-1" aria-label="User 1 upload">1 1 0</output>
+            </div>
+            <div class="message">
+              <span class="math">User 2: (b₁, b₂, v₂)</span
+              ><output class="bit-value" id="upload-2" aria-label="User 2 upload">0 1 1</output>
+            </div>
+            <div class="message">
+              <span class="math">User 3: (c₁, c₂)</span
+              ><output class="bit-value" id="upload-3" aria-label="User 3 upload">1 1</output>
+            </div>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="broadcast-box">
+            <div class="flow-label">02 · Three common broadcast bits</div>
+            <div class="broadcast-bits">
+              <span class="bit-name">C₁</span
+              ><output class="broadcast-bit" id="broadcast-1" aria-label="Broadcast C1">0</output
+              ><span class="bit-name">C₂</span
+              ><output class="broadcast-bit" id="broadcast-2" aria-label="Broadcast C2">1</output
+              ><span class="bit-name">C₃</span
+              ><output class="broadcast-bit" id="broadcast-3" aria-label="Broadcast C3">1</output>
+            </div>
+            <p class="broadcast-formula">
+              t<sub>ℓ</sub> = a<sub>ℓ</sub> + b<sub>ℓ</sub> + c<sub>ℓ</sub><br />C₁ = t₁ + t₂, &nbsp; C₂ =
+              t₁ + u₁, &nbsp; C₃ = t₂ + v₂
+            </p>
+          </div>
+        </div>
+        <div class="decoders">
+          <div class="decoder">
+            <h4>User 1</h4>
+            <p>Knows <span class="math">(a, u)</span></p>
+            <p>Wants <span class="math">b + c</span></p>
+            <div class="decoded-line">
+              <output id="decoded-1" aria-label="User 1 demands for instances 1 and 2">1 0</output
+              ><span>Both recovered ✓</span>
+            </div>
+          </div>
+          <div class="decoder">
+            <h4>User 2</h4>
+            <p>Knows <span class="math">(b, v)</span></p>
+            <p>Wants <span class="math">a + c</span></p>
+            <div class="decoded-line">
+              <output id="decoded-2" aria-label="User 2 demands for instances 1 and 2">0 1</output
+              ><span>Both recovered ✓</span>
+            </div>
+          </div>
+          <div class="decoder">
+            <h4>User 3</h4>
+            <p>Knows <span class="math">(c, u + v)</span></p>
+            <p>Wants <span class="math">a + b + u</span></p>
+            <div class="decoded-line">
+              <output id="decoded-3" aria-label="User 3 demands for instances 1 and 2">0 1</output
+              ><span>Both recovered ✓</span>
+            </div>
+          </div>
+        </div>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite">
+          All 6 demand bits recovered exactly from local information and the broadcast.
+        </p>
+        <noscript
+          ><p class="scope-note">
+            JavaScript is required to change the input bits. The values shown are one exact example; the
+            code equations remain available below.
+          </p></noscript
+        >
+      </div>
+      <div class="demo-foot">
+        <div class="cost-stat">
+          <span class="fraction">U = 8/2 = 4</span>
+          <p><strong>Minimum total upload</strong>Eight uploaded bits across two instances.</p>
+        </div>
+        <div class="cost-stat">
+          <span class="fraction">D = 3/2</span>
+          <p><strong>Minimum broadcast</strong>Three broadcast bits across two instances.</p>
+        </div>
+      </div>
+    </div>
+    <details class="details">
+      <summary>How does each user decode?</summary>
+      <p>
+        Let the reconstructed parity for instance <span class="math">ℓ</span> be
+        <span class="math">t<sub>ℓ</sub> = a<sub>ℓ</sub> + b<sub>ℓ</sub> + c<sub>ℓ</sub></span
+        >. Users 1 and 2 recover both parities. User 3 directly recovers its two demanded sums. Every
+        expression below uses only the common broadcast and that user’s local observations.
+      </p>
+      <div class="equations">
+        <div>
+          <strong>USER 1</strong>t₁ = C₂ + u₁<br />t₂ = C₁ + t₁<br />b<sub>ℓ</sub> + c<sub>ℓ</sub> = t<sub
+            >ℓ</sub
+          >
+          + a<sub>ℓ</sub>
+        </div>
+        <div>
+          <strong>USER 2</strong>t₂ = C₃ + v₂<br />t₁ = C₁ + t₂<br />a<sub>ℓ</sub> + c<sub>ℓ</sub> = t<sub
+            >ℓ</sub
+          >
+          + b<sub>ℓ</sub>
+        </div>
+        <div>
+          <strong>USER 3</strong>a₁ + b₁ + u₁ = C₂ + c₁<br />a₂ + b₂ + u₂<br />= C₃ + c₂ + (u₂ + v₂)
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="construction" data-nav="Joint design" aria-labelledby="construction-title">
+  <div class="section-head">
+    <span class="section-number">04</span>
+    <div>
+      <h2 id="construction-title">The choice of upload matters.</h2>
+      <p>
+        Two stages with separate minima do not automatically yield a jointly optimal system. The relay must
+        receive the right information—not merely the fewest bits.
+      </p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="joint-grid">
+      <div>
+        <h3>An upload optimum can be the wrong one.</h3>
+        <p>
+          In the binary example, a valid scalar upload is
+          <span class="math">M₁ = (a, u), M₂ = b, M₃ = c</span>. It already minimizes upload. But repeating
+          this observation pattern forces broadcast cost at least 2 per instance, even if the relay uses
+          nonlinear block coding.
+        </p>
+        <div class="comparison">
+          <span>Repeat that upload pattern</span><span class="math">U = 4, &nbsp; D ≥ 2</span>
+        </div>
+      </div>
+      <div>
+        <h3>Coordinate across the two instances.</h3>
+        <p>
+          The joint code instead uploads <span class="math">u₁</span> from user 1 and
+          <span class="math">v₂</span> from user 2. This changes which upload-optimal information reaches
+          the relay, and makes the fully informed broadcast optimum attainable.
+        </p>
+        <div class="comparison good">
+          <span>Jointly designed code</span><span class="math">U = 4, &nbsp; D = 3/2</span>
+        </div>
+      </div>
+    </div>
+    <p class="joint-caption">
+      Source: the preprint’s introductory example, equations (1)–(3). More generally, the construction
+      coordinates subspace choices and the full 15-entry LCBC broadcast profile before taking its maximum.
+    </p>
+    <details class="details">
+      <summary>Where does data shuffling fit?</summary>
+      <p>
+        The work is motivated by distributed computation and related shuffling problems. Its theorem
+        optimizes two resources in the specified three-user model: total upload and common broadcast.
+        “Shuffle” is not an additional third cost, and the result does not assert optimality for arbitrary
+        distributed-computing or shuffling architectures.
+      </p>
+    </details>
+  </div>
+</section>
+
+<section id="resources" data-nav="Code &amp; proofs" aria-labelledby="resources-title">
+  <div class="section-head">
+    <span class="section-number">05</span>
+    <div>
+      <h2 id="resources-title">Run the construction.<br />Inspect the formal proofs.</h2>
+      <p>
+        Two complementary resources accompany the paper: executable finite-field algorithms and a Lean
+        formalization of the mathematical statements.
+      </p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="resources">
+      <article class="resource">
+        <p class="resource-label">01 / ALGORITHM</p>
+        <div class="resource-main">
+          <h3>From matrices to a working code.</h3>
+          <p>
+            Supply three observation matrices and three demand matrices. The Python package returns local
+            upload encoders, a relay broadcast encoder, and all three user decoders.
+          </p>
+          <ul>
+            <li>Exact finite-field arithmetic, including extension fields.</li>
+            <li>Exact rational costs and the minimum linear blocklength.</li>
+            <li>
+              Matrix certificates for local encodability and zero-error decoding of every source block.
+            </li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/tree/main/algorithm"
+            >Explore the algorithm <span aria-hidden="true">↗</span></a
+          ><a
+            class="button"
+            href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/algorithm/docs/ALGORITHM_MANUAL.md"
+            >Manual</a
+          >
+        </div>
+        <a
+          class="small-link"
+          href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/algorithm/validation/CURRENT_RECHECK.md"
+          >Reproduction &amp; recorded checks ↗</a
+        >
+        <p class="record">
+          <span class="evidence">Computed · Recorded 15 Nov 2026</span><br />256 regression tests and 171
+          benchmark trials passed in the recorded recheck. Generic fallback search can take exponential
+          time; reaching a search budget does not imply infeasibility.
+        </p>
+      </article>
+      <article class="resource">
+        <p class="resource-label">02 / LEAN PROOFS</p>
+        <div class="resource-main">
+          <h3>Precise statements, checked proofs.</h3>
+          <p>
+            The Lean development formalizes the operational budget region, simultaneous optimal-code
+            existence, and the minimum linear blocklength over the original finite field.
+          </p>
+          <ul>
+            <li>The rectangular region, including the nonlinear converse.</li>
+            <li>One- versus two-instance linear achievability.</li>
+            <li>Finite-field, entropy, decomposition, and allocation support results.</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/tree/main/lean"
+            >Explore the Lean proofs <span aria-hidden="true">↗</span></a
+          ><a
+            class="button"
+            href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/UploadBroadcast/SourceMainTheorem.lean"
+            >Main theorem</a
+          >
+        </div>
+        <a
+          class="small-link"
+          href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/docs/PUBLIC_RECHECK.md"
+          >Coverage &amp; verification report ↗</a
+        >
+        <p class="record">
+          <span class="evidence">Certified · Recorded Lean 4.19.0 snapshot</span><br />314 library modules
+          compiled; 28 named manuscript results map to 103 theorem declarations. Both full-library axiom
+          audits passed, allowing only standard Lean axioms.
+        </p>
+      </article>
+    </div>
+    <p class="boundary">
+      The two resources have distinct guarantees. Lean proves formal declarations under explicit hypotheses;
+      correspondence with the informal manuscript is reviewed separately. The recorded build reuses pinned
+      upstream dependency objects. No refinement theorem connects the Python implementation to the Lean
+      formalization.
+    </p>
+  </div>
+</section>

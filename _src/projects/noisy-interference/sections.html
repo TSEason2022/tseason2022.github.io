@@ -1,0 +1,88 @@
+<section id="history" data-nav="2009 triangle" aria-labelledby="history-title">
+  <div class="section-head">
+    <span class="section-number">01</span>
+    <div>
+      <h2 id="history-title">2009 · Three teams, one triangle</h2>
+      <p>Two transmitters send independent messages at the same time. Each receiver hears both. With independent full-power Gaussian codebooks, each receiver can simply decode its own message and treat the other signal as noise. We call this strategy TIN.</p>
+      <p class="explain">Three teams independently showed that TIN achieves the largest possible sum rate whenever <span class="math">u₁ + u₂ ≤ 1</span>. All three papers appeared in <em>IEEE Transactions on Information Theory</em> in 2009. Their common sufficient condition left open what happens beyond the triangle.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="teams" aria-label="The three papers published in 2009">
+      <a href="https://doi.org/10.1109/TIT.2008.2009793">
+        <b>Shang, Kramer &amp; Chen</b> <i aria-hidden="true">↗</i>
+        <span>February 2009 · pp. 689–699</span>
+      </a>
+      <a href="https://doi.org/10.1109/TIT.2008.2009807">
+        <b>Motahari &amp; Khandani</b> <i aria-hidden="true">↗</i>
+        <span>February 2009 · pp. 620–643</span>
+      </a>
+      <a href="https://doi.org/10.1109/TIT.2009.2021380">
+        <b>Annapureddy &amp; Veeravalli</b> <i aria-hidden="true">↗</i>
+        <span>July 2009 · pp. 3032–3050</span>
+      </a>
+    </div>
+    <p class="callout">If we know only <span class="math">u₁</span> and <span class="math">u₂</span>, when can we guarantee that TIN achieves sum capacity on <em>every</em> channel with those two values?</p>
+  </div>
+</section>
+<section id="result" data-nav="Quarter disk" aria-labelledby="result-title">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2 id="result-title">2026 · The exact quarter disk</h2>
+      <p>Two powers and two cross-gains specify the channel. The 2009 condition combines them into just two numbers. Many different channels share the same pair. Fix that pair and let the underlying channel vary.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <div class="formula">
+        <span class="label">The reduced parameters</span>
+        <span class="math"><math aria-label="u₁ = |h₂₁| (1 + h₁₂² P₂)"><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mo>|</mo><msub><mi>h</mi><mn>21</mn></msub><mo>|</mo><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>12</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>2</mn></msub><mo>)</mo></math></span>
+        <span class="math"><math aria-label="u₂ = |h₁₂| (1 + h₂₁² P₁)"><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mo>|</mo><msub><mi>h</mi><mn>12</mn></msub><mo>|</mo><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>21</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>1</mn></msub><mo>)</mo></math></span>
+        <p>Here P₁ and P₂ are the transmit powers, and <i>h</i><sub>ij</sub> is the gain from transmitter <i>j</i> to receiver <i>i</i>. Each receiver has unit noise variance.</p>
+      </div>
+      <div class="formula dark">
+        <span class="label">Theorem 1 · Necessary and sufficient</span>
+        <span class="math"><math aria-label="u₁² + u₂² ≤ 1"><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></math></span>
+        <p>We prove that TIN achieves sum capacity on every channel with the given pair if and only if the pair lies in this quarter disk, including its boundary.</p>
+      </div>
+    </div>
+    <p class="explain">Fix <span class="math">u₂ = 0.8</span>. The 2009 triangle takes us up to <span class="math">u₁ = 0.2</span>. The quarter disk takes us all the way to <span class="math">u₁ = 0.6</span>. For any point outside the disk, we can construct a channel with that pair on which the users do strictly better by taking turns.</p>
+    <details>
+      <summary>How do we prove the two directions?</summary>
+      <p>One transmitter’s signal carries information at its own receiver and creates interference at the other. We compare the entropy changes at the two receivers when we move away from Gaussian signaling. A sequence of rotations in a higher-dimensional space makes the intermediate terms cancel. The resulting sum-rate bound matches TIN throughout the quarter disk.</p>
+      <p>For the other direction, we keep the reduced pair fixed and choose powers and gains for which time division beats TIN. A single such channel rules out a universal guarantee at that point. See <a href="https://arxiv.org/pdf/2612.33640#page=3">Section III</a> and <a href="https://arxiv.org/pdf/2612.33640#page=12">Appendix B</a>.</p>
+    </details>
+  </div>
+</section>
+<section id="outside" data-nav="Two channels" aria-labelledby="outside-title">
+  <div class="section-head">
+    <span class="section-number">03</span>
+    <div>
+      <h2 id="outside-title">Same point. Two different answers.</h2>
+      <p>Take <span class="math">(u₁, u₂) = (0.8, 0.8)</span>. Its squared distance from the origin is 1.28, so the point lies outside the quarter disk. Consider two symmetric channels. In each, both users have the same power P and both cross-gains have magnitude |h|.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <article class="channel">
+        <span class="label">Channel A · Appendix B, Eq. (81)</span>
+        <h3>Time division beats TIN</h3>
+        <div class="params"><span class="math">|h| = 2/3</span><span class="math">P = 9/20</span><span class="math">B = 6/5</span></div>
+        <p>Each user transmits alone for half the time at twice its usual power. This gives a strictly higher sum rate than treating interference as noise.</p>
+      </article>
+      <article class="channel">
+        <span class="label">Channel B · Theorem 2, Eq. (9)</span>
+        <h3>TIN achieves sum capacity</h3>
+        <div class="params"><span class="math">|h| = 2/5</span><span class="math">P = 25/4</span><span class="math">B = 2</span></div>
+        <p>Both users transmit at full power at the same time. Each receiver decodes only its own message. No strategy can improve their sum rate.</p>
+      </article>
+    </div>
+    <p class="explain">Both channels give <span class="math">u = |h|B = 0.8</span>, where <span class="math">B = 1 + h²P</span>. The pair alone cannot distinguish them. This is why the word <strong>every</strong> matters in Theorem 1.</p>
+    <details>
+      <summary>Check the two channels by hand</summary>
+      <p>In Channel A, time division beats TIN because <span class="math">2u²/B = 16/15 &gt; 1</span>. In Channel B, the two sufficient conditions of Theorem 2 coincide and give <span class="math">u²/B + u² = 24/25 &lt; 1</span>.</p>
+      <p>More generally, let <span class="math">B₁ = 1 + h₁₂² P₂</span> and <span class="math">B₂ = 1 + h₂₁² P₁</span>. Theorem 2 guarantees sum capacity with TIN whenever both <span class="math">u₁²/B₁ + u₂² ≤ 1</span> and <span class="math">u₁² + u₂²/B₂ ≤ 1</span> hold. These sufficient conditions leave some individual channels undecided.</p>
+    </details>
+  </div>
+</section>
