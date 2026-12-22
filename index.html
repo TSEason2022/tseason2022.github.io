@@ -242,6 +242,19 @@ html{scroll-behavior:smooth;scroll-padding-top:0}section[id],#contact,#source-wo
 .qrac-highlights p+p{margin-top:12px}
 .qrac-highlights strong{font-weight:600;color:#1e3a8a}
 .qrac-highlights .qrac-parameter{white-space:nowrap}
+#noisy-interference-preprint .qrac-highlights a{white-space:nowrap;color:#28528b;text-decoration:underline;text-decoration-color:#a3bddf;text-underline-offset:3px}
+#noisy-interference-preprint .qrac-highlights a:is(:hover,:focus-visible){color:#1d4ed8;text-decoration-color:currentColor}
+@media(max-width:640px){
+  #noisy-interference-preprint{padding:16px;margin-inline:-14px}
+  #noisy-interference-preprint :is(.title-link,.wlcbc-question){text-wrap:balance}
+  #noisy-interference-preprint .publication-meta{gap:6px 10px}
+  #noisy-interference-preprint .meta-separator{display:none}
+  #noisy-interference-preprint .arxiv-id{flex-basis:100%;text-wrap:balance}
+  #noisy-interference-preprint .action-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #noisy-interference-preprint .btn{padding:10px 4px;min-height:44px;font-size:13px;gap:4px}
+  #noisy-interference-preprint .btn-primary{grid-column:1/-1}
+  #noisy-interference-preprint .btn-secondary svg{display:none}
+}
 @media(max-width:640px){.qrac-highlights{padding:14px}.qrac-highlights p{font-size:12px}}
 </style>
 </head>
@@ -659,11 +672,51 @@ html{scroll-behavior:smooth;scroll-padding-top:0}section[id],#contact,#source-wo
               </div>
             </div>
             
+            <article class="publication-card group mb-6" id="noisy-interference-preprint" style="scroll-margin-top:88px">
+              <h4 class="paper-title"><a href="/papers/noisy-interference/" class="title-link">An Exact Universal Noisy-Interference Region in Reduced Parameters for the Two-User Gaussian Interference Channel</a></h4>
+              <div class="authors-section mb-4">
+                <p class="authors-list"><span class="author-name author-highlight">S. Tan</span><span class="author-separator">,</span> <span class="author-name">S. A. Jafar</span></p>
+                <div class="publication-meta"><a class="meta-item arxiv-id" href="https://arxiv.org/abs/2612.33640" target="_blank" rel="noopener noreferrer">arXiv:2612.33640v1 · New preprint</a><span class="meta-separator">•</span><span class="meta-item year">December 20, 2026</span><span class="meta-separator">•</span><span class="meta-item author-status">First Author</span></div>
+              </div>
+              <div class="wlcbc-intro"><p class="wlcbc-question">When can both receivers treat interference as noise without losing sum rate?</p></div>
+              <div class="qrac-highlights" aria-label="Noisy-interference research highlights">
+                <p><strong>Three teams. One triangle.</strong> In 2009, <a href="https://doi.org/10.1109/TIT.2008.2009793" target="_blank" rel="noopener noreferrer">Shang, Kramer &amp; Chen</a>, <a href="https://doi.org/10.1109/TIT.2008.2009807" target="_blank" rel="noopener noreferrer">Motahari &amp; Khandani</a>, and <a href="https://doi.org/10.1109/TIT.2009.2021380" target="_blank" rel="noopener noreferrer">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class="qrac-parameter">u₁ + u₂ ≤ 1</strong>. All three guarantees stopped at the same line.</p>
+                <p><strong>The exact region is a quarter disk.</strong> We prove that this strategy, with independent full-power Gaussian codebooks, achieves sum capacity on <em>every</em> channel with a given pair of reduced parameters <span class="qrac-parameter">(u₁, u₂)</span> if and only if <strong class="qrac-parameter">u₁² + u₂² ≤ 1</strong>.</p>
+              </div>
+              <div class="action-buttons" aria-label="Noisy-interference paper resources">
+                <a href="/papers/noisy-interference/" class="btn btn-primary">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                    <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 1 1 0 000 2H6a2 2 0 00-2 2v6a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-1a1 1 0 100-2h1a4 4 0 014 4v6a4 4 0 01-4 4H6a4 4 0 01-4-4V7a4 4 0 014-4z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="btn-text">Project page</span>
+                  <span class="btn-shortcut" aria-hidden="true">↗</span>
+                </a>
+                <a href="https://arxiv.org/abs/2612.33640" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>
+                  <span class="btn-text">arXiv</span>
+                </a>
+                <a href="https://arxiv.org/pdf/2612.33640" target="_blank" rel="noopener noreferrer" class="btn btn-secondary pdf-btn">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/>
+                  </svg>
+                  <span class="btn-text">PDF</span>
+                </a>
+                <button class="btn btn-secondary citation-btn" onclick="copyCitation('tan2026noisy')" data-tooltip="Copy BibTeX citation">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+                    <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+                  </svg>
+                  <span class="btn-text">Cite</span>
+                </button>
+              </div>
+            </article>
+
             <article class="publication-card group mb-6" id="three-user-preprint" style="scroll-margin-top:88px">
               <h4 class="paper-title"><a href="/papers/three-user/" class="title-link">The Upload–Broadcast Cost Region of Three-User Linear Computation</a></h4>
               <div class="authors-section mb-4">
                 <p class="authors-list"><span class="author-name author-highlight">S. Tan</span><span class="author-separator">,</span> <span class="author-name">S. A. Jafar</span></p>
-                <div class="publication-meta"><span class="meta-item">eScholarship · New preprint</span><span class="meta-separator">•</span><span class="meta-item year">November 16, 2026</span><span class="meta-separator">•</span><span class="meta-item author-status">First Author</span></div>
+                <div class="publication-meta"><span class="meta-item">eScholarship · Preprint</span><span class="meta-separator">•</span><span class="meta-item year">November 16, 2026</span><span class="meta-separator">•</span><span class="meta-item author-status">First Author</span></div>
               </div>
               <div class="wlcbc-intro"><p class="wlcbc-question">Can upload and download be simultaneously optimal?</p></div>
               <div class="qrac-highlights" aria-label="Three-user computation research highlights">
@@ -1416,6 +1469,15 @@ html{scroll-behavior:smooth;scroll-padding-top:0}section[id],#contact,#source-wo
 <dialog id="citation-dialog" class="citation-dialog" aria-labelledby="citation-title"><header><h2 id="citation-title">BibTeX citation</h2><button id="close-citation" aria-label="Close citation">×</button></header><textarea id="citation-text" aria-label="BibTeX citation text" readonly spellcheck="false"></textarea><button id="copy-citation" class="btn btn-primary">Copy BibTeX ⧉</button><p id="citation-status" role="status" aria-live="polite"></p></dialog>
 <script>
 const citations = {
+              tan2026noisy: `@misc{tan2026noisy,
+                title={An Exact Universal Noisy-Interference Region in Reduced Parameters for the Two-User {Gaussian} Interference Channel},
+                author={Tan, Shuo and Jafar, Syed A.},
+                year={2026},
+                eprint={2612.33640},
+                archivePrefix={arXiv},
+                primaryClass={cs.IT},
+                url={https://arxiv.org/abs/2612.33640}
+              }`,
               tan2026upload: `@misc{tan2026upload,
                 title={The Upload--Broadcast Cost Region of Three-User Linear Computation},
                 author={Tan, Shuo and Jafar, Syed A.},
