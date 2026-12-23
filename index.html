@@ -225,7 +225,10 @@
                 <p class="doi"><a href="https://doi.org/10.1109/TCOMM.2026.3742805">doi.org/10.1109/TCOMM.2026.3742805</a></p>
               </div>
               <p class="paper-question">Can computation happen as part of wireless broadcasting?</p>
-
+              <div class="highlights">
+                <p><strong>From noiseless to wireless.</strong> We extend linear computation broadcast to Gaussian MIMO channels with noisy side information. Each receiver wants a different linear function of the same data. Even a signal <strong class="finding">uncorrelated with every requested output</strong> can improve a receiver’s estimate when combined with its side information.</p>
+                <p>Our <strong>alternating optimization algorithm</strong> updates the receivers’ linear MMSE estimators and the transmit precoder in turn. A single scalar multiplier enforces the power constraint. We prove that the weighted sum of mean-square errors <strong class="finding">never increases and converges</strong>.</p>
+              </div>
               <div class="action-buttons" aria-label="Resources for Wireless computation">
                 <a href="/papers/wlcbc/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://ieeexplore.ieee.org/document/11733873">IEEE</a>
@@ -295,8 +298,9 @@
               </div>
               <p class="paper-question">Can upload and download be simultaneously optimal?</p>
               <div class="highlights">
-                <p><strong>Simultaneous optimality.</strong> For every feasible three-user linear task, the achievable upload and broadcast budgets form a rectangle. One linear code attains both minima.</p>
-                <p>Our <strong>code construction algorithm</strong> computes both minima from matrix ranks, then jointly designs the uploads and the broadcast. At most two instances suffice over the original finite field.</p>
+                <p><strong>A rectangular cost region.</strong> For every feasible three-user linear task, we determine the exact region <strong class="finding parameter">[U*, ∞) × [D*, ∞)</strong>. With just the minimum total upload U*, a relay that starts with no information can match the broadcast cost D* of a fully informed server.</p>
+                <p><strong>Two instances always suffice.</strong> To attain both minima over the original finite field, the minimum linear blocklength is <strong class="block-size parameter">L = 1</strong> if U* and D* are both integers, and <strong class="block-size parameter">L = 2</strong> otherwise.</p>
+                <p><a class="lean-pass" href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/docs/PUBLIC_RECHECK.md"><span aria-hidden="true">✓</span> All Lean 4 checks passed <span aria-hidden="true">↗</span></a> <span class="lean-scope">314/314 modules · 103/103 theorem targets</span></p>
               </div>
               <div class="action-buttons" aria-label="Resources for Three-user computation">
                 <a href="/papers/three-user/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
@@ -339,10 +343,10 @@
                 <div class="publication-meta"><a href="https://arxiv.org/abs/2411.01579">arXiv:2411.01579v3</a><time datetime="2024-11-03">November 3, 2024</time><span class="role">First Author</span></div>
 
               </div>
-              <p class="paper-question">Can coded distributed convolution tolerate stragglers and remain numerically stable?</p>
+              <p class="paper-question">Can we code both the data and the model inside a CNN layer?</p>
               <div class="highlights">
-                <p><strong>Straggler resilience.</strong> We derive the recovery threshold for distributed convolution. It tells us how many replies suffice, regardless of which workers finish first.</p>
-                <p>Our <strong>Numerically Stable Coded Tensor Convolution (NSCTC)</strong> scheme encodes inputs and filters with rotation matrices to limit how much decoding amplifies rounding errors.</p>
+                <p><strong>From matrices to tensors.</strong> We extend coded distributed computing (CDC) from matrix multiplication to CNN convolution. To our knowledge, this is the first scheme for distributed CNN convolution to use <strong class="finding">tensor–matrix products for both encoding and decoding</strong>.</p>
+                <p>Our <strong>FCDCC</strong> framework parallelizes computation across <strong class="finding">both the input data and the model</strong>. We split the input feature map into overlapping regions and group filters by output channel. Workers convolve the coded blocks, so even a single image can be processed across many devices.</p>
               </div>
               <div class="action-buttons" aria-label="Resources for Coded convolution">
                 <a href="/papers/coded-convolution/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
@@ -367,10 +371,10 @@
                 <div class="publication-meta"><a href="https://patents.google.com/patent/CN119514606B/zh">Chinese patent · ZL 2024 1 1553774.7 · Granted</a><time datetime="2025-09-23">September 23, 2025</time><span class="role">Co-inventor</span></div>
 
               </div>
-              <p class="paper-question">How can coded computation accelerate convolutional layers in neural networks?</p>
+              <p class="paper-question">How can a CNN recover an entire layer without waiting for every worker?</p>
               <div class="highlights">
-                <p><strong>Layer acceleration.</strong> We let a neural network start its next layer while slower workers are still computing. The partition of the input and filters balances communication and storage costs.</p>
-                <p>With <strong>polynomial coding</strong>, each worker evaluates a polynomial whose coefficients are the output blocks. The coordinator recovers those blocks by interpolation.</p>
+                <p><strong>The polynomial code behind FCDCC.</strong> Our patented algorithm encodes both the input feature map and the filters. A CNN can start its next layer <strong class="finding">before every worker finishes</strong>.</p>
+                <p>We choose the coding weights so that each output block is a coefficient of a single polynomial. Each worker returns one evaluation. Once enough replies arrive, the coordinator recovers every block by <strong class="finding">polynomial interpolation</strong>.</p>
               </div>
               <div class="action-buttons" aria-label="Resources for Convolution patent">
                 <a href="/papers/coded-cnn-patent/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Convolution patent · Shuo Tan</title>
-  <meta name="description" content="How can coded computation accelerate convolutional layers in neural networks? The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.">
+  <meta name="description" content="How can a CNN recover an entire layer without waiting for every worker? This patent describes the polynomial coding algorithm underlying Flexible Coded Distributed Convolution Computing (FCDCC). It lets a coordinator recover every output block even when some workers are still computing.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/coded-cnn-patent/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing">
-  <meta property="og:description" content="How can coded computation accelerate convolutional layers in neural networks? The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.">
+  <meta property="og:description" content="How can a CNN recover an entire layer without waiting for every worker? This patent describes the polynomial coding algorithm underlying Flexible Coded Distributed Convolution Computing (FCDCC). It lets a coordinator recover every output block even when some workers are still computing.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/coded-cnn-patent/">
   <meta name="citation_title" content="A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing">
   <meta name="citation_publication_date" content="2025/09/23">
@@ -64,8 +64,8 @@
       <div class="hero-copy">
         <p class="eyebrow">Granted patent · September 23, 2025</p>
         <h1>A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing</h1>
-        <p class="lede"><strong>How can coded computation accelerate convolutional layers in neural networks?</strong></p>
-        <p class="summary">The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.</p>
+        <p class="lede"><strong>How can a CNN recover an entire layer without waiting for every worker?</strong></p>
+        <p class="summary">This patent describes the polynomial coding algorithm underlying Flexible Coded Distributed Convolution Computing (FCDCC). It lets a coordinator recover every output block even when some workers are still computing.</p>
         <p class="authors">Yong Li, Shuo Tan, Rui Liu</p>
         <p class="affiliation">Chinese patent · ZL 2024 1 1553774.7</p>
         <div class="actions" aria-label="Project resources">
@@ -78,13 +78,38 @@
     </div>
 
     <nav class="section-nav" aria-label="On this page">
-      <a href="#partition"><span>01</span>Splitting the layer</a>
-      <a href="#recovery"><span>02</span>Recovery</a>
-      <a href="#read"><span>03</span>Read &amp; cite</a>
+      <a href="#polynomial"><span>01</span>FCDCC foundation</a>
+      <a href="#partition"><span>02</span>Splitting the layer</a>
+      <a href="#recovery"><span>03</span>Recovery</a>
+      <a href="#read"><span>04</span>Read &amp; cite</a>
     </nav>
-    <section id="partition" data-nav="Splitting the layer">
+    <section id="polynomial" data-nav="FCDCC foundation">
       <div class="section-head">
         <span class="section-number">01</span>
+        <div>
+          <h2>How does the patent lead to FCDCC?</h2>
+          <p>The key is to encode both operands of a convolution. We assign powers of a variable to input regions and filter groups so that every pair produces a different power. The coefficient of each power is one of the output blocks we want.</p>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="columns">
+          <article class="channel">
+            <span class="label">Patent · Polynomial coding</span>
+            <h3>One convolution per worker</h3>
+            <p>With <i>k</i><sub>A</sub> input regions and <i>k</i><sub>B</sub> filter groups, the output has <i>k</i><sub>A</sub><i>k</i><sub>B</sub> blocks. Each worker evaluates the coded convolution at its own point. Any <i>k</i><sub>A</sub><i>k</i><sub>B</sub> distinct evaluations recover every block by interpolation.</p>
+          </article>
+          <article class="channel">
+            <span class="label">FCDCC · Rotation matrices</span>
+            <h3>Four convolutions per worker</h3>
+            <p>The <a href="/papers/coded-convolution/#tensors">FCDCC construction</a> uses circulant and rotation matrix embeddings to improve numerical stability. For even partition counts and the paper’s decoding conditions, the coordinator needs <i>k</i><sub>A</sub><i>k</i><sub>B</sub>/4 workers, each returning four convolutions.</p>
+          </article>
+        </div>
+        <p class="explain">The two worker thresholds correspond to different workloads per worker. The <a href="https://patents.google.com/patent/CN119514606B/zh#claims">patent claims</a> describe the underlying polynomial construction. <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A of the paper</a> derives the FCDCC recovery threshold.</p>
+      </div>
+    </section>
+    <section id="partition" data-nav="Splitting the layer">
+      <div class="section-head">
+        <span class="section-number">02</span>
         <div>
           <h2>What happens at the edge of a strip?</h2>
           <p>A filter can straddle a cut in an image. We divide the output into bands first, then give each band all the input rows its filters need. Adjacent input strips overlap.</p>
@@ -108,7 +133,7 @@
     </section>
     <section id="recovery" data-nav="Recovery">
       <div class="section-head">
-        <span class="section-number">02</span>
+        <span class="section-number">03</span>
         <div>
           <h2>Why does polynomial interpolation recover the layer?</h2>
           <p>Convolution is bilinear. By assigning weights to each input strip and each filter group, we can arrange for each worker’s result to be a different evaluation of the same polynomial. Its coefficients are the desired output blocks.</p>
@@ -196,7 +221,7 @@
     </section>
     <section id="read" aria-labelledby="read-title">
       <div class="section-head">
-        <span class="section-number">03</span>
+        <span class="section-number">04</span>
         <div>
           <h2 id="read-title">Read &amp; cite</h2>
           <p>Chinese patent · ZL 2024 1 1553774.7 · September 23, 2025</p>

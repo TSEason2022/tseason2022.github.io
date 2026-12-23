@@ -1,34 +1,60 @@
-<section id="design" data-nav="Joint design">
+<section id="signal" data-nav="Side information">
   <div class="section-head">
     <span class="section-number">01</span>
     <div>
-      <h2>How should we design the broadcast?</h2>
-      <p>The transmitter knows which function each receiver wants, how the wireless channel changes the signal, and the form of each receiver’s side information. For Gaussian source data, we seek the linear transmission and estimation rules that minimize the weighted sum of mean-square errors under a power constraint.</p>
+      <h2>Why broadcast a signal that no receiver requested?</h2>
+      <p>In classical linear computation broadcast, the channel and side information are noiseless. In a wireless network, both can be noisy. What a receiver still needs depends on how accurately it can already estimate its requested function.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="callout">A signal can be uncorrelated with every requested output and still be useful once a receiver combines it with its side information.</p>
+    <div class="columns">
+      <article class="channel">
+        <span class="label">A simple illustration</span>
+        <h3>Why send the other variable?</h3>
+        <p>Suppose a user wants <i>a</i> and has a noisy observation of <i>a + b</i>, with <i>a</i> and <i>b</i> independent. Hearing <i>b</i> alone tells the user nothing about <i>a</i>. But together with the observation, it helps the user subtract the unwanted term.</p>
+      </article>
+      <article class="channel">
+        <span class="label">The general principle</span>
+        <h3>Choose from the full source space</h3>
+        <p>If we mix only the requested outputs, we can miss useful signals like <i>b</i>. WLCBC lets the transmitter choose linear combinations from the full source. Each receiver then uses its own noisy side information to interpret the same broadcast.</p>
+      </article>
+    </div>
+    <p class="explain">The <a href="https://arxiv.org/pdf/2608.05692#page=13">conditional covariance calculation</a> in the paper explains which source directions become informative after the receiver uses its side information.</p>
+  </div>
+</section>
+<section id="design" data-nav="Joint design">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2>How should the transmitter and receivers divide the computation?</h2>
+      <p>We model a Gaussian source and a real Gaussian MIMO broadcast channel with arbitrary antenna configurations. Each user requests a linear function and observes a noisy linear function of the same source. Assuming perfect channel knowledge, we minimize the weighted sum of mean-square errors subject to a transmit power constraint.</p>
     </div>
   </div>
   <div class="section-body">
     <div class="columns">
-      <div class="channel">
+      <article class="channel">
         <span class="label">Step 1 · Receivers</span>
-        <h3>Estimate what is missing</h3>
-        <p>Keep the transmitter fixed. Each receiver combines its channel output and local observation to minimize its mean-square error. The local observation determines which parts of the source remain uncertain.</p>
-      </div>
-      <div class="channel">
+        <h3>Estimate what remains uncertain</h3>
+        <p>Fix the transmit precoder. Each user’s optimal linear decoder is a linear minimum mean-square error (LMMSE) estimator. The estimator gives less weight to directions already observed accurately through side information.</p>
+      </article>
+      <article class="channel">
         <span class="label">Step 2 · Transmitter</span>
-        <h3>Choose the next signal</h3>
-        <p>Keep the receivers fixed. Update the linear map from data to transmit antennas to minimize the weighted sum of their errors. A single scalar multiplier enforces the power constraint.</p>
-      </div>
+        <h3>Allocate the available power</h3>
+        <p>Fix the decoders. The precoder update becomes a convex quadratic problem with one power constraint. A single scalar multiplier determines the update, even with many receivers and antennas.</p>
+      </article>
     </div>
-    <p class="explain"><strong>What converges?</strong> With exact updates, the weighted sum of mean-square errors never increases and converges. Every accumulation point satisfies the first-order optimality conditions. Global optimality of the joint design remains unproved.</p>
+    <p class="callout">With exact alternating updates, the weighted sum of mean-square errors never increases and converges. Every accumulation point satisfies the first-order optimality conditions.</p>
+    <p class="explain"><a href="https://arxiv.org/pdf/2608.05692#page=6">Algorithm 1</a> alternates these two steps. <a href="https://arxiv.org/pdf/2608.05692#page=7">Proposition 5</a> establishes this convergence guarantee. Global optimality of the joint design remains open.</p>
     <details>
-      <summary>Find the algorithm and its implementation</summary>
-      <p><a href="https://arxiv.org/pdf/2608.05692#page=6">Algorithm 1</a> alternates the two updates. <a href="https://arxiv.org/pdf/2608.05692#page=7">Proposition 5</a> states the convergence result. The public <a href="https://github.com/TSEason2022/WLCBC-core/blob/main/OTA_LCBC_code_real_new.py">Python implementation</a> exposes the solver as <code>solve_wsmse_ao</code>.</p>
+      <summary>How are the updates implemented?</summary>
+      <p>A thin singular value decomposition reduces the side-information representation. A Schur complement then gives the receiver update. The <a href="https://github.com/TSEason2022/WLCBC-core/blob/main/OTA_LCBC_code_real_new.py">reference implementation</a> alternates the receiver and transmitter updates in <code>solve_wsmse_ao</code>.</p>
     </details>
   </div>
 </section>
 <section id="example" data-nav="Two receivers">
   <div class="section-head">
-    <span class="section-number">02</span>
+    <span class="section-number">03</span>
     <div>
       <h2>How much should a receiver trust its side information?</h2>
       <p>Suppose one receiver knows <i>a</i> and wants <i>b</i>, while another knows <i>b</i> and wants <i>a</i>. A transmitter can satisfy both by sending their sum. Each receiver subtracts the number it already knows.</p>
@@ -46,5 +72,30 @@
       </details>
     </div>
     @FIGURE@
+  </div>
+</section>
+
+<section id="evidence" data-nav="Simulation">
+  <div class="section-head">
+    <span class="section-number">04</span>
+    <div>
+      <h2>How much does the full source space help?</h2>
+      <p>In <a href="https://arxiv.org/pdf/2608.05692#page=12">Experiment 3, Figure 7</a>, the two systems had the same channels, side information, power budget and receiver design. The baseline could transmit mixtures of requested outputs. WLCBC could draw on the entire source.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="columns">
+      <div class="formula">
+        <span class="label">Requested outputs only</span>
+        <span class="math">Total MSE ≈ 5.51 × 10⁻³</span>
+        <p>The transmitter is restricted to the span of the requested functions.</p>
+      </div>
+      <div class="formula dark">
+        <span class="label">WLCBC · Full source</span>
+        <span class="math">Total MSE ≈ 4.17 × 10⁻⁴</span>
+        <p>The transmitter can also exploit directions that complement the receivers’ side information.</p>
+      </div>
+    </div>
+    <p class="explain">The paper reports <strong>92.4% lower total mean-square error</strong> in this four-user simulation with four channel uses and both signal-to-noise ratios at 40 dB. With eight channel uses, the gap narrowed as the baseline gained enough dimensions to carry all requested directions.</p>
   </div>
 </section>

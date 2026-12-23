@@ -227,6 +227,8 @@ def project(p, following):
     info = common(p)
     synopsis = info["synopsis"]
     intro = f'<p class="summary">{synopsis}</p>' if synopsis else ""
+    if optional.exists():
+        intro = "\n".join(filter(None, (intro, read(optional))))
     note = escape(p["author_note"]) if "author_note" in p else source(p)
     ref = source(p) + " · " + display_date(p)
     if "doi" in p:
@@ -237,7 +239,7 @@ def project(p, following):
                   source_label=escape(p["resources"][0][0]), source_url=escape(p["resources"][0][1]),
                   note=note, actions="\n".join(actions), figure="" if inline else figure,
                   layout=" paper-intro" if inline else "",
-                  takeaway=read(optional) if optional.exists() else "", nav="\n".join(nav),
+                  nav="\n".join(nav),
                   sections=sections, number=f"{len(links):02}", reference=ref, links="\n".join(sources),
                   next_path=slug_path(following), next_short=escape(following["short"]))
 
