@@ -292,12 +292,16 @@
     min-height: 44px;
   }
   .action-buttons .btn-primary {
+    grid-column: 1 / -1;
     flex-basis: 100%;
   }
-  .paper-question + .action-buttons:has(> :last-child:nth-child(5)) .btn:not(.btn-primary),
   .paper-question + .action-buttons .btn:nth-last-child(-n + 2),
   #qrac-preprint .action-buttons .btn:nth-last-child(-n + 2) {
     flex-basis: calc(50% - 4px);
+  }
+  .publication-card:not(:is(#wlcbc-article, #noisy-interference-preprint, #qrac-preprint)) .action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-principle {
     font-size: 18px;

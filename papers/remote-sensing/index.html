@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Remote sensing · Shuo Tan</title>
-  <meta name="description" content="Can error-correcting codes make distributed CNN inference more resilient? A single slow device can delay an entire prediction. We study which convolutional layers benefit from coding and how much waiting time we can save while preserving the predictions of a remote-sensing model.">
+  <meta name="description" content="Can error-correcting codes make distributed CNN inference more resilient? We adapt Flexible Coded Distributed Convolution Computing (FCDCC) to individual layers of remote-sensing CNNs. We ask when the time saved by skipping slow workers outweighs the cost of encoding, communication and recovery.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/remote-sensing/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Flexible Coded Distributed Convolution Computing for Resource-Constrained Remote-Sensing CNN Inference">
-  <meta property="og:description" content="Can error-correcting codes make distributed CNN inference more resilient? A single slow device can delay an entire prediction. We study which convolutional layers benefit from coding and how much waiting time we can save while preserving the predictions of a remote-sensing model.">
+  <meta property="og:description" content="Can error-correcting codes make distributed CNN inference more resilient? We adapt Flexible Coded Distributed Convolution Computing (FCDCC) to individual layers of remote-sensing CNNs. We ask when the time saved by skipping slow workers outweighs the cost of encoding, communication and recovery.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/remote-sensing/">
   <meta name="citation_title" content="Flexible Coded Distributed Convolution Computing for Resource-Constrained Remote-Sensing CNN Inference">
   <meta name="citation_publication_date" content="2026/10/05">
@@ -102,7 +102,7 @@
         <p class="eyebrow">Journal article · October 5, 2026</p>
         <h1>Flexible Coded Distributed Convolution Computing for Resource-Constrained <span class="parameter">Remote-Sensing</span> CNN Inference</h1>
         <p class="lede"><strong>Can error-correcting codes make distributed CNN inference more resilient?</strong></p>
-        <p class="summary">A single slow device can delay an entire prediction. We study which convolutional layers benefit from coding and how much waiting time we can save while preserving the predictions of a remote-sensing model.</p>
+        <p class="summary">We adapt Flexible Coded Distributed Convolution Computing (FCDCC) to individual layers of remote-sensing CNNs. We ask when the time saved by skipping slow workers outweighs the cost of encoding, communication and recovery.</p>
         <p class="authors">Rui Liu, Shuo Tan, Xuesong Han, Chuan Fu, Fulin Luo, Kai Wan, Linqi Song, Can Pu, Yong Li</p>
         <p class="affiliation">IEEE Journal on Miniaturization for Air and Space Systems</p>
         <div class="actions" aria-label="Project resources">
@@ -148,7 +148,7 @@
         <span class="section-number">02</span>
         <div>
           <h2>Which workers have to finish?</h2>
-          <p>With uncoded partitioning, a missing tile leaves a hole in the output. Flexible Coded Distributed Convolution Computing (FCDCC) mixes the tasks so that several different groups of workers can supply the information needed to reconstruct the same layer.</p>
+          <p>With uncoded partitioning, a missing tile leaves a hole in the output. FCDCC mixes the tasks so that several different groups of workers can supply the information needed to reconstruct the same layer.</p>
         </div>
       </div>
       <div class="section-body">

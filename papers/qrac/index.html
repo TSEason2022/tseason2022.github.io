@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Quantum random access · Shuo Tan</title>
-  <meta name="description" content="What are the fundamental limits of compressing classical bits into qubits? In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.">
+  <meta name="description" content="What are the fundamental limits of compressing classical bits into qubits?">
   <link rel="canonical" href="https://tseason2022.github.io/papers/qrac/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes">
-  <meta property="og:description" content="What are the fundamental limits of compressing classical bits into qubits? In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.">
+  <meta property="og:description" content="What are the fundamental limits of compressing classical bits into qubits?">
   <meta property="og:url" content="https://tseason2022.github.io/papers/qrac/">
   <meta name="citation_title" content="Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes">
   <meta name="citation_publication_date" content="2026/07/11">
@@ -68,7 +68,7 @@
         <p class="eyebrow">Preprint · July 11, 2026</p>
         <h1>Optimal Average Success Probabilities of Binary <span class="parameter">(n, n−1)</span> and <span class="parameter">(n, n−2)</span> Quantum Random Access Codes</h1>
         <p class="lede"><strong>What are the fundamental limits of compressing classical bits into qubits?</strong></p>
-        <p class="summary">In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.</p>
+
         <p class="authors">Shuo Tan &amp; Syed A. Jafar</p>
         <p class="affiliation">Electrical Engineering &amp; Computer Science · UC Irvine</p>
         <div class="actions" aria-label="Project resources">
@@ -82,14 +82,26 @@
     </div>
 
     <nav class="section-nav" aria-label="On this page">
-      <a href="#families"><span>01</span>Exact limits</a>
-      <a href="#one-bit"><span>02</span>An example</a>
-      <a href="#long-version"><span>03</span>Long version</a>
+      <a href="#long-version"><span>01</span>Abstract</a>
+      <a href="#families"><span>02</span>Exact limits</a>
+      <a href="#one-bit"><span>03</span>An example</a>
       <a href="#read"><span>04</span>Read &amp; cite</a>
     </nav>
-    <section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
+    <section id="long-version" data-nav="Abstract" aria-labelledby="qrac-long-title">
       <div class="section-head">
         <span class="section-number">01</span>
+        <div>
+          <h2 id="qrac-long-title"><span id="abstract-title">Abstract</span></h2>
+        </div>
+      </div>
+      <div class="section-body qrac-abstract" id="abstract">
+        <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
+        <p class="archive-note">The <a href="/papers/qrac/qrac-long-version.pdf">long version</a> was deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The PDF is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+      </div>
+    </section>
+    <section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
+      <div class="section-head">
+        <span class="section-number">02</span>
         <div>
           <h2 id="qrac-families-title">How reliably can we recover a bit?</h2>
           <p>Suppose we encode <i>n</i> uniformly random bits in <i>m</i> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <span class="parameter">(n, n−1)</span> and the construction of Akibue and collaborators for <span class="parameter">(n, n−2)</span> attain the optimal average success probability.</p>
@@ -113,7 +125,7 @@
     </section>
     <section id="one-bit" data-nav="An example" aria-labelledby="qrac-one-title">
       <div class="section-head">
-        <span class="section-number">02</span>
+        <span class="section-number">03</span>
         <div>
           <h2 id="qrac-one-title">Can a joint encoding beat three separate pairs?</h2>
           <p>The case <span class="math">(6, 3)</span> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
@@ -191,22 +203,6 @@
             <p class="qrac-note">Each choice uses a fresh encoding of the same six bits.</p>
           </figcaption>
         </figure>
-      </div>
-    </section>
-    <section id="long-version" data-nav="Long version" aria-labelledby="qrac-long-title">
-      <div class="section-head">
-        <span class="section-number">03</span>
-        <div>
-          <h2 id="qrac-long-title">The long version</h2>
-          <p>Shuo Tan and Syed A. Jafar · Department of Electrical Engineering and Computer Science, University of California, Irvine</p>
-          <p>Deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The <a href="/papers/qrac/qrac-long-version.pdf">archived PDF</a> is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
-        </div>
-      </div>
-      <div class="section-body">
-        <details id="abstract" class="qrac-abstract">
-          <summary id="abstract-title">Abstract of the long version</summary>
-          <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
-        </details>
       </div>
     </section>
     <section id="read" aria-labelledby="read-title">

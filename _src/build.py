@@ -96,7 +96,7 @@ def common(p):
     heading = re.sub(r"\(n, n−[12]\)|(?:Two|Three)-User|Remote-Sensing",
                      r'<span class="parameter">\g<0></span>', info["title"])
     lead = f'<strong>{escape(p["answer"])}</strong> ' if p.get("answer") else ""
-    return dict(info, heading=heading, synopsis=lead + p["summary"],
+    return dict(info, heading=heading, synopsis=lead + p.get("summary", ""),
                 bibtex=escape(bibtex(p)), path=slug_path(p))
 
 
@@ -223,12 +223,15 @@ def project(p, following):
         actions.append(f'<a class="button{primary}" href="{escape(url)}">{escape(label)}'
                        ' <span aria-hidden="true">↗</span></a>')
     kind = {"journal": "Journal article", "patent": "Granted patent", "preprint": "Preprint"}[p["kind"]]
-    description = p["question"] + " " + p.get("answer", p["summary"])
+    description = " ".join(filter(None, (p["question"], p.get("answer") or p.get("summary"))))
+    info = common(p)
+    synopsis = info["synopsis"]
+    intro = f'<p class="summary">{synopsis}</p>' if synopsis else ""
     note = escape(p["author_note"]) if "author_note" in p else source(p)
     ref = source(p) + " · " + display_date(p)
     if "doi" in p:
         ref += f' · <a href="https://doi.org/{p["doi"]}">{p["doi"]}</a>'
-    return render("project", **common(p), description=escape(description), canonical=canonical,
+    return render("project", **info, intro=intro, description=escape(description), canonical=canonical,
                   metatags=tags, schema=schema, local="\n".join(local),
                   eyebrow=f'{kind} · {display_date(p)}', authors=byline(p["authors"]),
                   source_label=escape(p["resources"][0][0]), source_url=escape(p["resources"][0][1]),

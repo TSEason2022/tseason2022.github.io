@@ -75,7 +75,11 @@
     "role": "Co-author",
     "source": "IEEE Journal on Miniaturization for Air and Space Systems",
     "question": "Can error-correcting codes make distributed CNN inference more resilient?",
-    "summary": "A single slow device can delay an entire prediction. We study which convolutional layers benefit from coding and how much waiting time we can save while preserving the predictions of a remote-sensing model.",
+    "summary": "We adapt Flexible Coded Distributed Convolution Computing (FCDCC) to individual layers of remote-sensing CNNs. We ask when the time saved by skipping slow workers outweighs the cost of encoding, communication and recovery.",
+    "card_highlights": [
+      "<strong>Selective coding.</strong> We study when the time saved by avoiding slow workers outweighs the cost of coding. In our remote-sensing tests, we reduced delays while preserving the model’s predictions.",
+      "We apply <strong>Flexible Coded Distributed Convolution Computing (FCDCC)</strong> to selected layers. Each worker processes coded inputs and filters so the coordinator can recover the output from any admissible set of replies."
+    ],
     "resources": [
       [
         "IEEE",
@@ -172,8 +176,11 @@
     "role": "First Author",
     "source": "eScholarship",
     "question": "Can upload and download be simultaneously optimal?",
-    "answer": "Both minima. One code.",
-    "summary": "For every feasible three-user linear task, we minimize total upload and common broadcast together. A linear code over the original field achieves both minima using at most two instances.",
+    "summary": "Two uploads of the same minimum size can lead to different broadcast costs. Our algorithm computes both minima from matrix ranks and selects the information each user sends so that the relay can also broadcast at minimum cost.",
+    "card_highlights": [
+      "<strong>Simultaneous optimality.</strong> For every feasible three-user linear task, the achievable upload and broadcast budgets form a rectangle. One linear code attains both minima.",
+      "Our <strong>code construction algorithm</strong> computes both minima from matrix ranks, then jointly designs the uploads and the broadcast. At most two instances suffice over the original finite field."
+    ],
     "resources": [
       [
         "Preprint",
@@ -234,7 +241,6 @@
     "role": "First Author",
     "source": "arXiv:2607.10414v3",
     "question": "What are the fundamental limits of compressing classical bits into qubits?",
-    "summary": "In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.",
     "resources": [
       [
         "arXiv",
@@ -299,7 +305,11 @@
     "role": "First Author",
     "source": "arXiv:2411.01579v3",
     "question": "Can coded distributed convolution tolerate stragglers and remain numerically stable?",
-    "summary": "Coding lets us recover a convolution even when some workers fall behind. The challenge is to keep the decoding step from amplifying small rounding errors. We address both problems by encoding the inputs and filters with rotation matrices.",
+    "summary": "Our Numerically Stable Coded Tensor Convolution (NSCTC) algorithm encodes both input regions and filter groups. Rotation matrices let us recover the convolution from a subset of workers while controlling the amplification of rounding errors.",
+    "card_highlights": [
+      "<strong>Straggler resilience.</strong> We derive the recovery threshold for distributed convolution. It tells us how many replies suffice, regardless of which workers finish first.",
+      "Our <strong>Numerically Stable Coded Tensor Convolution (NSCTC)</strong> scheme encodes inputs and filters with rotation matrices to limit how much decoding amplifies rounding errors."
+    ],
     "resources": [
       [
         "arXiv",
@@ -351,7 +361,11 @@
     "role": "Co-inventor",
     "source": "Chinese patent · ZL 2024 1 1553774.7",
     "question": "How can coded computation accelerate convolutional layers in neural networks?",
-    "summary": "We distribute coded combinations of input regions and filters across workers. As soon as enough results arrive, the next layer can begin, even if some workers are still computing.",
+    "summary": "The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.",
+    "card_highlights": [
+      "<strong>Layer acceleration.</strong> We let a neural network start its next layer while slower workers are still computing. The partition of the input and filters balances communication and storage costs.",
+      "With <strong>polynomial coding</strong>, each worker evaluates a polynomial whose coefficients are the output blocks. The coordinator recovers those blocks by interpolation."
+    ],
     "resources": [
       [
         "Patent",

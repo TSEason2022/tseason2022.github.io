@@ -2,44 +2,21 @@
   <div class="section-head">
     <span class="section-number">01</span>
     <div>
-      <h2 id="model-title">Compute what is needed.<br />Communicate only what is necessary.</h2>
-      <p>
-        Each user sees a different linear view of the same source and wants a prescribed linear function. A
-        relay connects their information, but starts with none of its own.
-      </p>
+      <h2 id="model-title">What does the relay need to know?</h2>
+      <p>Three users observe different linear functions of a common source. Each wants to compute another linear function. The relay starts with no information about the source.</p>
     </div>
   </div>
   <div class="section-body">
-    <div class="model-grid">
-      <div class="model-step">
-        <p class="step-label">LOCAL INFORMATION</p>
-        <h3>Three views of one source</h3>
-        <p>
-          For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes
-          <span class="math">w′<sub>i</sub> = x<sup>T</sup>V′<sub>i</sub></span> and requests
-          <span class="math">w<sub>i</sub> = x<sup>T</sup>V<sub>i</sub></span
-          >. The observation and demand matrices are known when the code is designed.
-        </p>
-        <div class="model-formula">User i: &nbsp; w′<sub>i</sub> → w<sub>i</sub></div>
+    <div class="columns illustration">
+      <div class="discussion">
+        <h3>Local information</h3>
+        <p>For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes <span class="math">xᵀV′<sub>i</sub></span> and requests <span class="math">xᵀV<sub>i</sub></span>. The code designer knows all six matrices.</p>
+        <h3>Total upload</h3>
+        <p>Each user sends the relay one message computed from its local observations. The upload cost <span class="math">U</span> counts the total length of the three messages per instance.</p>
+        <h3>Common broadcast</h3>
+        <p>The relay sends a single message to all three users. Each must recover its requested function exactly from this message and its own observations. The broadcast cost <span class="math">D</span> counts the message once per instance.</p>
       </div>
-      <div class="model-step">
-        <p class="step-label">UPLOAD</p>
-        <h3>Local encoders, separate links</h3>
-        <p>
-          Each user sends one noninteractive message computed only from its own observations. The relay
-          receives all three messages individually. The upload cost adds the three users’ contributions.
-        </p>
-        <div class="model-formula">U = total upload per instance</div>
-      </div>
-      <div class="model-step">
-        <p class="step-label">BROADCAST / DOWNLOAD</p>
-        <h3>One message serves everyone</h3>
-        <p>
-          The relay sends a common broadcast. Each user combines it with its own observations to recover its
-          demand, with zero error for every source realization.
-        </p>
-        <div class="model-formula">D = common broadcast per instance</div>
-      </div>
+      @FIGURE@
     </div>
     <div class="scope-note">
       <strong>Model scope</strong>
@@ -57,11 +34,11 @@
   <div class="section-head">
     <span class="section-number">02</span>
     <div>
-      <h2 id="result-title">Both minima. One optimal corner.</h2>
+      <h2 id="result-title">What is the achievable cost region?</h2>
       <p>
         For every feasible three-user linear task, the upload–broadcast budget region is a rectangle.
-        Achieving the best upload cost does not require sacrificing the best broadcast cost—provided the
-        code is designed jointly.
+        Its lower-left corner is achievable by jointly designing the users’ uploads and the relay’s
+        broadcast.
       </p>
     </div>
   </div>
@@ -179,7 +156,7 @@
   <div class="section-head">
     <span class="section-number">03</span>
     <div>
-      <h2 id="example-title">Eight bits up. Three bits down.<br />Two computations, together.</h2>
+      <h2 id="example-title">How can two instances share one code?</h2>
       <p>
         Try the paper’s binary example. Each instance contains five source bits. Jointly coding two
         instances reaches <span class="math">U* = 4</span> and <span class="math">D* = 3/2</span>. Here
@@ -455,10 +432,10 @@
   <div class="section-head">
     <span class="section-number">04</span>
     <div>
-      <h2 id="construction-title">The choice of upload matters.</h2>
+      <h2 id="construction-title">Why must the two stages be designed together?</h2>
       <p>
-        Two stages with separate minima do not automatically yield a jointly optimal system. The relay must
-        receive the right information—not merely the fewest bits.
+        Two stages with separate minima do not automatically yield a jointly optimal system. The choice of uploads
+        determines which linear combinations the relay can broadcast.
       </p>
     </div>
   </div>
@@ -489,8 +466,8 @@
       </div>
     </div>
     <p class="joint-caption">
-      Source: the preprint’s introductory example, equations (1)–(3). More generally, the construction
-      coordinates subspace choices and the full 15-entry LCBC broadcast profile before taking its maximum.
+      Equations (1)–(3) of the preprint give this example. In general, the construction coordinates
+      subspace choices across the full 15-entry LCBC broadcast profile before taking its maximum.
     </p>
     <details class="details">
       <summary>Where does data shuffling fit?</summary>
@@ -508,10 +485,11 @@
   <div class="section-head">
     <span class="section-number">05</span>
     <div>
-      <h2 id="resources-title">Run the construction.<br />Inspect the formal proofs.</h2>
+      <h2 id="resources-title">How do we construct and verify an optimal code?</h2>
       <p>
-        Two complementary resources accompany the paper: executable finite-field algorithms and a Lean
-        formalization of the mathematical statements.
+        The algorithm uses the ranks of the observation and demand matrices to compute the optimal costs.
+        It chooses one instance when both costs are integers and two otherwise. The Lean formalization
+        establishes the mathematical guarantees behind that choice.
       </p>
     </div>
   </div>
@@ -522,8 +500,9 @@
         <div class="resource-main">
           <h3>From matrices to a working code.</h3>
           <p>
-            Supply three observation matrices and three demand matrices. The Python package returns local
-            upload encoders, a relay broadcast encoder, and all three user decoders.
+            The algorithm selects a relay subspace that the users can generate locally and that supports
+            an optimal common broadcast. It constructs the encoders and decoders, then checks their
+            matrix identities over the original field.
           </p>
           <ul>
             <li>Exact finite-field arithmetic, including extension fields.</li>

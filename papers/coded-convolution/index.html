@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Coded convolution · Shuo Tan</title>
-  <meta name="description" content="Can coded distributed convolution tolerate stragglers and remain numerically stable? Coding lets us recover a convolution even when some workers fall behind. The challenge is to keep the decoding step from amplifying small rounding errors. We address both problems by encoding the inputs and filters with rotation matrices.">
+  <meta name="description" content="Can coded distributed convolution tolerate stragglers and remain numerically stable? Our Numerically Stable Coded Tensor Convolution (NSCTC) algorithm encodes both input regions and filter groups. Rotation matrices let us recover the convolution from a subset of workers while controlling the amplification of rounding errors.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/coded-convolution/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Flexible Coded Distributed Convolution Computing for Enhanced Straggler Resilience and Numerical Stability in Distributed CNNs">
-  <meta property="og:description" content="Can coded distributed convolution tolerate stragglers and remain numerically stable? Coding lets us recover a convolution even when some workers fall behind. The challenge is to keep the decoding step from amplifying small rounding errors. We address both problems by encoding the inputs and filters with rotation matrices.">
+  <meta property="og:description" content="Can coded distributed convolution tolerate stragglers and remain numerically stable? Our Numerically Stable Coded Tensor Convolution (NSCTC) algorithm encodes both input regions and filter groups. Rotation matrices let us recover the convolution from a subset of workers while controlling the amplification of rounding errors.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/coded-convolution/">
   <meta name="citation_title" content="Flexible Coded Distributed Convolution Computing for Enhanced Straggler Resilience and Numerical Stability in Distributed CNNs">
   <meta name="citation_publication_date" content="2024/11/03">
@@ -91,7 +91,7 @@
         <p class="eyebrow">Preprint · November 3, 2024</p>
         <h1>Flexible Coded Distributed Convolution Computing for Enhanced Straggler Resilience and Numerical Stability in Distributed CNNs</h1>
         <p class="lede"><strong>Can coded distributed convolution tolerate stragglers and remain numerically stable?</strong></p>
-        <p class="summary">Coding lets us recover a convolution even when some workers fall behind. The challenge is to keep the decoding step from amplifying small rounding errors. We address both problems by encoding the inputs and filters with rotation matrices.</p>
+        <p class="summary">Our Numerically Stable Coded Tensor Convolution (NSCTC) algorithm encodes both input regions and filter groups. Rotation matrices let us recover the convolution from a subset of workers while controlling the amplification of rounding errors.</p>
         <p class="authors">Shuo Tan, Rui Liu, Xuesong Han, Xianlei Long, Kai Wan, Linqi Song, Yong Li</p>
         <p class="affiliation">arXiv:2411.01579v3</p>
         <div class="actions" aria-label="Project resources">
@@ -114,16 +114,16 @@
         <span class="section-number">01</span>
         <div>
           <h2>How can we divide the work across a network?</h2>
-          <p>A convolutional layer can be split along two dimensions. Dividing the image separates spatial regions, while dividing the filters separates output channels. Choosing both partitions lets us adjust the workload of each device.</p>
+          <p>The <a href="https://arxiv.org/pdf/2411.01579v3#page=6">NSCTC algorithm</a> divides the layer along two dimensions. The number of input regions and the number of filter groups together determine each worker’s workload.</p>
         </div>
       </div>
       <div class="section-body columns illustration">
         <div class="discussion">
-          <h3>Split the image</h3>
+          <h3>Adaptive-Padding Coded Partitioning</h3>
           <p>A filter can straddle the boundary between two regions. We start with the output rows each worker must produce and work backwards to find the input rows it needs.</p>
           <p>Try two adjacent strips. A 3 × 3 filter moving one pixel at a time needs two rows of overlap, even though the output strips are disjoint.</p>
-          <h3>Group the filters</h3>
-          <p>Each filter produces one output channel. Pairing a strip with a group of filters gives one block of the output tensor.</p>
+          <h3>Kernel-Channel Coded Partitioning</h3>
+          <p>Each filter produces one output channel. Pairing a strip with a group of filters gives one block of the output tensor. See <a href="https://arxiv.org/pdf/2411.01579v3#page=8">Algorithms 2 and 3</a> for the two partitioning rules.</p>
         </div>
         <figure class="hero-art">
           <div class="art-top"><strong>Overlapping input strips</strong><span>3 × 3 filter</span></div>
@@ -184,7 +184,7 @@
         <span class="section-number">02</span>
         <div>
           <h2>How many workers must finish?</h2>
-          <p>In an uncoded system, a single missing block can delay the layer. We mix the input strips and the filter groups separately using rotation matrices. Each worker computes four convolutions from two coded strips and two coded filter groups.</p>
+          <p>In an uncoded system, a single missing block can delay the layer. We adapt circulant and rotation matrix embedding (CRME) to convolution. Rotation matrices mix the input strips and the filter groups separately. Each worker computes four convolutions from two coded strips and two coded filter groups.</p>
         </div>
       </div>
       <div class="section-body">
