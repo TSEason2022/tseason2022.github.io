@@ -89,13 +89,27 @@ def source(p):
 
 
 def common(p):
-    keys = ("slug", "anchor", "short", "title", "question", "answer")
+    keys = ("slug", "anchor", "short", "title", "question")
     info = {key: escape(p[key]) for key in keys}
-    # Intro, summary and project fragments are trusted, author-edited HTML.
+    # Summaries, highlights and project fragments are trusted, author-edited HTML.
     # Keep short mathematical expressions together without changing metadata.
     heading = re.sub(r"\(n, n−[12]\)|(?:Two|Three)-User|Remote-Sensing",
                      r'<span class="parameter">\g<0></span>', info["title"])
-    return dict(info, heading=heading, summary=p["summary"], bibtex=escape(bibtex(p)), path=slug_path(p))
+    lead = f'<strong>{escape(p["answer"])}</strong> ' if p.get("answer") else ""
+    return dict(info, heading=heading, synopsis=lead + p["summary"],
+                bibtex=escape(bibtex(p)), path=slug_path(p))
+
+
+def highlights(p, synopsis):
+    """A question can stand alone, introduce the project synopsis, or have its own highlights."""
+    if "card_highlights" in p:
+        paragraphs = p["card_highlights"]
+    elif "answer" in p:
+        paragraphs = [p.get("intro", ""), synopsis]
+    else:
+        return ""
+    body = "\n".join("  <p>" + t + "</p>" if t else "" for t in paragraphs)
+    return '<div class="highlights">\n' + body + '\n</div>'
 
 
 def card(p, newest):
@@ -115,7 +129,7 @@ def card(p, newest):
     info = common(p)
     info["bibtex"] = info["bibtex"].replace("\n", "&#10;")
     return render("card", **info, byline=byline(p["authors"], True), meta=meta,
-                  doi=doi_line, intro="<p>" + p["intro"] + "</p>" if "intro" in p else "",
+                  doi=doi_line, highlights=highlights(p, info["synopsis"]),
                   resources="\n".join(actions))
 
 
@@ -174,6 +188,14 @@ def project(p, following):
     canonical = urljoin(ORIGIN, slug_path(p))
     tags, schema = metadata(p, canonical)
     sections = read(folder / "sections.html")
+    figure = '<figure class="hero-art">\n' + indent(read(folder / "art.html"), "  ") + '\n</figure>'
+    # Examples belong next to the argument they illustrate. Other projects lead with their figure.
+    inline = re.findall(r"(?m)^( *)@FIGURE@$", sections)
+    if len(inline) > 1:
+        raise ValueError(f"{slug} must place its illustration only once")
+    if inline:
+        token = inline[0] + "@FIGURE@"
+        sections = sections.replace(token, indent(figure, inline[0]), 1)
     links = re.findall(r'<section\s+id="([^"]+)"\s+data-nav="([^"]+)"', sections)
     if not links or len(links) != len(re.findall(r"<section\b", sections)):
         raise ValueError(f"{slug} needs a nav label for each section")
@@ -201,7 +223,7 @@ def project(p, following):
         actions.append(f'<a class="button{primary}" href="{escape(url)}">{escape(label)}'
                        ' <span aria-hidden="true">↗</span></a>')
     kind = {"journal": "Journal article", "patent": "Granted patent", "preprint": "Preprint"}[p["kind"]]
-    description = p["question"] + " " + p["answer"]
+    description = p["question"] + " " + p.get("answer", p["summary"])
     note = escape(p["author_note"]) if "author_note" in p else source(p)
     ref = source(p) + " · " + display_date(p)
     if "doi" in p:
@@ -210,7 +232,8 @@ def project(p, following):
                   metatags=tags, schema=schema, local="\n".join(local),
                   eyebrow=f'{kind} · {display_date(p)}', authors=byline(p["authors"]),
                   source_label=escape(p["resources"][0][0]), source_url=escape(p["resources"][0][1]),
-                  note=note, actions="\n".join(actions), art=read(folder / "art.html"),
+                  note=note, actions="\n".join(actions), figure="" if inline else figure,
+                  layout=" paper-intro" if inline else "",
                   takeaway=read(optional) if optional.exists() else "", nav="\n".join(nav),
                   sections=sections, number=f"{len(links):02}", reference=ref, links="\n".join(sources),
                   next_path=slug_path(following), next_short=escape(following["short"]))

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Quantum random access · Shuo Tan</title>
-  <meta name="description" content="Six bits. Three qubits. How well can we recover a bit chosen after encoding? Three pairs are enough.">
+  <meta name="description" content="What are the fundamental limits of compressing classical bits into qubits? In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/qrac/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes">
-  <meta property="og:description" content="Six bits. Three qubits. How well can we recover a bit chosen after encoding? Three pairs are enough.">
+  <meta property="og:description" content="What are the fundamental limits of compressing classical bits into qubits? In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/qrac/">
   <meta name="citation_title" content="Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes">
   <meta name="citation_publication_date" content="2026/07/11">
@@ -63,12 +63,12 @@
     </nav>
   </header>
   <main id="main">
-    <div class="hero">
+    <div class="hero paper-intro">
       <div class="hero-copy">
         <p class="eyebrow">Preprint · July 11, 2026</p>
         <h1>Optimal Average Success Probabilities of Binary <span class="parameter">(n, n−1)</span> and <span class="parameter">(n, n−2)</span> Quantum Random Access Codes</h1>
-        <p class="lede"><strong>Six bits. Three qubits. How well can we recover a bit chosen after encoding?</strong></p>
-        <p class="summary"><strong>Three pairs are enough.</strong> The long version proves that three independent two-bit codes attain the optimum for (6, 3). We also determine the exact average success probability for the (n, n−1) and (n, n−2) families.</p>
+        <p class="lede"><strong>What are the fundamental limits of compressing classical bits into qubits?</strong></p>
+        <p class="summary">In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.</p>
         <p class="authors">Shuo Tan &amp; Syed A. Jafar</p>
         <p class="affiliation">Electrical Engineering &amp; Computer Science · UC Irvine</p>
         <div class="actions" aria-label="Project resources">
@@ -78,108 +78,21 @@
           <a class="button" href="#read">Cite</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <div class="art-top"><strong>Six bits · Three qubits</strong><span>Corollary 2</span></div>
-        <svg viewBox="0 0 440 300" role="img" aria-labelledby="qrac-art-title qrac-art-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="qrac-art-title">A six-bit message encoded in three qubits</title>
-          <desc id="qrac-art-desc">The pairs 10, 01 and 11 determine three qubit states. Each arrow shows a state in the X–Z plane. Measuring Z reads the first bit of the pair. Measuring X reads the second.</desc>
-          <defs>
-            <marker id="qrac-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto">
-              <path d="M0 0 8 4 0 8Z" fill="#146c61"/>
-            </marker>
-            <g id="qrac-plane">
-              <circle r="48" fill="white" stroke="#b6c9e5" stroke-width="1.6"/>
-              <path d="M-48 0H52M0 48V-52" fill="none" stroke="#b6c9e5" stroke-width="1.4"/>
-              <g fill="#637894" font-size="14" font-family="Georgia,serif" font-style="italic">
-                <text x="59" y="5">X</text><text x="7" y="-51">Z</text>
-              </g>
-              <circle r="3.5" fill="#203a5d"/>
-            </g>
-            <g id="qrac-pair">
-              <rect x="-47" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
-              <rect x="4" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
-              <path d="M0 32V60m-5-5 5 5 5-5" fill="none" stroke="#748bb0" stroke-width="1.6" stroke-linejoin="round"/>
-            </g>
-          </defs>
-          <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle" fill="#203a5d">
-            <g font-size="15" font-weight="600" fill="#52647b">
-              <text x="78" y="22">Bits 1–2</text><text x="218" y="22">Bits 3–4</text><text x="358" y="22">Bits 5–6</text>
-            </g>
-            <use href="#qrac-pair" x="78" y="60"/><use href="#qrac-pair" x="218" y="60"/><use href="#qrac-pair" x="358" y="60"/>
-            <rect id="qrac-selected" x="222" y="38" width="43" height="44" rx="8" fill="#dce8ff" stroke="#2454d5" stroke-width="2.5"/>
-            <g font-size="23" font-weight="600">
-              <text x="52.5" y="68">1</text><text x="103.5" y="68">0</text>
-              <text x="192.5" y="68">0</text><text x="243.5" y="68">1</text>
-              <text x="332.5" y="68">1</text><text x="383.5" y="68">1</text>
-            </g>
-            <use href="#qrac-plane" x="78" y="197"/><use href="#qrac-plane" x="218" y="197"/><use href="#qrac-plane" x="358" y="197"/>
-            <g id="qrac-measure" transform="translate(218 197)">
-              <circle r="48" fill="none" stroke="#2454d5" stroke-width="2.3"/>
-              <path id="qrac-axis" d="M-48 0H48" stroke="#2454d5" stroke-width="3" stroke-linecap="round"/>
-            </g>
-            <g stroke="#146c61" stroke-width="3.8" marker-end="url(#qrac-tip)">
-              <path d="M78 197l33.94 33.94"/><path d="M218 197l-33.94-33.94"/><path d="M358 197l-33.94 33.94"/>
-            </g>
-            <g font-size="16" font-weight="600">
-              <text x="78" y="276">Qubit 1</text><text x="218" y="276">Qubit 2</text><text x="358" y="276">Qubit 3</text>
-            </g>
-          </g>
-        </svg>
-        <figcaption>
-          <div id="qrac-picker" role="group" aria-label="Choose a bit position" hidden>
-            <span>Ask for bit</span>
-            <button type="button" aria-pressed="false">1</button>
-            <button type="button" aria-pressed="false">2</button>
-            <button type="button" aria-pressed="false">3</button>
-            <button type="button" aria-pressed="true">4</button>
-            <button type="button" aria-pressed="false">5</button>
-            <button type="button" aria-pressed="false">6</button>
-          </div>
-          <p id="qrac-answer" aria-live="polite" aria-atomic="true">For bit 4, measure qubit 2 along X. The probability of reading the correct value, 1, is ½(1 + 1/√2).</p>
-          <p class="qrac-note">Each choice uses a fresh encoding of the same six bits.</p>
-        </figcaption>
-      </figure>
+
     </div>
 
     <nav class="section-nav" aria-label="On this page">
-      <a href="#one-bit"><span>01</span>One bit</a>
-      <a href="#families"><span>02</span>Exact limits</a>
+      <a href="#families"><span>01</span>Exact limits</a>
+      <a href="#one-bit"><span>02</span>An example</a>
       <a href="#long-version"><span>03</span>Long version</a>
       <a href="#read"><span>04</span>Read &amp; cite</a>
     </nav>
-    <section id="one-bit" data-nav="One bit" aria-labelledby="qrac-one-title">
+    <section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
       <div class="section-head">
         <span class="section-number">01</span>
         <div>
-          <h2 id="qrac-one-title">Encode first. Choose the bit later.</h2>
-          <p>A sender gets a uniformly random six-bit string and sends three qubits. Only then does the receiver learn which bit to recover. Each position is equally likely. Could a single encoding of all six bits beat three independent encodings of two bits each?</p>
-        </div>
-      </div>
-      <div class="section-body">
-        <div class="columns">
-          <article class="channel">
-            <span class="label">A construction</span>
-            <h3>Give each pair one qubit</h3>
-            <p>For the string <span class="math">10 01 11</span>, bit 4 is the second bit of the middle pair. Measure the middle qubit along X to read it. If the receiver had been asked for bit 3, the same qubit would have been measured along Z instead.</p>
-          </article>
-          <article class="channel">
-            <span class="label">Long version · Corollary 2</span>
-            <h3>Three pairs are enough</h3>
-            <p>The construction succeeds with probability <span class="math">½(1 + 1/√2)</span> for each bit. We prove that no encoding into three qubits can do better on average, even if it encodes all six bits jointly.</p>
-          </article>
-        </div>
-        <details>
-          <summary>Why does either choice give the same probability?</summary>
-          <p>The green arrows show qubit states in the X–Z plane of the Bloch sphere. The first bit sets the sign of the Z component and the second sets the sign of the X component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude <span class="math">1/√2</span>, so either measurement returns the correct sign with probability <span class="math">½(1 + 1/√2)</span>.</p>
-        </details>
-      </div>
-    </section>
-    <section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
-      <div class="section-head">
-        <span class="section-number">02</span>
-        <div>
-          <h2 id="qrac-families-title">What if we save just one or two qubits?</h2>
-          <p>For a binary quantum random access code (QRAC), the sender compresses <span class="math">n</span> classical bits into <span class="math">m</span> qubits. Suzuki’s construction saves one qubit. Akibue and collaborators’ construction saves two. We prove that both attain the best possible average success probability.</p>
+          <h2 id="qrac-families-title">How reliably can we recover a bit?</h2>
+          <p>Suppose we encode <i>n</i> uniformly random bits in <i>m</i> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <span class="parameter">(n, n−1)</span> and the construction of Akibue and collaborators for <span class="parameter">(n, n−2)</span> attain the optimal average success probability.</p>
         </div>
       </div>
       <div class="section-body">
@@ -195,7 +108,89 @@
             <p>If each bit can be read very reliably, a measurement called the pretty good measurement can reconstruct a candidate string with few errors on average. The dimension of the quantum state limits how few errors are possible. The two bounds meet.</p>
           </article>
         </div>
-        <p class="explain">The <a href="/papers/qrac/qrac-long-version.pdf#page=11">long version</a> also gives a linear program that bounds the average success probability for general pairs <span class="math">(n, m)</span>. At <a href="/papers/qrac/qrac-long-version.pdf#page=16">(6, 3)</a>, this upper bound meets the three-pair construction. For other parameters, an upper bound alone does not establish the optimum.</p>
+        <p class="explain">For general <span class="math">(n, m)</span>, the same constraints give a <a href="/papers/qrac/qrac-long-version.pdf#page=11">linear program</a> that upper-bounds the success probability of any code. Our <a href="https://github.com/TSEason2022/QRAC-LP">LP toolkit</a> gives tighter numerical bounds than the analytic benchmarks in the high-rate regimes we tested. When a construction meets a proven upper bound, we know the exact optimum.</p>
+      </div>
+    </section>
+    <section id="one-bit" data-nav="An example" aria-labelledby="qrac-one-title">
+      <div class="section-head">
+        <span class="section-number">02</span>
+        <div>
+          <h2 id="qrac-one-title">Can a joint encoding beat three separate pairs?</h2>
+          <p>The case <span class="math">(6, 3)</span> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
+        </div>
+      </div>
+      <div class="section-body columns illustration">
+        <div class="discussion">
+          <h3>One qubit for each pair</h3>
+          <p>For the string <span class="math">10 01 11</span>, bits 3 and 4 share the middle qubit. To read bit 3, measure it along Z. To read bit 4, measure it along X.</p>
+          <h3>Why this is optimal</h3>
+          <p>Each bit is recovered with probability <span class="math">½(1 + 1/√2)</span>. In <a href="/papers/qrac/qrac-long-version.pdf#page=16">Corollary 2 of the long version</a>, we prove that even an encoding of all six bits together cannot do better on average.</p>
+          <details>
+            <summary>Why do the two measurements work equally well?</summary>
+            <p>The green arrows show qubit states in the X–Z plane of the Bloch sphere. The first bit sets the sign of the Z component and the second sets the sign of the X component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude <span class="math">1/√2</span>, so either measurement returns the correct sign with probability <span class="math">½(1 + 1/√2)</span>.</p>
+          </details>
+        </div>
+        <figure class="hero-art">
+          <div class="art-top"><strong>Six bits · Three qubits</strong><span>Corollary 2</span></div>
+          <svg viewBox="0 0 440 300" role="img" aria-labelledby="qrac-art-title qrac-art-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="qrac-art-title">A six-bit message encoded in three qubits</title>
+            <desc id="qrac-art-desc">The pairs 10, 01 and 11 determine three qubit states. Each arrow shows a state in the X–Z plane. Measuring Z reads the first bit of the pair. Measuring X reads the second.</desc>
+            <defs>
+              <marker id="qrac-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto">
+                <path d="M0 0 8 4 0 8Z" fill="#146c61"/>
+              </marker>
+              <g id="qrac-plane">
+                <circle r="48" fill="white" stroke="#b6c9e5" stroke-width="1.6"/>
+                <path d="M-48 0H52M0 48V-52" fill="none" stroke="#b6c9e5" stroke-width="1.4"/>
+                <g fill="#637894" font-size="14" font-family="Georgia,serif" font-style="italic">
+                  <text x="59" y="5">X</text><text x="7" y="-51">Z</text>
+                </g>
+                <circle r="3.5" fill="#203a5d"/>
+              </g>
+              <g id="qrac-pair">
+                <rect x="-47" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
+                <rect x="4" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
+                <path d="M0 32V60m-5-5 5 5 5-5" fill="none" stroke="#748bb0" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+            </defs>
+            <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle" fill="#203a5d">
+              <g font-size="15" font-weight="600" fill="#52647b">
+                <text x="78" y="22">Bits 1–2</text><text x="218" y="22">Bits 3–4</text><text x="358" y="22">Bits 5–6</text>
+              </g>
+              <use href="#qrac-pair" x="78" y="60"/><use href="#qrac-pair" x="218" y="60"/><use href="#qrac-pair" x="358" y="60"/>
+              <rect id="qrac-selected" x="222" y="38" width="43" height="44" rx="8" fill="#dce8ff" stroke="#2454d5" stroke-width="2.5"/>
+              <g font-size="23" font-weight="600">
+                <text x="52.5" y="68">1</text><text x="103.5" y="68">0</text>
+                <text x="192.5" y="68">0</text><text x="243.5" y="68">1</text>
+                <text x="332.5" y="68">1</text><text x="383.5" y="68">1</text>
+              </g>
+              <use href="#qrac-plane" x="78" y="197"/><use href="#qrac-plane" x="218" y="197"/><use href="#qrac-plane" x="358" y="197"/>
+              <g id="qrac-measure" transform="translate(218 197)">
+                <circle r="48" fill="none" stroke="#2454d5" stroke-width="2.3"/>
+                <path id="qrac-axis" d="M-48 0H48" stroke="#2454d5" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g stroke="#146c61" stroke-width="3.8" marker-end="url(#qrac-tip)">
+                <path d="M78 197l33.94 33.94"/><path d="M218 197l-33.94-33.94"/><path d="M358 197l-33.94 33.94"/>
+              </g>
+              <g font-size="16" font-weight="600">
+                <text x="78" y="276">Qubit 1</text><text x="218" y="276">Qubit 2</text><text x="358" y="276">Qubit 3</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>
+            <div id="qrac-picker" role="group" aria-label="Choose a bit position" hidden>
+              <span>Ask for bit</span>
+              <button type="button" aria-pressed="false">1</button>
+              <button type="button" aria-pressed="false">2</button>
+              <button type="button" aria-pressed="false">3</button>
+              <button type="button" aria-pressed="true">4</button>
+              <button type="button" aria-pressed="false">5</button>
+              <button type="button" aria-pressed="false">6</button>
+            </div>
+            <p id="qrac-answer" aria-live="polite" aria-atomic="true">For bit 4, measure qubit 2 along X. The probability of reading the correct value, 1, is ½(1 + 1/√2).</p>
+            <p class="qrac-note">Each choice uses a fresh encoding of the same six bits.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
     <section id="long-version" data-nav="Long version" aria-labelledby="qrac-long-title">
