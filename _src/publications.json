@@ -14,7 +14,11 @@
     "role": "First Author",
     "source": "IEEE Transactions on Communications",
     "question": "Can computation happen as part of wireless broadcasting?",
-    "summary": "Each receiver wants a different linear function of the same data. We design the transmitted signal and the receivers’ estimators together so that each receiver can combine what it hears with what it already knows.",
+    "summary": "Each receiver wants a different linear function of the same data. What should we broadcast when both the wireless channel and the information each receiver already has are noisy? We design the transmitted signal and the receivers’ estimators together under a power constraint.",
+    "card_highlights": [
+      "<strong>From noiseless to wireless.</strong> We extend linear computation broadcast to Gaussian MIMO channels with noisy side information. Each receiver wants a different linear function of the same data. Even a signal <strong class=\"finding\">uncorrelated with every requested output</strong> can improve a receiver’s estimate when combined with its side information.",
+      "Our <strong>alternating optimization algorithm</strong> updates the receivers’ linear MMSE estimators and the transmit precoder in turn. A single scalar multiplier enforces the power constraint. We prove that the weighted sum of mean-square errors <strong class=\"finding\">never increases and converges</strong>."
+    ],
     "resources": [
       [
         "IEEE",
@@ -176,10 +180,11 @@
     "role": "First Author",
     "source": "eScholarship",
     "question": "Can upload and download be simultaneously optimal?",
-    "summary": "Two uploads of the same minimum size can lead to different broadcast costs. Our algorithm computes both minima from matrix ranks and selects the information each user sends so that the relay can also broadcast at minimum cost.",
+    "summary": "For every feasible three-user linear task, a relay that starts with no information can match the broadcast cost of a server that knows the entire source. It can do so at the minimum possible total upload.",
     "card_highlights": [
-      "<strong>Simultaneous optimality.</strong> For every feasible three-user linear task, the achievable upload and broadcast budgets form a rectangle. One linear code attains both minima.",
-      "Our <strong>code construction algorithm</strong> computes both minima from matrix ranks, then jointly designs the uploads and the broadcast. At most two instances suffice over the original finite field."
+      "<strong>A rectangular cost region.</strong> For every feasible three-user linear task, we determine the exact region <strong class=\"finding parameter\">[U*, ∞) × [D*, ∞)</strong>. With just the minimum total upload U*, a relay that starts with no information can match the broadcast cost D* of a fully informed server.",
+      "<strong>Two instances always suffice.</strong> To attain both minima over the original finite field, the minimum linear blocklength is <strong class=\"block-size parameter\">L = 1</strong> if U* and D* are both integers, and <strong class=\"block-size parameter\">L = 2</strong> otherwise.",
+      "<a class=\"lean-pass\" href=\"https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/docs/PUBLIC_RECHECK.md\"><span aria-hidden=\"true\">✓</span> All Lean 4 checks passed <span aria-hidden=\"true\">↗</span></a> <span class=\"lean-scope\">314/314 modules · 103/103 theorem targets</span>"
     ],
     "resources": [
       [
@@ -304,11 +309,11 @@
     "date": "2024-11-03",
     "role": "First Author",
     "source": "arXiv:2411.01579v3",
-    "question": "Can coded distributed convolution tolerate stragglers and remain numerically stable?",
-    "summary": "Our Numerically Stable Coded Tensor Convolution (NSCTC) algorithm encodes both input regions and filter groups. Rotation matrices let us recover the convolution from a subset of workers while controlling the amplification of rounding errors.",
+    "question": "Can we code both the data and the model inside a CNN layer?",
+    "summary": "Flexible Coded Distributed Convolution Computing (FCDCC) brings coded distributed computing inside a CNN layer. We code the input feature map and the filters as tensors. Workers use standard convolution routines, and the coordinator can recover the full output even when some workers fall behind.",
     "card_highlights": [
-      "<strong>Straggler resilience.</strong> We derive the recovery threshold for distributed convolution. It tells us how many replies suffice, regardless of which workers finish first.",
-      "Our <strong>Numerically Stable Coded Tensor Convolution (NSCTC)</strong> scheme encodes inputs and filters with rotation matrices to limit how much decoding amplifies rounding errors."
+      "<strong>From matrices to tensors.</strong> We extend coded distributed computing (CDC) from matrix multiplication to CNN convolution. To our knowledge, this is the first scheme for distributed CNN convolution to use <strong class=\"finding\">tensor–matrix products for both encoding and decoding</strong>.",
+      "Our <strong>FCDCC</strong> framework parallelizes computation across <strong class=\"finding\">both the input data and the model</strong>. We split the input feature map into overlapping regions and group filters by output channel. Workers convolve the coded blocks, so even a single image can be processed across many devices."
     ],
     "resources": [
       [
@@ -360,11 +365,11 @@
     "date": "2025-09-23",
     "role": "Co-inventor",
     "source": "Chinese patent · ZL 2024 1 1553774.7",
-    "question": "How can coded computation accelerate convolutional layers in neural networks?",
-    "summary": "The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.",
+    "question": "How can a CNN recover an entire layer without waiting for every worker?",
+    "summary": "This patent describes the polynomial coding algorithm underlying Flexible Coded Distributed Convolution Computing (FCDCC). It lets a coordinator recover every output block even when some workers are still computing.",
     "card_highlights": [
-      "<strong>Layer acceleration.</strong> We let a neural network start its next layer while slower workers are still computing. The partition of the input and filters balances communication and storage costs.",
-      "With <strong>polynomial coding</strong>, each worker evaluates a polynomial whose coefficients are the output blocks. The coordinator recovers those blocks by interpolation."
+      "<strong>The polynomial code behind FCDCC.</strong> Our patented algorithm encodes both the input feature map and the filters. A CNN can start its next layer <strong class=\"finding\">before every worker finishes</strong>.",
+      "We choose the coding weights so that each output block is a coefficient of a single polynomial. Each worker returns one evaluation. Once enough replies arrive, the coordinator recovers every block by <strong class=\"finding\">polynomial interpolation</strong>."
     ],
     "resources": [
       [

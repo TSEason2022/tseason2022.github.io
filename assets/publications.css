@@ -163,6 +163,33 @@
   text-decoration-color: #a3bddf;
   color: #28528b;
 }
+/* Key results use dark text, weight and a soft background, so color is optional. */
+.highlights :is(.finding, .block-size) {
+  padding: 1px 3px;
+  color: #1349a0;
+  border-radius: 4px;
+  background: #e4eeff;
+  font-weight: 650;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.highlights .block-size {
+  color: #5d369a;
+  background: #efe8ff;
+}
+.highlights .lean-pass {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 6px 2px 0;
+  border-radius: 6px;
+  background: #ddf5ec;
+  color: #105e49;
+  font-size: .94em;
+  font-weight: 650;
+  text-decoration: none;
+}
+.highlights .lean-pass:hover { text-decoration: underline; }
+.lean-scope { display: inline-block; color: #3f645d; font-size: .92em; }
 .parameter {
   white-space: nowrap;
 }
@@ -226,6 +253,9 @@
   background: transparent;
   border-color: transparent;
   color: #566983;
+}
+@media (min-width: 701px) {
+  #three-user-preprint .action-buttons .btn { padding-inline: 10px; gap: 6px; }
 }
 @media (max-width: 700px) {
   main.relative,
@@ -295,7 +325,7 @@
     grid-column: 1 / -1;
     flex-basis: 100%;
   }
-  .paper-question + .action-buttons .btn:nth-last-child(-n + 2),
+  #wlcbc-article .action-buttons .btn:nth-last-child(-n + 2),
   #qrac-preprint .action-buttons .btn:nth-last-child(-n + 2) {
     flex-basis: calc(50% - 4px);
   }

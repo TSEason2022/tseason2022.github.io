@@ -1,9 +1,34 @@
-<section id="partition" data-nav="Partitioning">
+<section id="tensors" data-nav="Tensor coding">
   <div class="section-head">
     <span class="section-number">01</span>
     <div>
-      <h2>How can we divide the work across a network?</h2>
-      <p>The <a href="https://arxiv.org/pdf/2411.01579v3#page=6">NSCTC algorithm</a> divides the layer along two dimensions. The number of input regions and the number of filter groups together determine each worker’s workload.</p>
+      <h2>From coded matrix multiplication to tensor convolution</h2>
+      <p>A CNN layer maps an input tensor and a filter tensor to an output tensor. If we encode those tensors directly, workers can keep their existing convolution routines. Only the coordinator has to know how the code works.</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <p class="callout">To our knowledge, this is the first extension of coded matrix multiplication with circulant and rotation matrix embeddings to high-dimensional tensor convolution, using tensor–matrix products for both encoding and decoding.</p>
+    <div class="columns">
+      <article class="channel">
+        <span class="label">Encoding</span>
+        <h3>Mix whole tensor blocks</h3>
+        <p>We stack the input blocks along a new dimension and apply the coding matrix along that dimension. We do the same with the filter groups. Each coded block keeps the shape that the worker’s convolution routine expects.</p>
+      </article>
+      <article class="channel">
+        <span class="label">Decoding</span>
+        <h3>Recover the original convolutions</h3>
+        <p>Convolution is linear in each argument when the other is fixed. A convolution of two coded blocks is therefore a known linear combination of the desired output blocks. The coordinator inverts that mixing once enough results arrive.</p>
+      </article>
+    </div>
+    <p class="explain">This is the central idea of <a href="https://arxiv.org/pdf/2411.01579v3#page=6">Numerically Stable Coded Tensor Convolution (NSCTC)</a>. It builds on the <a href="/papers/coded-cnn-patent/#polynomial">polynomial coding algorithm</a> and uses circulant and rotation matrix embeddings (CRME) to control numerical error. See the <a href="https://arxiv.org/pdf/2411.01579v3#page=2">contribution statement</a> and <a href="https://arxiv.org/pdf/2411.01579v3#page=5">Section III</a>.</p>
+  </div>
+</section>
+<section id="partition" data-nav="Partitioning">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2>How can we split the input and the model together?</h2>
+      <p>In conventional data parallelism, workers process different images. In FCDCC, workers can share the computation for a single image. We split the input feature map across space and the model’s filters across output channels. The paper classifies both splits as <a href="https://arxiv.org/pdf/2411.01579v3#page=12">model parallelism within a layer</a>.</p>
     </div>
   </div>
   <div class="section-body columns illustration">
@@ -19,15 +44,15 @@
 </section>
 <section id="recovery" data-nav="Recovery">
   <div class="section-head">
-    <span class="section-number">02</span>
+    <span class="section-number">03</span>
     <div>
       <h2>How many workers must finish?</h2>
-      <p>In an uncoded system, a single missing block can delay the layer. We adapt circulant and rotation matrix embedding (CRME) to convolution. Rotation matrices mix the input strips and the filter groups separately. Each worker computes four convolutions from two coded strips and two coded filter groups.</p>
+      <p>Each worker receives two coded input strips and two coded filter groups. It computes all four pairwise convolutions. This gives the coordinator four equations per worker for the unknown blocks of the output.</p>
     </div>
   </div>
   <div class="section-body">
     <p class="callout">For even partition counts <span class="math">k<sub>A</sub></span> and <span class="math">k<sub>B</sub></span>, the recovery threshold of this construction is <span class="math">δ = k<sub>A</sub>k<sub>B</sub>/4</span> workers.</p>
-    <p>The decoder can recover every block from any set of δ replies in exact arithmetic. The number of workers that can fall behind is the total number of workers minus δ. See <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A</a>.</p>
+    <p>With distinct evaluation points and the full-rank decoding matrix specified by the construction, any δ worker replies determine every block in exact arithmetic. The number of workers that can fall behind is the total number of workers minus δ. See <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A</a>.</p>
     <details>
       <summary>Example with five workers</summary>
       <p>Four input strips and four filter groups produce 16 output blocks. The threshold is <span class="math">4 × 4 / 4 = 4</span>. Any four workers supply enough independent equations for the decoder to recover all 16 blocks.</p>
@@ -36,7 +61,7 @@
 </section>
 <section id="stability" data-nav="Stability">
   <div class="section-head">
-    <span class="section-number">03</span>
+    <span class="section-number">04</span>
     <div>
       <h2>How stable is decoding in finite precision?</h2>
       <p>Even an invertible system can magnify small rounding errors. The condition number measures how sensitive the decoder can be to those errors.</p>
