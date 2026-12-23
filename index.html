@@ -224,11 +224,8 @@
                 <div class="publication-meta"><a href="https://ieeexplore.ieee.org/document/11733873">IEEE Transactions on Communications · Vol. 74, pp. 15832–15845</a><time datetime="2026-10-12">October 12, 2026</time><span class="role">First Author</span></div>
                 <p class="doi"><a href="https://doi.org/10.1109/TCOMM.2026.3742805">doi.org/10.1109/TCOMM.2026.3742805</a></p>
               </div>
-              <p class="paper-question">Can one wireless broadcast deliver a different answer to each receiver?</p>
-              <div class="highlights">
+              <p class="paper-question">Can computation happen as part of wireless broadcasting?</p>
 
-                <p><strong>One signal. Different estimates.</strong> Each receiver combines the broadcast with its own noisy observations. We design the transmitted signal and the receiver estimates together to reduce their weighted mean-square error.</p>
-              </div>
               <div class="action-buttons" aria-label="Resources for Wireless computation">
                 <a href="/papers/wlcbc/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://ieeexplore.ieee.org/document/11733873">IEEE</a>
@@ -247,11 +244,8 @@
                 <div class="publication-meta"><a href="https://ieeexplore.ieee.org/document/11720299/">IEEE Journal on Miniaturization for Air and Space Systems</a><time datetime="2026-10-05">October 5, 2026</time><span class="role">Co-author</span></div>
                 <p class="doi"><a href="https://doi.org/10.1109/JMASS.2026.3740417">doi.org/10.1109/JMASS.2026.3740417</a></p>
               </div>
-              <p class="paper-question">When is coding faster than waiting for the slowest device?</p>
-              <div class="highlights">
+              <p class="paper-question">Can error-correcting codes make distributed CNN inference more resilient?</p>
 
-                <p><strong>The cost of waiting.</strong> We code selected layers of a remote-sensing CNN. In Raspberry Pi tests with injected delays, the 95th-percentile latency fell from 1.50–5.25 seconds without coding to 0.24–0.43 seconds with coding.</p>
-              </div>
               <div class="action-buttons" aria-label="Resources for Remote sensing">
                 <a href="/papers/remote-sensing/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://ieeexplore.ieee.org/document/11720299/">IEEE</a>
@@ -319,10 +313,10 @@
                 <div class="publication-meta"><a href="https://arxiv.org/abs/2607.10414v3">arXiv:2607.10414v3</a><time datetime="2026-07-11">July 11, 2026</time><span class="role">First Author</span></div>
 
               </div>
-              <p class="paper-question">Six bits. Three qubits. How well can we recover a bit chosen after encoding?</p>
+              <p class="paper-question">What are the fundamental limits of compressing classical bits into qubits?</p>
               <div class="highlights">
-
-                <p><strong>Three pairs are enough.</strong> The long version proves that three independent two-bit codes attain the optimum for (6, 3). We also determine the exact average success probability for the (n, n−1) and (n, n−2) families.</p>
+                <p><strong>Exact limits.</strong> We determine the optimal average success probabilities for two infinite families, <span class="parameter">(n,n−1)</span> and <span class="parameter">(n,n−2)</span>, and establish the exact optimum for <span class="parameter">(6,3)</span>.</p>
+                <p>We developed an <strong>efficient LP toolkit</strong> that yields tighter numerical bounds than existing analytic benchmarks in the practically relevant high-rate regimes tested, highlighting its potential for quantum engineering.</p>
               </div>
               <div class="action-buttons" aria-label="Resources for Quantum random access">
                 <a href="/papers/qrac/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
@@ -342,11 +336,8 @@
                 <div class="publication-meta"><a href="https://arxiv.org/abs/2411.01579">arXiv:2411.01579v3</a><time datetime="2024-11-03">November 3, 2024</time><span class="role">First Author</span></div>
 
               </div>
-              <p class="paper-question">Can a convolution finish before its slowest worker?</p>
-              <div class="highlights">
+              <p class="paper-question">Can coded distributed convolution tolerate stragglers and remain numerically stable?</p>
 
-                <p><strong>Any four of five.</strong> We encode overlapping input strips and groups of filters. In a five-worker example, the first four replies suffice to recover the full convolution. Rotation matrices help control numerical error during decoding.</p>
-              </div>
               <div class="action-buttons" aria-label="Resources for Coded convolution">
                 <a href="/papers/coded-convolution/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://arxiv.org/abs/2411.01579">arXiv</a>
@@ -370,11 +361,8 @@
                 <div class="publication-meta"><a href="https://patents.google.com/patent/CN119514606B/zh">Chinese patent · ZL 2024 1 1553774.7 · Granted</a><time datetime="2025-09-23">September 23, 2025</time><span class="role">Co-inventor</span></div>
 
               </div>
-              <p class="paper-question">Can 16 of 18 workers finish an entire convolutional layer?</p>
-              <div class="highlights">
+              <p class="paper-question">How can coded computation accelerate convolutional layers in neural networks?</p>
 
-                <p><strong>Two workers can be late.</strong> In the patent’s AlexNet example, we encode the input and the filters so the first 16 replies recover all 16 output blocks. The next layer can start immediately.</p>
-              </div>
               <div class="action-buttons" aria-label="Resources for Convolution patent">
                 <a href="/papers/coded-cnn-patent/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://patents.google.com/patent/CN119514606B/zh">Patent</a>

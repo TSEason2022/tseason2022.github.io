@@ -1,27 +1,9 @@
-<section id="example" data-nav="Two receivers">
+<section id="design" data-nav="Joint design">
   <div class="section-head">
     <span class="section-number">01</span>
     <div>
-      <h2>One sum can answer two questions</h2>
-      <p>Suppose one receiver knows <i>a</i> and wants <i>b</i>, while another knows <i>b</i> and wants <i>a</i>. A transmitter can satisfy both by sending their sum. Each receiver subtracts the number it already knows.</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <p class="explain">Now suppose both receivers hear a noisy broadcast and have only noisy copies of their own numbers. Subtracting the entire local observation also subtracts its noise. How much of that observation should each receiver trust?</p>
-    <p class="callout">For the example above, if the local noise has variance <i>v</i>, subtract a fraction <span class="math">1 / (1 + <i>v</i>)</span> of the local observation from the rescaled broadcast. As the local copy gets noisier, that fraction gets smaller.</p>
-    <details>
-      <summary>Work out the estimate for receiver 1</summary>
-      <p>This illustration fixes the transmitter. Take <i>a</i> and <i>b</i> to be independent standard Gaussian variables. Sending <span class="math">s = (a + b) / √2</span> uses unit average power. Receiver 1 observes <span class="math">y₁ = s + n₁</span> and <span class="math">z₁ = a + e₁</span>. The noises are independent zero-mean Gaussians, independent of the source, with variances <i>c</i> and <i>v</i>, respectively.</p>
-      <p>The least-squares prediction of <i>a</i> from <span class="math">z₁</span> is <span class="math">α z₁</span>, where <span class="math">α = 1 / (1 + v)</span>. Removing this prediction from <span class="math">√2 y₁</span> leaves <i>b</i> plus independent noise of variance <span class="math">1 − α + 2c</span>. Divide the remainder by <span class="math">2 − α + 2c</span> to obtain the minimum mean-square error estimate of <i>b</i>. Receiver 2 exchanges the roles of <i>a</i> and <i>b</i>.</p>
-    </details>
-  </div>
-</section>
-<section id="design" data-nav="Joint design">
-  <div class="section-head">
-    <span class="section-number">02</span>
-    <div>
-      <h2>What should the transmitter send?</h2>
-      <p>In the full problem, each receiver requests a different linear function of the same Gaussian data. The transmitter knows the channels, the requests and the form of the side information. Under a power constraint, we design the transmitted signal and all receiver estimates together.</p>
+      <h2>How should we design the broadcast?</h2>
+      <p>The transmitter knows which function each receiver wants, how the wireless channel changes the signal, and the form of each receiver’s side information. For Gaussian source data, we seek the linear transmission and estimation rules that minimize the weighted sum of mean-square errors under a power constraint.</p>
     </div>
   </div>
   <div class="section-body">
@@ -42,5 +24,27 @@
       <summary>Find the algorithm and its implementation</summary>
       <p><a href="https://arxiv.org/pdf/2608.05692#page=6">Algorithm 1</a> alternates the two updates. <a href="https://arxiv.org/pdf/2608.05692#page=7">Proposition 5</a> states the convergence result. The public <a href="https://github.com/TSEason2022/WLCBC-core/blob/main/OTA_LCBC_code_real_new.py">Python implementation</a> exposes the solver as <code>solve_wsmse_ao</code>.</p>
     </details>
+  </div>
+</section>
+<section id="example" data-nav="Two receivers">
+  <div class="section-head">
+    <span class="section-number">02</span>
+    <div>
+      <h2>How much should a receiver trust its side information?</h2>
+      <p>Suppose one receiver knows <i>a</i> and wants <i>b</i>, while another knows <i>b</i> and wants <i>a</i>. A transmitter can satisfy both by sending their sum. Each receiver subtracts the number it already knows.</p>
+    </div>
+  </div>
+  <div class="section-body columns illustration">
+    <div class="discussion">
+      <h3>When the side information is noisy</h3>
+      <p>Subtracting a noisy observation also adds its noise to the estimate. Change the noise level to see how the receivers adjust the weight they give to their own observations.</p>
+      <p>In this example, if the local noise has variance <i>v</i>, subtract the fraction <span class="math">1 / (1 + <i>v</i>)</span> of the local observation from the rescaled broadcast. As the local copy gets noisier, that fraction gets smaller.</p>
+      <details>
+        <summary>Work out the estimate for receiver 1</summary>
+        <p>This illustration fixes the transmitter. Take <i>a</i> and <i>b</i> to be independent standard Gaussian variables. Sending <span class="math">s = (a + b) / √2</span> uses unit average power. Receiver 1 observes <span class="math">y₁ = s + n₁</span> and <span class="math">z₁ = a + e₁</span>. The noises are independent zero-mean Gaussians, independent of the source, with variances <i>c</i> and <i>v</i>, respectively.</p>
+        <p>The least-squares prediction of <i>a</i> from <span class="math">z₁</span> is <span class="math">α z₁</span>, where <span class="math">α = 1 / (1 + v)</span>. Removing this prediction from <span class="math">√2 y₁</span> leaves <i>b</i> plus independent noise of variance <span class="math">1 − α + 2c</span>. Divide the remainder by <span class="math">2 − α + 2c</span> to obtain the minimum mean-square error estimate of <i>b</i>. Receiver 2 exchanges the roles of <i>a</i> and <i>b</i>.</p>
+      </details>
+    </div>
+    @FIGURE@
   </div>
 </section>

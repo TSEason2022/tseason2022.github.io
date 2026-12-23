@@ -26,16 +26,21 @@
   <div class="section-head">
     <span class="section-number">02</span>
     <div>
-      <h2>How do 16 replies recover all 16 blocks?</h2>
-      <p>In the patent’s AlexNet example, four strips meet four filter groups. Each of the 18 workers convolves a different weighted combination of strips with a weighted combination of filter groups.</p>
+      <h2>How can any sufficiently large set of replies recover the layer?</h2>
+      <p>Convolution is bilinear. By assigning weights to each input strip and each filter group, we can arrange for each worker’s result to be a different evaluation of the same polynomial. Its coefficients are the desired output blocks.</p>
     </div>
   </div>
-  <div class="section-body">
-    <p class="callout">Each worker returns one coded convolution. The coordinator can recover the entire layer from the first 16 replies, whichever two workers are still running.</p>
-    <details>
-      <summary>Why does the decoding work?</summary>
-      <p>Assign each worker a distinct value of <i>t</i>. Weight the four strips by <span class="math">1, <i>t</i>, <i>t</i>², <i>t</i>³</span> and the four filter groups by <span class="math">1, <i>t</i>⁴, <i>t</i>⁸, <i>t</i>¹²</span>. Convolution is bilinear, so each pair contributes a different power of <i>t</i>, from 0 through 15.</p>
-      <p>The 16 output blocks are the coefficients of a polynomial of degree at most 15. Any 16 distinct evaluations determine those coefficients. The coordinator decodes the blocks and joins them along the spatial and channel dimensions.</p>
-    </details>
+  <div class="section-body columns illustration">
+    <div class="discussion">
+      <h3>The AlexNet example</h3>
+      <p>Four strips meet four filter groups, giving 16 output blocks. Each of 18 workers convolves a different weighted combination of strips with a weighted combination of filter groups.</p>
+      <p>The coordinator can recover the entire layer from the first 16 replies, whichever two workers are still running.</p>
+      <details>
+        <summary>Why does the decoding work?</summary>
+        <p>Assign each worker a distinct value of <i>t</i>. Weight the four strips by <span class="math">1, <i>t</i>, <i>t</i>², <i>t</i>³</span> and the four filter groups by <span class="math">1, <i>t</i>⁴, <i>t</i>⁸, <i>t</i>¹²</span>. Convolution is bilinear, so each pair contributes a different power of <i>t</i>, from 0 through 15.</p>
+        <p>The 16 output blocks are the coefficients of a polynomial of degree at most 15. Any 16 distinct evaluations determine those coefficients. The coordinator decodes the blocks and joins them along the spatial and channel dimensions.</p>
+      </details>
+    </div>
+    @FIGURE@
   </div>
 </section>

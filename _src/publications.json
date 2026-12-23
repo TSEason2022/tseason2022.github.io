@@ -13,9 +13,8 @@
     "date": "2026-10-12",
     "role": "First Author",
     "source": "IEEE Transactions on Communications",
-    "question": "Can one wireless broadcast deliver a different answer to each receiver?",
-    "answer": "One signal. Different estimates.",
-    "summary": "Each receiver combines the broadcast with its own noisy observations. We design the transmitted signal and the receiver estimates together to reduce their weighted mean-square error.",
+    "question": "Can computation happen as part of wireless broadcasting?",
+    "summary": "Each receiver wants a different linear function of the same data. We design the transmitted signal and the receivers’ estimators together so that each receiver can combine what it hears with what it already knows.",
     "resources": [
       [
         "IEEE",
@@ -75,9 +74,8 @@
     "date": "2026-10-05",
     "role": "Co-author",
     "source": "IEEE Journal on Miniaturization for Air and Space Systems",
-    "question": "When is coding faster than waiting for the slowest device?",
-    "answer": "The cost of waiting.",
-    "summary": "We code selected layers of a remote-sensing CNN. In Raspberry Pi tests with injected delays, the 95th-percentile latency fell from 1.50–5.25 seconds without coding to 0.24–0.43 seconds with coding.",
+    "question": "Can error-correcting codes make distributed CNN inference more resilient?",
+    "summary": "A single slow device can delay an entire prediction. We study which convolutional layers benefit from coding and how much waiting time we can save while preserving the predictions of a remote-sensing model.",
     "resources": [
       [
         "IEEE",
@@ -235,9 +233,8 @@
     "date": "2026-07-11",
     "role": "First Author",
     "source": "arXiv:2607.10414v3",
-    "question": "Six bits. Three qubits. How well can we recover a bit chosen after encoding?",
-    "answer": "Three pairs are enough.",
-    "summary": "The long version proves that three independent two-bit codes attain the optimum for (6, 3). We also determine the exact average success probability for the (n, n−1) and (n, n−2) families.",
+    "question": "What are the fundamental limits of compressing classical bits into qubits?",
+    "summary": "In a quantum random access code, the receiver chooses which bit to read only after the string has been compressed. We determine the optimal average success probability when the encoding saves one or two qubits and derive a linear program that bounds it for general code lengths.",
     "resources": [
       [
         "arXiv",
@@ -276,7 +273,11 @@
     "updated": "2026-10-23",
     "author_note": "Electrical Engineering & Computer Science · UC Irvine",
     "long_pdf": "/papers/qrac/qrac-long-version.pdf",
-    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "card_highlights": [
+      "<strong>Exact limits.</strong> We determine the optimal average success probabilities for two infinite families, <span class=\"parameter\">(n,n−1)</span> and <span class=\"parameter\">(n,n−2)</span>, and establish the exact optimum for <span class=\"parameter\">(6,3)</span>.",
+      "We developed an <strong>efficient LP toolkit</strong> that yields tighter numerical bounds than existing analytic benchmarks in the practically relevant high-rate regimes tested, highlighting its potential for quantum engineering."
+    ]
   },
   {
     "slug": "coded-convolution",
@@ -297,9 +298,8 @@
     "date": "2024-11-03",
     "role": "First Author",
     "source": "arXiv:2411.01579v3",
-    "question": "Can a convolution finish before its slowest worker?",
-    "answer": "Any four of five.",
-    "summary": "We encode overlapping input strips and groups of filters. In a five-worker example, the first four replies suffice to recover the full convolution. Rotation matrices help control numerical error during decoding.",
+    "question": "Can coded distributed convolution tolerate stragglers and remain numerically stable?",
+    "summary": "Coding lets us recover a convolution even when some workers fall behind. The challenge is to keep the decoding step from amplifying small rounding errors. We address both problems by encoding the inputs and filters with rotation matrices.",
     "resources": [
       [
         "arXiv",
@@ -350,9 +350,8 @@
     "date": "2025-09-23",
     "role": "Co-inventor",
     "source": "Chinese patent · ZL 2024 1 1553774.7",
-    "question": "Can 16 of 18 workers finish an entire convolutional layer?",
-    "answer": "Two workers can be late.",
-    "summary": "In the patent’s AlexNet example, we encode the input and the filters so the first 16 replies recover all 16 output blocks. The next layer can start immediately.",
+    "question": "How can coded computation accelerate convolutional layers in neural networks?",
+    "summary": "We distribute coded combinations of input regions and filters across workers. As soon as enough results arrive, the next layer can begin, even if some workers are still computing.",
     "resources": [
       [
         "Patent",

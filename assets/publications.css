@@ -137,6 +137,9 @@
   border-radius: 0 9px 9px 0;
   text-wrap: pretty;
 }
+.paper-question + .action-buttons {
+  margin-top: 20px;
+}
 .highlights {
   margin: 14px 0 21px;
   padding: 15px 17px;
@@ -290,6 +293,11 @@
   }
   .action-buttons .btn-primary {
     flex-basis: 100%;
+  }
+  .paper-question + .action-buttons:has(> :last-child:nth-child(5)) .btn:not(.btn-primary),
+  .paper-question + .action-buttons .btn:nth-last-child(-n + 2),
+  #qrac-preprint .action-buttons .btn:nth-last-child(-n + 2) {
+    flex-basis: calc(50% - 4px);
   }
   .hero-principle {
     font-size: 18px;
