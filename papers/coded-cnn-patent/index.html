@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Convolution patent · Shuo Tan</title>
-  <meta name="description" content="How can coded computation accelerate convolutional layers in neural networks? We distribute coded combinations of input regions and filters across workers. As soon as enough results arrive, the next layer can begin, even if some workers are still computing.">
+  <meta name="description" content="How can coded computation accelerate convolutional layers in neural networks? The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/coded-cnn-patent/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing">
-  <meta property="og:description" content="How can coded computation accelerate convolutional layers in neural networks? We distribute coded combinations of input regions and filters across workers. As soon as enough results arrive, the next layer can begin, even if some workers are still computing.">
+  <meta property="og:description" content="How can coded computation accelerate convolutional layers in neural networks? The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/coded-cnn-patent/">
   <meta name="citation_title" content="A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing">
   <meta name="citation_publication_date" content="2025/09/23">
@@ -65,7 +65,7 @@
         <p class="eyebrow">Granted patent · September 23, 2025</p>
         <h1>A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing</h1>
         <p class="lede"><strong>How can coded computation accelerate convolutional layers in neural networks?</strong></p>
-        <p class="summary">We distribute coded combinations of input regions and filters across workers. As soon as enough results arrive, the next layer can begin, even if some workers are still computing.</p>
+        <p class="summary">The method uses polynomial coding to distribute a convolution across workers. The coordinator can recover every output block from a sufficient number of replies, regardless of which workers finish first.</p>
         <p class="authors">Yong Li, Shuo Tan, Rui Liu</p>
         <p class="affiliation">Chinese patent · ZL 2024 1 1553774.7</p>
         <div class="actions" aria-label="Project resources">
@@ -110,7 +110,7 @@
       <div class="section-head">
         <span class="section-number">02</span>
         <div>
-          <h2>How can any sufficiently large set of replies recover the layer?</h2>
+          <h2>Why does polynomial interpolation recover the layer?</h2>
           <p>Convolution is bilinear. By assigning weights to each input strip and each filter group, we can arrange for each worker’s result to be a different evaluation of the same polynomial. Its coefficients are the desired output blocks.</p>
         </div>
       </div>

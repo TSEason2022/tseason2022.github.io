@@ -1,6 +1,18 @@
-<section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
+<section id="long-version" data-nav="Abstract" aria-labelledby="qrac-long-title">
   <div class="section-head">
     <span class="section-number">01</span>
+    <div>
+      <h2 id="qrac-long-title"><span id="abstract-title">Abstract</span></h2>
+    </div>
+  </div>
+  <div class="section-body qrac-abstract" id="abstract">
+    <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
+    <p class="archive-note">The <a href="/papers/qrac/qrac-long-version.pdf">long version</a> was deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The PDF is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+  </div>
+</section>
+<section id="families" data-nav="Exact limits" aria-labelledby="qrac-families-title">
+  <div class="section-head">
+    <span class="section-number">02</span>
     <div>
       <h2 id="qrac-families-title">How reliably can we recover a bit?</h2>
       <p>Suppose we encode <i>n</i> uniformly random bits in <i>m</i> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <span class="parameter">(n, n−1)</span> and the construction of Akibue and collaborators for <span class="parameter">(n, n−2)</span> attain the optimal average success probability.</p>
@@ -24,7 +36,7 @@
 </section>
 <section id="one-bit" data-nav="An example" aria-labelledby="qrac-one-title">
   <div class="section-head">
-    <span class="section-number">02</span>
+    <span class="section-number">03</span>
     <div>
       <h2 id="qrac-one-title">Can a joint encoding beat three separate pairs?</h2>
       <p>The case <span class="math">(6, 3)</span> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
@@ -42,21 +54,5 @@
       </details>
     </div>
     @FIGURE@
-  </div>
-</section>
-<section id="long-version" data-nav="Long version" aria-labelledby="qrac-long-title">
-  <div class="section-head">
-    <span class="section-number">03</span>
-    <div>
-      <h2 id="qrac-long-title">The long version</h2>
-      <p>Shuo Tan and Syed A. Jafar · Department of Electrical Engineering and Computer Science, University of California, Irvine</p>
-      <p>Deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The <a href="/papers/qrac/qrac-long-version.pdf">archived PDF</a> is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
-    </div>
-  </div>
-  <div class="section-body">
-    <details id="abstract" class="qrac-abstract">
-      <summary id="abstract-title">Abstract of the long version</summary>
-      <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
-    </details>
   </div>
 </section>

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eef8">
   <title>Three-user computation · Shuo Tan</title>
-  <meta name="description" content="Can upload and download be simultaneously optimal? Both minima. One code.">
+  <meta name="description" content="Can upload and download be simultaneously optimal? Two uploads of the same minimum size can lead to different broadcast costs. Our algorithm computes both minima from matrix ranks and selects the information each user sends so that the relay can also broadcast at minimum cost.">
   <link rel="canonical" href="https://tseason2022.github.io/papers/three-user/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Upload–Broadcast Cost Region of Three-User Linear Computation">
-  <meta property="og:description" content="Can upload and download be simultaneously optimal? Both minima. One code.">
+  <meta property="og:description" content="Can upload and download be simultaneously optimal? Two uploads of the same minimum size can lead to different broadcast costs. Our algorithm computes both minima from matrix ranks and selects the information each user sends so that the relay can also broadcast at minimum cost.">
   <meta property="og:url" content="https://tseason2022.github.io/papers/three-user/">
   <meta name="citation_title" content="The Upload–Broadcast Cost Region of Three-User Linear Computation">
   <meta name="citation_publication_date" content="2026/11/16">
@@ -60,12 +60,12 @@
     </nav>
   </header>
   <main id="main">
-    <div class="hero">
+    <div class="hero paper-intro">
       <div class="hero-copy">
         <p class="eyebrow">Preprint · November 16, 2026</p>
         <h1>The Upload–Broadcast Cost Region of <span class="parameter">Three-User</span> Linear Computation</h1>
         <p class="lede"><strong>Can upload and download be simultaneously optimal?</strong></p>
-        <p class="summary"><strong>Both minima. One code.</strong> For every feasible three-user linear task, we minimize total upload and common broadcast together. A linear code over the original field achieves both minima using at most two instances.</p>
+        <p class="summary">Two uploads of the same minimum size can lead to different broadcast costs. Our algorithm computes both minima from matrix ranks and selects the information each user sends so that the relay can also broadcast at minimum cost.</p>
         <p class="authors">Shuo Tan &amp; Syed A. Jafar</p>
         <p class="affiliation">Electrical Engineering &amp; Computer Science · UC Irvine</p>
         <div class="actions" aria-label="Project resources">
@@ -76,44 +76,20 @@
           <a class="button" href="#read">Cite</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <div class="art-top"><strong>Jointly optimal communication</strong><span>Three-user model</span></div>
-        <svg viewBox="0 0 460 363" role="img" aria-labelledby="network-title network-desc">
-          <title id="network-title">From local observations to one common broadcast</title>
-          <desc id="network-desc">Three users send separate local uploads to an initially uninformed relay. The relay sends one common broadcast, and each user combines it with its local information to recover its demand. The minimum total upload and broadcast costs can be reached together.</desc>
-          <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6e88cf"/></marker></defs>
-          <path d="M80 100 C80 135 163 129 195 160 M230 100 L230 150 M380 100 C380 135 297 129 265 160" fill="none" stroke="#6e88cf" stroke-width="1.7" marker-end="url(#arr)"/>
-          <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="41" width="120" height="59" rx="7"/><rect x="170" y="41" width="120" height="59" rx="7"/><rect x="320" y="41" width="120" height="59" rx="7"/></g>
-          <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle"><g fill="#2454d5" font-size="13" letter-spacing="1.1"><text x="80" y="62">USER 1</text><text x="230" y="62">USER 2</text><text x="380" y="62">USER 3</text></g><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="85">xᵀV′₁</text><text x="230" y="85">xᵀV′₂</text><text x="380" y="85">xᵀV′₃</text></g><text x="377" y="151" fill="#6077a5" font-size="13">Separate uploads</text></g>
-          <rect x="154" y="153" width="152" height="64" rx="8" fill="#2454d5"/>
-          <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle" fill="#fff"><text x="230" y="179" font-size="17" font-weight="650">Relay</text><text x="230" y="199" font-size="13" fill="#e9f1ff">Initially uninformed</text></g>
-          <path d="M230 218 L230 254 M80 274 L80 254 L380 254 L380 274 M230 254 L230 274" fill="none" stroke="#6e88cf" stroke-width="1.7"/>
-          <circle cx="230" cy="254" r="4" fill="#2454d5"/>
-          <text x="249" y="240" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" fill="#4c65a0" font-size="13">One common broadcast</text>
-          <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="274" width="120" height="57" rx="7"/><rect x="170" y="274" width="120" height="57" rx="7"/><rect x="320" y="274" width="120" height="57" rx="7"/></g>
-          <g text-anchor="middle"><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="298">xᵀV₁</text><text x="230" y="298">xᵀV₂</text><text x="380" y="298">xᵀV₃</text></g><g fill="#6077a5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11"><text x="80" y="318">Recovered by user 1</text><text x="230" y="318">Recovered by user 2</text><text x="380" y="318">Recovered by user 3</text></g></g>
-        </svg>
-        <div class="art-bottom"><div><strong>U = U*</strong>Minimum total upload</div><div><strong>D = D*</strong>Minimum common broadcast</div><div><strong>L ≤ 2</strong>Original-field linear code</div></div>
-      </figure>
+
     </div>
     <div class="takeaway" aria-label="Main findings">
       <div>
         <span class="num">01</span>
-        <p>
-          <strong>Simultaneous optimality.</strong> Minimize both communication costs with one jointly designed
-          code.
-        </p>
+        <p><strong>Rectangular cost region</strong>One code attains the minimum total upload and the minimum common broadcast.</p>
       </div>
       <div>
         <span class="num">02</span>
-        <p>
-          <strong>Every finite field.</strong> Linear achievability over the original field, including the
-          binary field.
-        </p>
+        <p><strong>Original finite field</strong>The construction works over any finite field, including the binary field.</p>
       </div>
       <div>
         <span class="num">03</span>
-        <p><strong>At most two instances.</strong> A sharp blocklength guarantee for the optimal corner.</p>
+        <p><strong>Minimum linear blocklength</strong>One instance suffices when both costs are integers. Otherwise, two are necessary and sufficient.</p>
       </div>
     </div>
     <nav class="section-nav" aria-label="On this page">
@@ -128,44 +104,39 @@
       <div class="section-head">
         <span class="section-number">01</span>
         <div>
-          <h2 id="model-title">Compute what is needed.<br />Communicate only what is necessary.</h2>
-          <p>
-            Each user sees a different linear view of the same source and wants a prescribed linear function. A
-            relay connects their information, but starts with none of its own.
-          </p>
+          <h2 id="model-title">What does the relay need to know?</h2>
+          <p>Three users observe different linear functions of a common source. Each wants to compute another linear function. The relay starts with no information about the source.</p>
         </div>
       </div>
       <div class="section-body">
-        <div class="model-grid">
-          <div class="model-step">
-            <p class="step-label">LOCAL INFORMATION</p>
-            <h3>Three views of one source</h3>
-            <p>
-              For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes
-              <span class="math">w′<sub>i</sub> = x<sup>T</sup>V′<sub>i</sub></span> and requests
-              <span class="math">w<sub>i</sub> = x<sup>T</sup>V<sub>i</sub></span
-              >. The observation and demand matrices are known when the code is designed.
-            </p>
-            <div class="model-formula">User i: &nbsp; w′<sub>i</sub> → w<sub>i</sub></div>
+        <div class="columns illustration">
+          <div class="discussion">
+            <h3>Local information</h3>
+            <p>For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes <span class="math">xᵀV′<sub>i</sub></span> and requests <span class="math">xᵀV<sub>i</sub></span>. The code designer knows all six matrices.</p>
+            <h3>Total upload</h3>
+            <p>Each user sends the relay one message computed from its local observations. The upload cost <span class="math">U</span> counts the total length of the three messages per instance.</p>
+            <h3>Common broadcast</h3>
+            <p>The relay sends a single message to all three users. Each must recover its requested function exactly from this message and its own observations. The broadcast cost <span class="math">D</span> counts the message once per instance.</p>
           </div>
-          <div class="model-step">
-            <p class="step-label">UPLOAD</p>
-            <h3>Local encoders, separate links</h3>
-            <p>
-              Each user sends one noninteractive message computed only from its own observations. The relay
-              receives all three messages individually. The upload cost adds the three users’ contributions.
-            </p>
-            <div class="model-formula">U = total upload per instance</div>
-          </div>
-          <div class="model-step">
-            <p class="step-label">BROADCAST / DOWNLOAD</p>
-            <h3>One message serves everyone</h3>
-            <p>
-              The relay sends a common broadcast. Each user combines it with its own observations to recover its
-              demand, with zero error for every source realization.
-            </p>
-            <div class="model-formula">D = common broadcast per instance</div>
-          </div>
+          <figure class="hero-art">
+            <div class="art-top"><strong>Jointly optimal communication</strong><span>Three-user model</span></div>
+            <svg viewBox="0 0 460 363" role="img" aria-labelledby="network-title network-desc">
+              <title id="network-title">From local observations to one common broadcast</title>
+              <desc id="network-desc">Three users send separate local uploads to an initially uninformed relay. The relay sends one common broadcast, and each user combines it with its local information to recover its demand. The minimum total upload and broadcast costs can be reached together.</desc>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6e88cf"/></marker></defs>
+              <path d="M80 100 C80 135 163 129 195 160 M230 100 L230 150 M380 100 C380 135 297 129 265 160" fill="none" stroke="#6e88cf" stroke-width="1.7" marker-end="url(#arr)"/>
+              <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="41" width="120" height="59" rx="7"/><rect x="170" y="41" width="120" height="59" rx="7"/><rect x="320" y="41" width="120" height="59" rx="7"/></g>
+              <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle"><g fill="#2454d5" font-size="13" letter-spacing="1.1"><text x="80" y="62">USER 1</text><text x="230" y="62">USER 2</text><text x="380" y="62">USER 3</text></g><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="85">xᵀV′₁</text><text x="230" y="85">xᵀV′₂</text><text x="380" y="85">xᵀV′₃</text></g><text x="377" y="151" fill="#6077a5" font-size="13">Separate uploads</text></g>
+              <rect x="154" y="153" width="152" height="64" rx="8" fill="#2454d5"/>
+              <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle" fill="#fff"><text x="230" y="179" font-size="17" font-weight="650">Relay</text><text x="230" y="199" font-size="13" fill="#e9f1ff">Initially uninformed</text></g>
+              <path d="M230 218 L230 254 M80 274 L80 254 L380 254 L380 274 M230 254 L230 274" fill="none" stroke="#6e88cf" stroke-width="1.7"/>
+              <circle cx="230" cy="254" r="4" fill="#2454d5"/>
+              <text x="249" y="240" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" fill="#4c65a0" font-size="13">One common broadcast</text>
+              <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="274" width="120" height="57" rx="7"/><rect x="170" y="274" width="120" height="57" rx="7"/><rect x="320" y="274" width="120" height="57" rx="7"/></g>
+              <g text-anchor="middle"><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="298">xᵀV₁</text><text x="230" y="298">xᵀV₂</text><text x="380" y="298">xᵀV₃</text></g><g fill="#6077a5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11"><text x="80" y="318">Recovered by user 1</text><text x="230" y="318">Recovered by user 2</text><text x="380" y="318">Recovered by user 3</text></g></g>
+            </svg>
+            <div class="art-bottom"><div><strong>U = U*</strong>Minimum total upload</div><div><strong>D = D*</strong>Minimum common broadcast</div><div><strong>L ≤ 2</strong>Original-field linear code</div></div>
+          </figure>
         </div>
         <div class="scope-note">
           <strong>Model scope</strong>
@@ -183,11 +154,11 @@
       <div class="section-head">
         <span class="section-number">02</span>
         <div>
-          <h2 id="result-title">Both minima. One optimal corner.</h2>
+          <h2 id="result-title">What is the achievable cost region?</h2>
           <p>
             For every feasible three-user linear task, the upload–broadcast budget region is a rectangle.
-            Achieving the best upload cost does not require sacrificing the best broadcast cost—provided the
-            code is designed jointly.
+            Its lower-left corner is achievable by jointly designing the users’ uploads and the relay’s
+            broadcast.
           </p>
         </div>
       </div>
@@ -305,7 +276,7 @@
       <div class="section-head">
         <span class="section-number">03</span>
         <div>
-          <h2 id="example-title">Eight bits up. Three bits down.<br />Two computations, together.</h2>
+          <h2 id="example-title">How can two instances share one code?</h2>
           <p>
             Try the paper’s binary example. Each instance contains five source bits. Jointly coding two
             instances reaches <span class="math">U* = 4</span> and <span class="math">D* = 3/2</span>. Here
@@ -581,10 +552,10 @@
       <div class="section-head">
         <span class="section-number">04</span>
         <div>
-          <h2 id="construction-title">The choice of upload matters.</h2>
+          <h2 id="construction-title">Why must the two stages be designed together?</h2>
           <p>
-            Two stages with separate minima do not automatically yield a jointly optimal system. The relay must
-            receive the right information—not merely the fewest bits.
+            Two stages with separate minima do not automatically yield a jointly optimal system. The choice of uploads
+            determines which linear combinations the relay can broadcast.
           </p>
         </div>
       </div>
@@ -615,8 +586,8 @@
           </div>
         </div>
         <p class="joint-caption">
-          Source: the preprint’s introductory example, equations (1)–(3). More generally, the construction
-          coordinates subspace choices and the full 15-entry LCBC broadcast profile before taking its maximum.
+          Equations (1)–(3) of the preprint give this example. In general, the construction coordinates
+          subspace choices across the full 15-entry LCBC broadcast profile before taking its maximum.
         </p>
         <details class="details">
           <summary>Where does data shuffling fit?</summary>
@@ -634,10 +605,11 @@
       <div class="section-head">
         <span class="section-number">05</span>
         <div>
-          <h2 id="resources-title">Run the construction.<br />Inspect the formal proofs.</h2>
+          <h2 id="resources-title">How do we construct and verify an optimal code?</h2>
           <p>
-            Two complementary resources accompany the paper: executable finite-field algorithms and a Lean
-            formalization of the mathematical statements.
+            The algorithm uses the ranks of the observation and demand matrices to compute the optimal costs.
+            It chooses one instance when both costs are integers and two otherwise. The Lean formalization
+            establishes the mathematical guarantees behind that choice.
           </p>
         </div>
       </div>
@@ -648,8 +620,9 @@
             <div class="resource-main">
               <h3>From matrices to a working code.</h3>
               <p>
-                Supply three observation matrices and three demand matrices. The Python package returns local
-                upload encoders, a relay broadcast encoder, and all three user decoders.
+                The algorithm selects a relay subspace that the users can generate locally and that supports
+                an optimal common broadcast. It constructs the encoders and decoders, then checks their
+                matrix identities over the original field.
               </p>
               <ul>
                 <li>Exact finite-field arithmetic, including extension fields.</li>

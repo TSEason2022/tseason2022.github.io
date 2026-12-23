@@ -245,7 +245,10 @@
                 <p class="doi"><a href="https://doi.org/10.1109/JMASS.2026.3740417">doi.org/10.1109/JMASS.2026.3740417</a></p>
               </div>
               <p class="paper-question">Can error-correcting codes make distributed CNN inference more resilient?</p>
-
+              <div class="highlights">
+                <p><strong>Selective coding.</strong> We study when the time saved by avoiding slow workers outweighs the cost of coding. In our remote-sensing tests, we reduced delays while preserving the model’s predictions.</p>
+                <p>We apply <strong>Flexible Coded Distributed Convolution Computing (FCDCC)</strong> to selected layers. Each worker processes coded inputs and filters so the coordinator can recover the output from any admissible set of replies.</p>
+              </div>
               <div class="action-buttons" aria-label="Resources for Remote sensing">
                 <a href="/papers/remote-sensing/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://ieeexplore.ieee.org/document/11720299/">IEEE</a>
@@ -292,8 +295,8 @@
               </div>
               <p class="paper-question">Can upload and download be simultaneously optimal?</p>
               <div class="highlights">
-
-                <p><strong>Both minima. One code.</strong> For every feasible three-user linear task, we minimize total upload and common broadcast together. A linear code over the original field achieves both minima using at most two instances.</p>
+                <p><strong>Simultaneous optimality.</strong> For every feasible three-user linear task, the achievable upload and broadcast budgets form a rectangle. One linear code attains both minima.</p>
+                <p>Our <strong>code construction algorithm</strong> computes both minima from matrix ranks, then jointly designs the uploads and the broadcast. At most two instances suffice over the original finite field.</p>
               </div>
               <div class="action-buttons" aria-label="Resources for Three-user computation">
                 <a href="/papers/three-user/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
@@ -337,7 +340,10 @@
 
               </div>
               <p class="paper-question">Can coded distributed convolution tolerate stragglers and remain numerically stable?</p>
-
+              <div class="highlights">
+                <p><strong>Straggler resilience.</strong> We derive the recovery threshold for distributed convolution. It tells us how many replies suffice, regardless of which workers finish first.</p>
+                <p>Our <strong>Numerically Stable Coded Tensor Convolution (NSCTC)</strong> scheme encodes inputs and filters with rotation matrices to limit how much decoding amplifies rounding errors.</p>
+              </div>
               <div class="action-buttons" aria-label="Resources for Coded convolution">
                 <a href="/papers/coded-convolution/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://arxiv.org/abs/2411.01579">arXiv</a>
@@ -362,7 +368,10 @@
 
               </div>
               <p class="paper-question">How can coded computation accelerate convolutional layers in neural networks?</p>
-
+              <div class="highlights">
+                <p><strong>Layer acceleration.</strong> We let a neural network start its next layer while slower workers are still computing. The partition of the input and filters balances communication and storage costs.</p>
+                <p>With <strong>polynomial coding</strong>, each worker evaluates a polynomial whose coefficients are the output blocks. The coordinator recovers those blocks by interpolation.</p>
+              </div>
               <div class="action-buttons" aria-label="Resources for Convolution patent">
                 <a href="/papers/coded-cnn-patent/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
                 <a class="btn" href="https://patents.google.com/patent/CN119514606B/zh">Patent</a>

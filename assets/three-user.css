@@ -18,7 +18,7 @@
   font: 22px var(--serif);
   white-space: nowrap;
 }
-.takeaway, .model-grid, .equations {
+.takeaway, .equations {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2.3vw, 28px);
@@ -36,41 +36,29 @@
   font-weight: 650;
 }
 
-/* 01 · Observation, upload and broadcast */
-.model-step {
-  display: flex;
-  flex-direction: column;
-  border-top: 2px solid #b8c7f0;
-  padding-top: 20px;
-}
-.model-step .step-label, .resource .resource-label {
+/* Shared formatting for the model, construction and resources */
+.resource .resource-label {
   font: 11px/1.55 var(--mono);
   letter-spacing: .8px;
   color: var(--blue);
   margin: 0 0 12px;
 }
-.model-step h3, .blocklength h3, .joint-grid h3 {
+.blocklength h3, .joint-grid h3 {
   font-size: 17px;
   line-height: 1.4;
   margin: 0 0 10px;
   letter-spacing: -.3px;
 }
-.model-step p, .joint-grid p, .resource p {
+.joint-grid p, .resource p {
   font-size: 14px;
   line-height: 1.8;
   color: var(--muted);
   margin: 0 0 14px;
 }
-.model-formula, .upload-list {
+.upload-list {
   background: #f6f9ff;
   border: 1px solid #dbe7f5;
   border-radius: 12px;
-}
-.model-formula {
-  margin-top: auto;
-  padding: 12px 14px;
-  font: 17px/1.55 var(--serif);
-  color: var(--ink);
 }
 .scope-note { margin-top: 26px; font-size: 13px; }
 .scope-note strong { white-space: nowrap; }
@@ -319,10 +307,9 @@
   .cost-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 @media (max-width: 720px) {
-  .takeaway, .model-grid, .result-grid, .equations, .joint-grid, .resources, .decoders, .demo-foot {
+  .takeaway, .result-grid, .equations, .joint-grid, .resources, .decoders, .demo-foot {
     grid-template-columns: 1fr;
   }
-  .takeaway strong { display: inline; margin-right: 4px; }
   .takeaway > div { gap: 12px; }
   .scope-note { display: block; }
   .region-plot { padding: 14px 12px; }
