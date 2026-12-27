@@ -9,6 +9,8 @@ from textwrap import indent
 from pathlib import Path
 from urllib.parse import urljoin
 
+from tin_math import typeset
+
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 ORIGIN = "https://tseason2022.github.io/"
@@ -122,8 +124,9 @@ def supplement(p, template, **fields):
     cases = SRC / "templates" / "supplements" / slug / "cases.html"
     if cases.is_file():
         fields["cases"] = read(cases)
-    return render(f"supplements/{slug}/{template}", path=f"/projects/{slug}/",
+    html = render(f"supplements/{slug}/{template}", path=f"/projects/{slug}/",
                   parent=slug_path(p), **fields)
+    return typeset(html) if slug == "tin-beyond-the-quarter-disk" else html
 
 
 def card(p, newest):
@@ -287,12 +290,14 @@ def main():
         if "supplement" in paper:
             target = ROOT / "projects" / paper["supplement"] / "index.html"
             pages[target] = supplement(paper, "index", origin=ORIGIN.rstrip("/"))
-    # A returning reader may still have the previous card layout in the browser cache.
-    style = "assets/supplements.css"
-    version = hashlib.sha256((ROOT / style).read_bytes()).hexdigest()[:12]
+    # Tie each supplemental asset URL to its contents so updates render together.
+    assets = ("supplements.css", "tin-project.css", "tin-demo.js", "tin-regions.svg")
+    versions = {name: hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]
+                for name in assets}
     stale = []
     for path, html in pages.items():
-        html = html.replace(f'href="/{style}"', f'href="/{style}?v={version}"')
+        for name, version in versions.items():
+            html = html.replace(f'"/assets/{name}"', f'"/assets/{name}?v={version}"')
         html = re.sub(r"(<\!doctype html>)", r"\1\n" + NOTICE, html, count=1, flags=re.I) + "\n"
         if path.exists() and path.read_text(encoding="utf-8") == html:
             continue

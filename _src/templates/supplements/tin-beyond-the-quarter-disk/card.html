@@ -5,11 +5,15 @@
       <span>Supplement to arXiv:2612.33640</span>
     </div>
     <@HEADING@ id="tin-note-title"><a href="@PATH@">TIN beyond the quarter disk</a></@HEADING@>
-    <dl class="tin-note-cases" aria-label="Proposed TIN optimality criteria">
-      @CASES@
-    </dl>
+    @CASES@
   </div>
   <img class="tin-note-plot" src="/assets/tin-regions.svg" width="360" height="340" alt="The proposed three regions, with the universal quarter disk in dark green.">
+  <div class="tin-note-facts">
+    <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if \(u_1^2+u_2^2\le 1\), including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
+    <p><a href="@PATH@#symmetric">Symmetric channels</a> · As the cross-gain magnitude \(g\) tends to zero, the logarithmic test matches the TIN power threshold to first order, \(P_{\log}(g)\sim P_{\star}(g)\sim\sqrt{e}/g^3\).</p>
+    <p><a href="@PATH@#weights">Unequal gains</a> · An exact test for the two weighted entropy comparisons gives a sufficient condition for TIN optimality.</p>
+    <p><a href="@PATH@#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points \((P,g)=(1,0.5813)\) and \((10,0.3821)\), where every two-level choice fails.</p>
+  </div>
   <div class="tin-note-end">
     <p>The curators have not verified these extensions or proofs. <a href="@PATH@#lean">What Lean checked</a></p>
     <div class="tin-links" role="group" aria-label="Supplemental resources">

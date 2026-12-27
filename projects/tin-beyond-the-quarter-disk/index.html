@@ -8,9 +8,9 @@
   <meta name="description" content="Proposed extensions of the universal TIN region for the two-user Gaussian interference channel. AI-assisted supplemental material and its Lean 4 companion.">
   <link rel="canonical" href="https://tseason2022.github.io/projects/tin-beyond-the-quarter-disk/">
   <link rel="stylesheet" href="/assets/projects.css">
-  <link rel="stylesheet" href="/assets/supplements.css?v=c1c17989f27c">
-  <link rel="stylesheet" href="/assets/tin-project.css">
-  <script src="/assets/tin-demo.js" defer></script>
+  <link rel="stylesheet" href="/assets/supplements.css?v=cbe344ba5509">
+  <link rel="stylesheet" href="/assets/tin-project.css?v=4e5efaad1ba5">
+  <script src="/assets/tin-demo.js?v=bad9b3bd2009" defer></script>
 </head>
 <body class="tin-project">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,8 +31,26 @@
           <span>Supplement to <a href="https://arxiv.org/abs/2612.33640">arXiv:2612.33640</a></span>
         </div>
         <h1>TIN beyond the quarter disk</h1>
-        <p class="tin-question">Can treating interference as noise achieve sum capacity on one channel and fall short on another with the same reduced parameters?</p>
-        <p>In the <a href="/papers/noisy-interference/">original preprint</a>, the authors identify when TIN is optimal on <strong>every</strong> compatible channel. This AI-assisted supplement asks where it remains optimal on <strong>some</strong> channels and where it is optimal on <strong>none</strong>.</p>
+        <p class="tin-question">When can treating interference as noise (TIN) achieve sum capacity outside the universal quarter disk?</p>
+        <div class="tin-classification">
+          <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with <math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>&gt;</mo><mn>1</mn></mrow></math>.</span></p>
+          <table class="tin-iff" aria-label="TIN optimality outside the closed quarter disk for positive reduced parameters">
+            <thead>
+              <tr><th scope="col">Class</th><th scope="col">Necessary and sufficient condition</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Some</th>
+                <td aria-label="The smaller coordinate is less than one or the larger coordinate is less than the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mrow></math></span> <span><b>or</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+              </tr>
+              <tr>
+                <th scope="row">None</th>
+                <td aria-label="The smaller coordinate is at least one and the larger coordinate is at least the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow></math></span> <span><b>and</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tin-meaning"><strong>Some</strong> means TIN achieves sum capacity on some but not all compatible channels. <strong>None</strong> rules it out for all of them.</p>
+        </div>
         <p class="tin-credit">Curated by Shuo Tan and Syed A. Jafar</p>
         <div class="tin-links" role="group" aria-label="Project files">
           <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/Tan-Jafar-Beyond-the-Quarter-Disk.pdf">Supplemental PDF <span aria-hidden="true">↓</span></a>
@@ -43,78 +61,130 @@
       </div>
       <figure aria-labelledby="regions-caption">
         <div class="tin-plot">
-          <img src="/assets/tin-regions.svg" alt="Universal quarter disk in dark green, mixed outcomes in pale green, and no TIN-optimal channel in the hatched region or on the axes beyond one." width="360" height="340">
+          <img src="/assets/tin-regions.svg?v=09be0d71b615" alt="Universal quarter disk in dark green, mixed outcomes in pale green, and no TIN-optimal channel in the hatched region or on the axes beyond one." width="360" height="340">
           <svg viewBox="0 0 360 340" aria-hidden="true">
             <circle id="tin-marker" cx="183" cy="163" r="6.7" fill="#5f2816" stroke="#fff" stroke-width="2.6"/>
           </svg>
         </div>
         <div id="tin-pairs" role="group" aria-label="Select a reduced pair" hidden>
-          <button type="button" aria-controls="tin-every" data-u="0.6" data-v="0.8" aria-pressed="false">(0.6, 0.8)</button>
-          <button type="button" aria-controls="tin-some" data-u="1" data-v="1" aria-pressed="true">(1, 1)</button>
-          <button type="button" aria-controls="tin-none" data-u="1" data-v="sqrt-e" aria-pressed="false">(1, √e)</button>
+          <button type="button" aria-controls="tin-every" data-u="0.6" data-v="0.8" aria-pressed="false" aria-label="(0.6, 0.8)"><math><mrow><mo stretchy="false">(</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false">)</mo></mrow></math></button>
+          <button type="button" aria-controls="tin-some" data-u="1" data-v="1" aria-pressed="true" aria-label="(1, 1)"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></button>
+          <button type="button" aria-controls="tin-none" data-u="1" data-v="sqrt-e" aria-pressed="false" aria-label="(1, √e)"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo stretchy="false">)</mo></mrow></math></button>
         </div>
         <figcaption id="regions-caption" aria-live="polite" aria-atomic="true">
-          <p id="tin-every" hidden><strong>Every.</strong> At (0.6, 0.8), the sum of squares is exactly one. The circular arc belongs to the universal region.</p>
-          <p id="tin-some"><strong>Some.</strong> At (1, 1), the outcome depends on the channel. <a href="#example">Compare two examples.</a></p>
-          <p id="tin-none" hidden><strong>None.</strong> The proposed exclusion region includes the corner (1, √e) and the entire stepped boundary.</p>
+          <p id="tin-every" hidden><strong>Every.</strong> At <span class="tin-inline"><math><mrow><mo stretchy="false">(</mo><mn>0.6</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false">)</mo></mrow></math>,</span> the sum of squares is exactly one. The circular arc belongs to the universal region.</p>
+          <p id="tin-some"><strong>Some.</strong> At <span class="tin-inline"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>,</span> the outcome depends on the channel. <a href="#example">Compare two examples.</a></p>
+          <p id="tin-none" hidden><strong>None.</strong> The proposed exclusion region includes the corner <math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo stretchy="false">)</mo></mrow></math> and the entire stepped boundary.</p>
         </figcaption>
       </figure>
     </div>
 
+    <nav class="tin-nav" aria-label="Theorems and resources">
+      <a href="#results">1 · Three regions</a>
+      <a href="#symmetric">2 · Symmetric test</a>
+      <a href="#weights">3 · Unequal gains</a>
+      <a href="#mixtures">4 · Mixtures</a>
+      <a href="#lean">Lean checks</a>
+    </nav>
+    <section id="results" aria-labelledby="results-title">
+      <p class="tin-label">Theorem 1 · Proposed classification</p>
+      <h2 id="results-title">What do two numbers determine?</h2>
+      <p>In the real two-user Gaussian interference channel, normalize direct gains and noise variances to one. For each transmitter <span class="tin-inline"><math><mrow><mi>i</mi></mrow></math>,</span> let <math><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow></math> be its positive power constraint and <math><mrow><msub><mi>h</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow></math> its gain to the other receiver. With <span class="tin-inline"><math><mrow><mi>j</mi><mo>=</mo><mn>3</mn><mo>−</mo><mi>i</mi></mrow></math>,</span> define</p>
+      <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup><msub><mi>P</mi><mi>j</mi></msub><mo>,</mo></mrow></math></span><span><math class="tin-display"><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><msub><mi>h</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><msub><mi>B</mi><mi>i</mi></msub><mo>.</mo></mrow></math></span></div>
+      <p>Compatible channels have the same reduced pair and the same cross-gain signs. Powers and gain magnitudes may vary. With independent full-power Gaussian codebooks and single-user decoding, TIN is optimal precisely when its sum rate equals the sum capacity.</p>
+      <div class="tin-eq tin-continuation"><span><math class="tin-display"><mrow><msub><mi>C</mi><mrow><mi>Σ</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">N</mi></mrow></mrow></msub></mrow></math></span><span><math class="tin-display"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.167em" /><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><mrow><msub><mi>B</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow><mo>.</mo></mrow></math></span></div>
+      <dl class="tin-cases">
+        <div><dt>Every</dt><dd>The <a href="/papers/noisy-interference/#result">original preprint</a> establishes that TIN is optimal on every compatible channel <strong>if and only if</strong> <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>.</span> This includes the circular arc.</dd></div>
+        <div><dt>At least one</dt><dd>For <span class="tin-inline"><math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math>,</span> the proposed extension gives TIN optimality on at least one compatible channel <strong>if and only if</strong> <math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mrow></math> or <span class="tin-inline"><math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math>.</span> Outside the disk this gives <strong>Some</strong>. At the same reduced pair, another channel admits a strictly higher rate by time division.</dd></div>
+        <div><dt>None</dt><dd>For positive coordinates, exclusion is equivalent to <math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow></math> and <span class="tin-inline"><math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math>.</span> The hatched region includes its stepped boundary. On either axis, TIN is optimal on every compatible channel up to and including the unit intercept. Beyond it, TIN is optimal on none.</dd></div>
+      </dl>
+      <p><strong>What the classification leaves open.</strong> The two <a href="#weights">weighted entropy comparisons</a> recover both region boundaries when their coefficients may depend on the channel. Even so, they can miss individual channels where TIN is optimal.</p>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/docs/Results.md">Full statements and hypotheses ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L25-L41">Theorem 1 and the axis cases in Lean ↗</a></div>
+    </section>
     <section id="example" aria-labelledby="example-title">
       <p class="tin-label">A worked example</p>
       <h2 id="example-title">One pair, two answers</h2>
-      <p>For equal user powers <i>P</i> and equal cross-gain magnitudes <i>g</i>, both reduced parameters equal <span class="parameter">g(1 + g²P)</span>. Each choice below gives exactly <strong>(1, 1)</strong>. Rates are in nats per real channel use.</p>
+      <p>For equal user powers <math><mrow><mi>P</mi></mrow></math> and equal cross-gain magnitudes <span class="tin-inline"><math><mrow><mi>g</mi></mrow></math>,</span> both reduced parameters equal <span class="tin-inline"><math><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>g</mi><mn>2</mn></msup><mi>P</mi><mo stretchy="false">)</mo></mrow></math>.</span> Each choice below gives exactly <span class="tin-inline"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>.</span> Rates are in nats per real channel use.</p>
       <div class="columns examples">
         <div>
-          <p class="math">P = 9/8 &nbsp; · &nbsp; g = 2/3</p>
+          <p class="math"><math><mrow><mi>P</mi><mo>=</mo><mn>9</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>8</mn><mo>,</mo><mspace width="1em" /><mi>g</mi><mo>=</mo><mn>2</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></math></p>
           <h3>Time division beats TIN</h3>
-          <p>TIN achieves log(7/4). Giving each transmitter half the time at twice its power achieves ½ log(13/4), a strictly higher sum rate.</p>
+          <p>TIN achieves <span class="tin-inline"><math><mrow><mi>log</mi><mo stretchy="false">(</mo><mn>7</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></math>.</span> Giving each transmitter half the time at twice its power achieves <span class="tin-inline"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mspace width="0.167em" /><mi>log</mi><mo stretchy="false">(</mo><mn>13</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></math>,</span> a strictly higher sum rate.</p>
         </div>
         <div>
-          <p class="math">P = 100 &nbsp; · &nbsp; g = 1/5</p>
+          <p class="math"><math><mrow><mi>P</mi><mo>=</mo><mn>100</mn><mo>,</mo><mspace width="1em" /><mi>g</mi><mo>=</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>5</mn></mrow></math></p>
           <h3>TIN achieves sum capacity</h3>
-          <p>TIN achieves log 21. The proposed logarithmic test gives a matching upper bound for this channel.</p>
+          <p>TIN achieves <span class="tin-inline"><math><mrow><mi>log</mi><mspace width="0.167em" /><mn>21</mn></mrow></math>.</span> The proposed logarithmic test gives a matching upper bound for this channel.</p>
         </div>
       </div>
       <a class="tin-ref" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Opening.lean#L121-L155">Both examples in Lean ↗</a>
     </section>
 
-    <section id="results" aria-labelledby="results-title">
-      <p class="tin-label">Proposed results</p>
-      <h2 id="results-title">What changes outside the disk?</h2>
-      <p>Consider the real two-user Gaussian interference channel with unit direct gains and noise variances. Fix the signs of the cross gains and the <a href="/papers/noisy-interference/#result">reduced parameters</a> <span class="parameter">(u₁, u₂)</span>. Which of the compatible channels achieve sum capacity with TIN?</p>
-      <dl class="tin-cases">
-        <div><dt>Every</dt><dd>By the original preprint, TIN is optimal on every compatible channel if and only if <span class="parameter">u₁² + u₂² ≤ 1</span>.</dd></div>
-        <div>
-          <dt>Some</dt>
-          <dd>For <span class="parameter">u₁, u₂ &gt; 0</span> outside the closed quarter disk, TIN is optimal on some but not all compatible channels exactly when
-            <span class="tin-test"><strong class="parameter">min(u₁, u₂) &lt; 1</strong> <span class="tin-clause"><b>or</b> <strong class="parameter">max(u₁, u₂) &lt; √e</strong>.</span></span>
-          </dd>
-        </div>
-        <div>
-          <dt>None</dt>
-          <dd>No compatible channel achieves sum capacity with TIN when
-            <span class="tin-test"><strong class="parameter">min(u₁, u₂) ≥ 1</strong> <span class="tin-clause"><b>and</b> <strong class="parameter">max(u₁, u₂) ≥ √e</strong>.</span></span>
-            The hatched region includes its stepped boundary. On either axis, TIN ceases to be optimal beyond the unit intercept.
-          </dd>
-        </div>
-      </dl>
-      <div class="columns further">
-        <div>
-          <p class="tin-label">Theorem 2 · Symmetric channels</p>
-          <h3>A sharp leading term</h3>
-          <p>With equal powers and a common cross-gain magnitude <i>g</i>, the proposed logarithmic test captures the leading term of the true TIN power threshold. Both thresholds are asymptotic to <strong class="parameter">√e / g³</strong> as <i>g</i> tends to zero.</p>
-        </div>
-        <div>
-          <p class="tin-label">Theorems 3–4 · General channels</p>
-          <h3>Tests at specified powers and gains</h3>
-          <p>The proposed criterion characterizes when the weighted entropy comparisons hold for nonzero cross gains. Passing the test suffices for TIN optimality. A failed test leaves the question open. Mixing comparisons can certify additional channels. For finite lists of kernels with finitely many constant-density pieces and atoms, this reduces to a linear program.</p>
-        </div>
+    <section id="symmetric" aria-labelledby="symmetric-title">
+      <p class="tin-label">Theorem 2 · Sufficient condition for TIN optimality</p>
+      <h2 id="symmetric-title">A logarithmic test with a sharp leading term</h2>
+      <p>Let both users have power <math><mrow><mi>P</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and both cross gains have magnitude <span class="tin-inline"><math><mrow><mi>g</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span> Either sign is allowed for each gain. Set <span class="tin-inline"><math><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>g</mi><mn>2</mn></msup><mi>P</mi></mrow></math>.</span> With natural logarithms, the test is</p>
+      <div class="tin-eq tin-major tin-continuation">
+        <span><math class="tin-display"><mrow><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><mi>log</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>P</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></math></span> <span><math class="tin-display"><mrow><mo>≥</mo><mn>2</mn><mi>B</mi><mspace width="0.167em" /><mi>log</mi><mspace width="0.167em" /><mi>B</mi><mo>−</mo><mi>B</mi><mo>+</mo><mn>1</mn><mo>.</mo></mrow></math></span>
       </div>
-      <a class="tin-ref" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/docs/Results.md">Full statements and hypotheses ↗</a>
+      <p>When this inequality holds, the sum capacity is <span class="tin-inline"><math><mrow><msub><mi>C</mi><mrow><mi>Σ</mi></mrow></msub><mo>=</mo><mi>log</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>P</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></math>.</span> For example, at <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>100</mn><mo>,</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></math> it gives <span class="tin-inline"><math><mrow><mi>log</mi><mspace width="0.167em" /><mn>21</mn></mrow></math>,</span> even though the earlier test <math><mrow><msup><mi>g</mi><mn>2</mn></msup><mi>B</mi><mo stretchy="false">(</mo><mi>B</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>≤</mo><mn>1</mn></mrow></math> fails with a left side of <span class="tin-inline"><math><mrow><mn>6</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>5</mn></mrow></math>.</span></p>
+      <p>For fixed signs and <span class="tin-inline"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>g</mi><mo>&lt;</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>,</span> let <math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub></mrow></math> be the largest power passing this test and <math><mrow><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub></mrow></math> the supremum of powers at which TIN is optimal. The supplement gives the asymptotic equivalence</p>
+      <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><mfrac><mrow><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow><mrow><msup><mi>g</mi><mn>3</mn></msup></mrow></mfrac></mrow></math></span><span>as <span class="tin-inline"><math><mrow><mi>g</mi><mo>↓</mo><mn>0</mn></mrow></math>.</span></span></div>
+      <p>The ratio of the certified threshold to the true threshold tends to one. For sufficiently small positive gains, allowing a second noise level raises the certified threshold.</p>
+      <details>
+        <summary>How much does the two-level test improve the threshold?</summary>
+        <p>For <span class="tin-inline"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>g</mi><mo>&lt;</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>,</span> the optimized two-level test certifies a strictly larger power than the logarithmic test if and only if <span class="tin-inline"><math><mrow><mi>g</mi><mo>&lt;</mo><msub><mi>g</mi><mi>c</mi></msub></mrow></math>,</span> where <span class="tin-inline"><math><mrow><mn>0.4177404</mn><mo>&lt;</mo><msub><mi>g</mi><mi>c</mi></msub><mo>&lt;</mo><mn>0.4177405</mn></mrow></math>.</span> For <span class="tin-inline"><math><mrow><msub><mi>g</mi><mi>c</mi></msub><mo>≤</mo><mi>g</mi><mo>&lt;</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>,</span> the two thresholds coincide.</p>
+        <p>Let <math><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi></mrow></mrow></msub></mrow></math> denote the optimized two-level threshold. The increase in certified power as <math><mrow><mi>g</mi><mo>↓</mo><mn>0</mn></mrow></math> satisfies <span class="tin-inline"><math><mrow><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi></mrow></mrow></msub><mo>−</mo><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">)</mo><mo>→</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></math>.</span> <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/TransitionAxes.lean#L270-L291">Proposition 3 in Lean ↗</a></p>
+      </details>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L43-L51">Theorem 2 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L91-L94">Threshold ratio ↗</a></div>
     </section>
-
+    <section id="weights" aria-labelledby="weights-title">
+      <p class="tin-label">Theorem 3 · Necessary and sufficient for the comparisons</p>
+      <h2 id="weights-title">An exact test for weighted entropy comparisons</h2>
+      <p>With nonzero cross gains, the users may have different powers and gains. The test determines whether a single set of coefficients makes both entropy comparisons hold at every block length for every pair of independent, centered, full-power input blocks. <strong>Passing certifies TIN optimality. Failure leaves it open.</strong> In the symmetric case the test reduces to the logarithmic inequality above.</p>
+      <p>Diagonal Gaussian input blocks already impose all the necessary restrictions on the coefficients. A <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/LemmaOne.lean#L271-L286">sharp relative entropy inequality</a> extends sufficiency to general input blocks.</p>
+      <details>
+        <summary>Which two inequalities must hold?</summary>
+        <p>Take independent, centered length-<math><mrow><mi>n</mi></mrow></math> inputs with <span class="tin-inline"><math><mrow><mi>𝔼</mi><mi>‖</mi><msub><mi>X</mi><mi>i</mi></msub><msup><mi>‖</mi><mn>2</mn></msup><mo>=</mo><mi>n</mi><msub><mi>P</mi><mi>i</mi></msub></mrow></math>.</span> Let <math><mrow><msub><mi>Z</mi><mi>i</mi></msub></mrow></math> be independent standard Gaussian noise vectors, independent of the inputs. Set <math><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>=</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>X</mi><mi>j</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow></math> and <span class="tin-inline"><math><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><msub><mi>X</mi><mi>i</mi></msub><mo>+</mo><msub><mi>V</mi><mi>i</mi></msub></mrow></math>.</span> Write <math><mrow><msub><mi>γ</mi><mi>v</mi></msub><mo>=</mo><mi>𝒩</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>v</mi><msub><mi>I</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></math> and <span class="tin-inline"><math><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><msub><mi>P</mi><mi>i</mi></msub><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub></mrow></math>.</span></p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>=</mo><mi>D</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><msub><mi>Y</mi><mi>i</mi></msub></mrow></msub><mo>∥</mo><msub><mi>γ</mi><mrow><msub><mi>S</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">)</mo><mo>,</mo></mrow></math></span><span><math class="tin-display"><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><mi>D</mi><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><msub><mi>V</mi><mi>j</mi></msub></mrow></msub><mo>∥</mo><msub><mi>γ</mi><mrow><msub><mi>B</mi><mi>j</mi></msub></mrow></msub><mo stretchy="false">)</mo><mo>.</mo></mrow></math></span></div>
+        <p>The index on <math><mrow><msub><mi>F</mi><mi>i</mi></msub></mrow></math> tracks transmitter <math><mrow><mi>i</mi></mrow></math> at the other receiver. For both users, seek real coefficients independent of the inputs and block length such that</p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><msub><mi>F</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>a</mi><mi>i</mi></msub><msub><mi>F</mi><mi>i</mi></msub><mo>,</mo></mrow></math></span><span><math class="tin-display"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>≥</mo><mn>1</mn><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub><mo>.</mo></mrow></math></span></div>
+        <p>Adding the two inequalities then gives <span class="tin-inline"><math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>+</mo><msub><mi>E</mi><mn>2</mn></msub><mo>≥</mo><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></mrow></math>,</span> the desired sum-rate bound.</p>
+      </details>
+      <details>
+        <summary>How to run the test for unequal powers and gains</summary>
+        <p>Set <math><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>h</mi><mrow><mi>j</mi><mi>i</mi></mrow><mn>2</mn></msubsup></mrow></math> and <span class="tin-inline"><math><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>=</mo><msub><mi>P</mi><mi>i</mi></msub><mo>+</mo><msub><mi>B</mi><mi>i</mi></msub></mrow></math>.</span> Relabel the users so that <span class="tin-inline"><math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>p</mi><mn>2</mn></msub></mrow></math>.</span> Here</p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><mrow><msub><mi>S</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo></mrow></math></span><span><math class="tin-display"><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><msub><mi>S</mi><mi>i</mi></msub></mrow><mrow><msub><mi>B</mi><mi>j</mi></msub></mrow></mfrac><mo>.</mo></mrow></math></span></div>
+        <p>First require <math><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>&lt;</mo><mn>1</mn></mrow></math> and <span class="tin-inline"><math><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>&lt;</mo><mn>1</mn></mrow></math>.</span> Define <math><mrow><mi>φ</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>log</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo><mo lspace="0.05em" rspace="0.05em">/</mo><mi>v</mi><mo>−</mo><mn>1</mn></mrow></math> for <math><mrow><mn>0</mn><mo>&lt;</mo><mi>v</mi><mo>&lt;</mo><mn>1</mn></mrow></math> and compute</p>
+        <div class="tin-eq tin-fraction"><math class="tin-display"><mrow><msub><mover><mrow><mi>r</mi></mrow><mo stretchy="false">¯</mo></mover><mn>2</mn></msub><mo>=</mo><mi>min</mi><mrow><mo stretchy="true" fence="true" form="prefix">{</mo><mn>1</mn><mo>,</mo><mfrac><mrow><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">}</mo></mrow></mrow></math></div>
+        <p>Next require <span class="tin-inline"><math><mrow><msub><mover><mrow><mi>r</mi></mrow><mo stretchy="false">¯</mo></mover><mn>2</mn></msub><mo>&gt;</mo><msub><mi>z</mi><mn>2</mn></msub></mrow></math>.</span> Only then evaluate the final condition, which allows equality.</p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>2</mn></msub><msub><mi>p</mi><mn>1</mn></msub><mo lspace="0.05em" rspace="0.05em">/</mo><msub><mover><mrow><mi>r</mi></mrow><mo stretchy="false">¯</mo></mover><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mn>1</mn></msub><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>≤</mo><mi>φ</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>.</mo></mrow></math></span></div>
+        <p>The coefficients exist if and only if all three steps pass.</p>
+      </details>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L53-L62">Theorem 3 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Weights.lean#L108-L115">Explicit test ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/SymmetricRows.lean#L15-L35">Symmetric reduction ↗</a></div>
+    </section>
+    <section id="mixtures" aria-labelledby="mixtures-title">
+      <p class="tin-label">Theorem 4 · Sufficient condition for TIN optimality</p>
+      <h2 id="mixtures-title">Mixing comparisons certifies more channels</h2>
+      <p>At each receiver, take a convex combination of valid entropy comparisons. A stronger observation of an input can offset a weaker one. This gives a way to certify TIN optimality even when every choice of parameters in the two-level test fails.</p>
+      <div class="tin-eq tin-major"><span><math class="tin-display"><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math></span><span><math class="tin-display"><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math></span></div>
+      <p>The supplement gives this strict improvement at both symmetric points and throughout a one-sided rectangle of positive area ending at each point. The gains are exact examples. Whether they are the largest gains the method can certify remains open.</p>
+      <details>
+        <summary>Corollary 1 · An explicit test for asymmetric channels</summary>
+        <p>Choose <strong>one</strong> of the two displayed pairs as <math><mrow><mo stretchy="false">(</mo><msub><mi>P</mi><mn>0</mn></msub><mo>,</mo><msub><mi>g</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math> for both users. With <span class="tin-inline"><math><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>h</mi><mrow><mi>j</mi><mi>i</mi></mrow><mn>2</mn></msubsup></mrow></math>,</span> TIN is optimal if both inequalities hold for each user.</p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>q</mi><mi>i</mi></msub><msub><mi>P</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>P</mi><mn>0</mn></msub><msubsup><mi>g</mi><mn>0</mn><mn>2</mn></msubsup><mo>,</mo></mrow></math></span><span><math class="tin-display"><mrow><mfrac><mrow><msub><mi>q</mi><mi>i</mi></msub><msub><mi>B</mi><mi>i</mi></msub></mrow><mrow><msub><mi>B</mi><mi>j</mi></msub></mrow></mfrac><mo>≤</mo><msubsup><mi>g</mi><mn>0</mn><mn>2</mn></msubsup><mo>.</mo></mrow></math></span></div>
+        <p>This test also allows zero cross gains. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/MatrixBoxes.lean#L370-L385">Asymmetric regions in Lean ↗</a></p>
+      </details>
+      <details>
+        <summary>When does the mixture test reduce to a linear program?</summary>
+        <p>Let <math><mrow><msub><mi>D</mi><mi>r</mi></msub><mo stretchy="false">(</mo><mi>η</mi><mo stretchy="false">)</mo></mrow></math> be the relative entropy of <math><mrow><msqrt><mrow><mi>η</mi></mrow></msqrt><mspace width="0.167em" /><msub><mi>X</mi><mi>r</mi></msub><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><msub><mi>P</mi><mi>r</mi></msub></mrow></msqrt><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>η</mi></mrow></msqrt><mspace width="0.167em" /><mi>Z</mi></mrow></math> with respect to the standard Gaussian law, with fresh independent standard Gaussian noise <span class="tin-inline"><math><mrow><mi>Z</mi></mrow></math>.</span> For each receiver <span class="tin-inline"><math><mrow><mi>i</mi></mrow></math>,</span> use a finite list of bounds indexed by <math><mrow><mi>ℓ</mi></mrow></math> that hold for all input blocks in Theorem 3.</p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>−</mo><msub><mi>F</mi><mi>i</mi></msub><mo>≥</mo><msub><mo>∑</mo><mi>r</mi></msub><mo>∫</mo><msubsup><mi>D</mi><mi>r</mi><mi>′</mi></msubsup><mo stretchy="false">(</mo><mi>η</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><msubsup><mi>K</mi><mrow><mi>i</mi><mi>r</mi></mrow><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">(</mo><mi>d</mi><mi>η</mi><mo stretchy="false">)</mo><mo>.</mo></mrow></math></span></div>
+        <p>The kernels are finite signed measures on a common interval <math><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>c</mi><mo stretchy="false">]</mo></mrow></math> with <span class="tin-inline"><math><mrow><mi>c</mi><mo>&lt;</mo><mn>1</mn></mrow></math>,</span> fixed independently of block length and input laws. At each receiver choose nonnegative weights <math><mrow><msub><mi>α</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub></mrow></math> summing to one over <span class="tin-inline"><math><mrow><mi>ℓ</mi></mrow></math>.</span> Use the same weights for both inputs. TIN is optimal if, for each input <math><mrow><mi>r</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false">}</mo></mrow></math> and every <span class="tin-inline"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mrow></math>,</span></p>
+        <div class="tin-eq"><span><math class="tin-display"><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>ℓ</mi></mrow></msub><msub><mi>α</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub><msubsup><mi>K</mi><mrow><mi>i</mi><mi>r</mi></mrow><mrow><mo stretchy="false">(</mo><mi>ℓ</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">(</mo><mo stretchy="false">[</mo><mi>τ</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn><mo>.</mo></mrow></math></span></div>
+        <p>For a fixed list with finitely many constant-density pieces and atoms, it suffices to check the right limit at zero and both the inclusive value and the right limit at each interior breakpoint. The resulting linear program decides exactly whether this list admits such weights.</p>
+      </details>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L64-L81">Theorem 4 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Rectangles.lean#L112-L163">Strict improvement ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/docs/Certificates.md">Finite certificates ↗</a></div>
+    </section>
     <section id="lean" aria-labelledby="lean-title">
       <p class="tin-label">Verification · v1.0.1</p>
       <h2 id="lean-title">What Lean 4 checked</h2>

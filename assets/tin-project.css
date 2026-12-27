@@ -77,3 +77,58 @@
   .tin-intro { grid-template-columns: 1fr; }
   #tin-pairs { display: none; }
 }
+
+/* Theorems and their optional calculation details. */
+.tin-nav, .tin-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.tin-nav { border-top: 1px solid var(--rule); padding: 12px 0; }
+.tin-nav a { padding-block: 7px; text-decoration: none; }
+.tin-nav a:hover { text-decoration: underline; }
+.tin-sources { margin-top: 20px; }
+.tin-sources a { padding-block: 3px; }
+.tin-project .tin-eq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 1.7em;
+  align-items: center;
+  justify-content: center;
+  background: #f3f7f4;
+  color: #143f3c;
+  padding: 14px;
+  margin: 18px 0;
+  font: 400 clamp(18px, 1.8vw, 21px)/1.5 Georgia, "Times New Roman", serif;
+  text-align: center;
+  border-radius: 10px;
+  text-wrap: balance;
+}
+.tin-project .tin-major { background: #ebf5f1; border: 1px solid #c2ddd5; }
+.tin-project .tin-continuation { column-gap: .26em; }
+.tin-project .tin-eq .tin-display { font-size: 1.04em; }
+.tin-project details { padding-block: 7px; }
+.tin-project details + details { margin-top: 10px; }
+.tin-project details[open] { padding-block-end: 16px; }
+.tin-project details .tin-eq { background: #fffdfa; font-size: 18px; padding: 10px 5px; margin: 13px 0; }
+.tin-project details summary { font-size: 15px; }
+.tin-project details[open] summary { margin-bottom: 10px; }
+.tin-project section { scroll-margin-top: 6px; }
+.tin-project :is(.tin-eq, .examples .math) math { font-size: 1em; }
+.tin-project #tin-pairs math { font-size: 1.17em; }
+.tin-project .tin-eq span { min-width: 0; }
+.tin-project details .tin-fraction { padding-block: 16px; }
+.tin-project details { container-type: inline-size; }
+@container (max-width: 315px) {
+  .tin-project details .tin-eq math { font-size: min(17px, 6.9cqi); }
+  .tin-project details .tin-fraction math { font-size: min(17px, 6.4cqi); }
+}
+@media (max-width: 560px) {
+  .tin-nav { gap: 3px 16px; font-size: 13px; }
+  .tin-project details { padding-inline: 12px; }
+  .tin-project .tin-eq { padding-inline: 6px; }
+  .tin-project details .tin-eq { font-size: 16px; }
+  .tin-project .examples .math { white-space: normal; }
+}

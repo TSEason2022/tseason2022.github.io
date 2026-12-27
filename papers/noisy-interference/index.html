@@ -48,7 +48,7 @@
   <script defer src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/noisy-interference.css">
   <script defer src="/assets/noisy-interference.js"></script>
-  <link rel="stylesheet" href="/assets/supplements.css?v=c1c17989f27c">
+  <link rel="stylesheet" href="/assets/supplements.css?v=cbe344ba5509">
 </head>
 <body data-project="noisy-interference">
 <a class="skip" href="#main">Skip to content</a>
@@ -266,23 +266,33 @@
         <span>Supplement to arXiv:2612.33640</span>
       </div>
       <h2 id="tin-note-title"><a href="/projects/tin-beyond-the-quarter-disk/">TIN beyond the quarter disk</a></h2>
-      <dl class="tin-note-cases" aria-label="Proposed TIN optimality criteria">
-        <div>
-          <dt>Some</dt>
-          <dd>For <span class="parameter">u₁, u₂ &gt; 0</span> outside the closed quarter disk, TIN is optimal on some but not all compatible channels exactly when
-            <span class="tin-test"><strong class="parameter">min(u₁, u₂) &lt; 1</strong> <span class="tin-clause"><b>or</b> <strong class="parameter">max(u₁, u₂) &lt; √e</strong>.</span></span>
-          </dd>
-        </div>
-        <div>
-          <dt>None</dt>
-          <dd>No compatible channel achieves sum capacity with TIN when
-            <span class="tin-test"><strong class="parameter">min(u₁, u₂) ≥ 1</strong> <span class="tin-clause"><b>and</b> <strong class="parameter">max(u₁, u₂) ≥ √e</strong>.</span></span>
-            The hatched region includes its stepped boundary. On either axis, TIN ceases to be optimal beyond the unit intercept.
-          </dd>
-        </div>
-      </dl>
+      <div class="tin-classification">
+        <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with <math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>&gt;</mo><mn>1</mn></mrow></math>.</span></p>
+        <table class="tin-iff" aria-label="TIN optimality outside the closed quarter disk for positive reduced parameters">
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Necessary and sufficient condition</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Some</th>
+              <td aria-label="The smaller coordinate is less than one or the larger coordinate is less than the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mrow></math></span> <span><b>or</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+            </tr>
+            <tr>
+              <th scope="row">None</th>
+              <td aria-label="The smaller coordinate is at least one and the larger coordinate is at least the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow></math></span> <span><b>and</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tin-meaning"><strong>Some</strong> means TIN achieves sum capacity on some but not all compatible channels. <strong>None</strong> rules it out for all of them.</p>
+      </div>
     </div>
-    <img class="tin-note-plot" src="/assets/tin-regions.svg" width="360" height="340" alt="The proposed three regions, with the universal quarter disk in dark green.">
+    <img class="tin-note-plot" src="/assets/tin-regions.svg?v=09be0d71b615" width="360" height="340" alt="The proposed three regions, with the universal quarter disk in dark green.">
+    <div class="tin-note-facts">
+      <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>,</span> including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
+      <p><a href="/projects/tin-beyond-the-quarter-disk/#symmetric">Symmetric channels</a> · As the cross-gain magnitude <math><mrow><mi>g</mi></mrow></math> tends to zero, the logarithmic test matches the TIN power threshold to first order, <span class="tin-inline"><math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo lspace="0.05em" rspace="0.05em">/</mo><msup><mi>g</mi><mn>3</mn></msup></mrow></math>.</span></p>
+      <p><a href="/projects/tin-beyond-the-quarter-disk/#weights">Unequal gains</a> · An exact test for the two weighted entropy comparisons gives a sufficient condition for TIN optimality.</p>
+      <p><a href="/projects/tin-beyond-the-quarter-disk/#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math> and <span class="tin-inline"><math><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math>,</span> where every two-level choice fails.</p>
+    </div>
     <div class="tin-note-end">
       <p>The curators have not verified these extensions or proofs. <a href="/projects/tin-beyond-the-quarter-disk/#lean">What Lean checked</a></p>
       <div class="tin-links" role="group" aria-label="Supplemental resources">
