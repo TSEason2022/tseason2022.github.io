@@ -160,7 +160,7 @@
       "arXiv",
       "PDF"
     ],
-    "card_note": "<span class=\"companion-links\"><strong>AI-generated supplement</strong><a class=\"lean-pass\" href=\"https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/TIN-Lean.zip\"><span aria-hidden=\"true\">↓</span> Lean 4 package (ZIP)</a><a href=\"/papers/noisy-interference/#lean\">Scope of checks <span aria-hidden=\"true\">↗</span></a></span>",
+    "supplement": "tin-beyond-the-quarter-disk",
     "arxiv": "2612.33640",
     "category": "cs.IT",
     "author_note": "Electrical Engineering & Computer Science · UC Irvine",

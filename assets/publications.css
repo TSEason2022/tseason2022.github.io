@@ -189,20 +189,6 @@
   text-decoration: none;
 }
 .highlights .lean-pass:hover { text-decoration: underline; }
-.companion-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  border-top: 1px solid #dbe7f5;
-  padding-top: 12px;
-  font-size: 13px;
-}
-.companion-links .lean-pass { margin: 0; padding: 6px 10px; font-size: inherit; }
-.companion-links a { padding-block: 6px; }
-@media (max-width: 560px) {
-  .companion-links strong { flex-basis: 100%; }
-}
 .lean-scope { display: inline-block; color: #3f645d; font-size: .92em; }
 .parameter {
   white-space: nowrap;
