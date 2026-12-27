@@ -46,10 +46,11 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="/assets/projects.css">
-  <script defer src="/assets/site.js"></script>
-  <link rel="stylesheet" href="/assets/qrac.css">
-  <script defer src="/assets/qrac.js"></script>
+  <link rel="stylesheet" href="/assets/projects.css?v=25478f4348d6">
+  <script defer src="/assets/site.js?v=fb02266b0ca2"></script>
+  <link rel="stylesheet" href="/assets/qrac.css?v=0a878f934b64">
+  <script defer src="/assets/qrac.js?v=46c2b9999f68"></script>
+  <link rel="stylesheet" href="/assets/typography.css?v=1715ce1cbe50">
 </head>
 <body data-project="qrac">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +67,7 @@
     <div class="hero paper-intro">
       <div class="hero-copy">
         <p class="eyebrow">Preprint · July 11, 2026</p>
-        <h1>Optimal Average Success Probabilities of Binary <span class="parameter">(n, n−1)</span> and <span class="parameter">(n, n−2)</span> Quantum Random Access Codes</h1>
+        <h1 aria-label="Optimal Average Success Probabilities of Binary (n, n−1) and (n, n−2) Quantum Random Access Codes">Optimal Average Success Probabilities of Binary <span class="parameter"><math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span> and <span class="parameter"><math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span> Quantum Random Access Codes</h1>
         <p class="lede"><strong>What are the fundamental limits of compressing classical bits into qubits?</strong></p>
 
         <p class="authors">Shuo Tan &amp; Syed A. Jafar</p>
@@ -95,7 +96,7 @@
         </div>
       </div>
       <div class="section-body qrac-abstract" id="abstract">
-        <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
+        <p>A binary <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></math> quantum random access code (QRAC) compresses an <span class="parameter"><math><mrow><mi>n</mi></mrow></math>-bit</span> classical string into an <span class="parameter"><math><mrow><mi>m</mi></mrow></math>-qubit</span> quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math-inline"><math><mrow><msubsup><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><mrow><mtext>Q,avg,opt</mtext></mrow></msubsup></mrow></math>.</span> The square-root expression <math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msqrt><mrow><mi>m</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>n</mi></mrow></msqrt></mrow></math> was conjectured to upper-bound this quantity, and recent constructions of <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> QRACs by Suzuki and <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <math><mrow><msubsup><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mtext>Q,avg,opt</mtext></mrow></msubsup></mrow></math> and <span class="math-inline"><math><mrow><msubsup><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>2</mn></mrow><mrow><mtext>Q,avg,opt</mtext></mrow></msubsup></mrow></math>.</span> The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></math> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>,</span> where the two coincide.</p>
         <p class="archive-note">The <a href="/papers/qrac/qrac-long-version.pdf">long version</a> was deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The PDF is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
       </div>
     </section>
@@ -104,7 +105,7 @@
         <span class="section-number">02</span>
         <div>
           <h2 id="qrac-families-title">How reliably can we recover a bit?</h2>
-          <p>Suppose we encode <i>n</i> uniformly random bits in <i>m</i> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <span class="parameter">(n, n−1)</span> and the construction of Akibue and collaborators for <span class="parameter">(n, n−2)</span> attain the optimal average success probability.</p>
+          <p>Suppose we encode <math><mrow><mi>n</mi></mrow></math> uniformly random bits in <math><mrow><mi>m</mi></mrow></math> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> and the construction of Akibue and collaborators for <math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math> attain the optimal average success probability.</p>
         </div>
       </div>
       <div class="section-body">
@@ -112,7 +113,7 @@
           <div class="formula dark">
             <span class="label">Theorem 1 and Corollary 1</span>
             <span class="math"><math aria-label="Optimal average success probability equals one half plus one half times the square root of m over n"><msubsup><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><mtext>Q,avg,opt</mtext></msubsup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mi>m</mi><mi>n</mi></mfrac></msqrt></math></span>
-            <p>For m = n − 1 or m = n − 2, with 0 &lt; m &lt; n.</p>
+            <p>For <math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> or <span class="math-inline"><math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math>,</span> with <span class="math-inline"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mi>n</mi></mrow></math>.</span></p>
           </div>
           <article class="channel">
             <span class="label">Proof idea</span>
@@ -120,7 +121,7 @@
             <p>If each bit can be read very reliably, a measurement called the pretty good measurement can reconstruct a candidate string with few errors on average. The dimension of the quantum state limits how few errors are possible. The two bounds meet.</p>
           </article>
         </div>
-        <p class="explain">For general <span class="math">(n, m)</span>, the same constraints give a <a href="/papers/qrac/qrac-long-version.pdf#page=11">linear program</a> that upper-bounds the success probability of any code. Our <a href="https://github.com/TSEason2022/QRAC-LP">LP toolkit</a> gives tighter numerical bounds than the analytic benchmarks in the high-rate regimes we tested. When a construction meets a proven upper bound, we know the exact optimum.</p>
+        <p class="explain">For general <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></math>,</span> the same constraints give a <a href="/papers/qrac/qrac-long-version.pdf#page=11">linear program</a> that upper-bounds the success probability of any code. Our <a href="https://github.com/TSEason2022/QRAC-LP">LP toolkit</a> gives tighter numerical bounds than the analytic benchmarks in the high-rate regimes we tested. When a construction meets a proven upper bound, we know the exact optimum.</p>
       </div>
     </section>
     <section id="one-bit" data-nav="An example" aria-labelledby="qrac-one-title">
@@ -128,18 +129,18 @@
         <span class="section-number">03</span>
         <div>
           <h2 id="qrac-one-title">Can a joint encoding beat three separate pairs?</h2>
-          <p>The case <span class="math">(6, 3)</span> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
+          <p>The case <math><mrow><mo stretchy="false">(</mo><mn>6</mn><mo>,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></math> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
         </div>
       </div>
       <div class="section-body columns illustration">
         <div class="discussion">
           <h3>One qubit for each pair</h3>
-          <p>For the string <span class="math">10 01 11</span>, bits 3 and 4 share the middle qubit. To read bit 3, measure it along Z. To read bit 4, measure it along X.</p>
+          <p>For the string <span class="math-inline"><math><mrow><mn>10</mn><mspace width="0.278em" /><mn>01</mn><mspace width="0.278em" /><mn>11</mn></mrow></math>,</span> bits 3 and 4 share the middle qubit. To read bit 3, measure it along <span class="math-inline"><math><mrow><mi>Z</mi></mrow></math>.</span> To read bit 4, measure it along <span class="math-inline"><math><mrow><mi>X</mi></mrow></math>.</span></p>
           <h3>Why this is optimal</h3>
-          <p>Each bit is recovered with probability <span class="math">½(1 + 1/√2)</span>. In <a href="/papers/qrac/qrac-long-version.pdf#page=16">Corollary 2 of the long version</a>, we prove that even an encoding of all six bits together cannot do better on average.</p>
+          <p>Each bit is recovered with probability <span class="math-inline"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo stretchy="false">)</mo></mrow></math>.</span> In <a href="/papers/qrac/qrac-long-version.pdf#page=16">Corollary 2 of the long version</a>, we prove that even an encoding of all six bits together cannot do better on average.</p>
           <details>
             <summary>Why do the two measurements work equally well?</summary>
-            <p>The green arrows show qubit states in the X–Z plane of the Bloch sphere. The first bit sets the sign of the Z component and the second sets the sign of the X component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude <span class="math">1/√2</span>, so either measurement returns the correct sign with probability <span class="math">½(1 + 1/√2)</span>.</p>
+            <p>The green arrows show qubit states in the <span class="parameter"><math><mrow><mi>X</mi></mrow></math>–<math><mrow><mi>Z</mi></mrow></math></span> plane of the Bloch sphere. The first bit sets the sign of the <math><mrow><mi>Z</mi></mrow></math> component and the second sets the sign of the <math><mrow><mi>X</mi></mrow></math> component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude <span class="math-inline"><math><mrow><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>,</span> so either measurement returns the correct sign with probability <span class="math-inline"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo stretchy="false">)</mo></mrow></math>.</span></p>
           </details>
         </div>
         <figure class="hero-art">
@@ -149,39 +150,39 @@
             <desc id="qrac-art-desc">The pairs 10, 01 and 11 determine three qubit states. Each arrow shows a state in the X–Z plane. Measuring Z reads the first bit of the pair. Measuring X reads the second.</desc>
             <defs>
               <marker id="qrac-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto">
-                <path d="M0 0 8 4 0 8Z" fill="#146c61"/>
+                <path d="M0 0 8 4 0 8Z" fill="#205c53"/>
               </marker>
               <g id="qrac-plane">
-                <circle r="48" fill="white" stroke="#b6c9e5" stroke-width="1.6"/>
-                <path d="M-48 0H52M0 48V-52" fill="none" stroke="#b6c9e5" stroke-width="1.4"/>
-                <g fill="#637894" font-size="14" font-family="Georgia,serif" font-style="italic">
-                  <text x="59" y="5">X</text><text x="7" y="-51">Z</text>
+                <circle r="48" fill="white" stroke="#adbfba" stroke-width="1.6"/>
+                <path d="M-48 0H52M0 48V-52" fill="none" stroke="#adbfba" stroke-width="1.4"/>
+                <g fill="#4b615d" font-size="16">
+                  <text class="math-label" x="59" y="5">𝑋</text><text class="math-label" x="7" y="-51">𝑍</text>
                 </g>
-                <circle r="3.5" fill="#203a5d"/>
+                <circle r="3.5" fill="#192321"/>
               </g>
               <g id="qrac-pair">
-                <rect x="-47" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
-                <rect x="4" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#bdcfe7"/>
-                <path d="M0 32V60m-5-5 5 5 5-5" fill="none" stroke="#748bb0" stroke-width="1.6" stroke-linejoin="round"/>
+                <rect x="-47" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#b6c9c2"/>
+                <rect x="4" y="-22" width="43" height="44" rx="8" fill="#fff" stroke="#b6c9c2"/>
+                <path d="M0 32V60m-5-5 5 5 5-5" fill="none" stroke="#64807a" stroke-width="1.6" stroke-linejoin="round"/>
               </g>
             </defs>
-            <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle" fill="#203a5d">
-              <g font-size="15" font-weight="600" fill="#52647b">
+            <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#192321">
+              <g font-size="15" font-weight="600" fill="#465955">
                 <text x="78" y="22">Bits 1–2</text><text x="218" y="22">Bits 3–4</text><text x="358" y="22">Bits 5–6</text>
               </g>
               <use href="#qrac-pair" x="78" y="60"/><use href="#qrac-pair" x="218" y="60"/><use href="#qrac-pair" x="358" y="60"/>
-              <rect id="qrac-selected" x="222" y="38" width="43" height="44" rx="8" fill="#dce8ff" stroke="#2454d5" stroke-width="2.5"/>
-              <g font-size="23" font-weight="600">
-                <text x="52.5" y="68">1</text><text x="103.5" y="68">0</text>
-                <text x="192.5" y="68">0</text><text x="243.5" y="68">1</text>
-                <text x="332.5" y="68">1</text><text x="383.5" y="68">1</text>
+              <rect id="qrac-selected" x="222" y="38" width="43" height="44" rx="8" fill="#f6e5d9" stroke="#985333" stroke-width="2.5"/>
+              <g font-size="25">
+                <text class="math-label" x="52.5" y="68">1</text><text class="math-label" x="103.5" y="68">0</text>
+                <text class="math-label" x="192.5" y="68">0</text><text class="math-label" x="243.5" y="68">1</text>
+                <text class="math-label" x="332.5" y="68">1</text><text class="math-label" x="383.5" y="68">1</text>
               </g>
               <use href="#qrac-plane" x="78" y="197"/><use href="#qrac-plane" x="218" y="197"/><use href="#qrac-plane" x="358" y="197"/>
               <g id="qrac-measure" transform="translate(218 197)">
-                <circle r="48" fill="none" stroke="#2454d5" stroke-width="2.3"/>
-                <path id="qrac-axis" d="M-48 0H48" stroke="#2454d5" stroke-width="3" stroke-linecap="round"/>
+                <circle r="48" fill="none" stroke="#985333" stroke-width="2.3"/>
+                <path id="qrac-axis" d="M-48 0H48" stroke="#985333" stroke-width="3" stroke-linecap="round"/>
               </g>
-              <g stroke="#146c61" stroke-width="3.8" marker-end="url(#qrac-tip)">
+              <g stroke="#205c53" stroke-width="3.8" marker-end="url(#qrac-tip)">
                 <path d="M78 197l33.94 33.94"/><path d="M218 197l-33.94-33.94"/><path d="M358 197l-33.94 33.94"/>
               </g>
               <g font-size="16" font-weight="600">
@@ -199,7 +200,7 @@
               <button type="button" aria-pressed="false">5</button>
               <button type="button" aria-pressed="false">6</button>
             </div>
-            <p id="qrac-answer" aria-live="polite" aria-atomic="true">For bit 4, measure qubit 2 along X. The probability of reading the correct value, 1, is ½(1 + 1/√2).</p>
+            <p id="qrac-answer" aria-live="polite" aria-atomic="true">For bit <span class="math-label" id="qrac-bit">4</span>, measure qubit <span class="math-label" id="qrac-qubit">2</span> along <math><mi id="qrac-direction">X</mi></math>. The probability of reading the correct value, <span class="math-label" id="qrac-value">1</span>, is <span class="math-inline"><math><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo lspace="0.05em" rspace="0.05em">/</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mo stretchy="false">)</mo></mrow></math>.</span></p>
             <p class="qrac-note">Each choice uses a fresh encoding of the same six bits.</p>
           </figcaption>
         </figure>

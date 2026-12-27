@@ -128,7 +128,7 @@
     "source": "arXiv:2612.33640v1",
     "question": "In 2009, three teams stopped at the same triangle. Was that the limit?",
     "answer": "17 years later, we prove the exact region is a quarter disk.",
-    "summary": "With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class=\"parameter\">(u₁, u₂)</span> if and only if <strong class=\"parameter\">u₁² + u₂² ≤ 1</strong>.",
+    "summary": "With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class=\"parameter\">\\((u_1,u_2)\\)</span> if and only if <strong class=\"parameter\">\\(u_1^2+u_2^2\\le 1\\)</strong>.",
     "resources": [
       [
         "arXiv",
@@ -164,7 +164,7 @@
     "arxiv": "2612.33640",
     "category": "cs.IT",
     "author_note": "Electrical Engineering & Computer Science · UC Irvine",
-    "intro": "<a href=\"https://doi.org/10.1109/TIT.2008.2009793\">Shang, Kramer &amp; Chen</a>, <a href=\"https://doi.org/10.1109/TIT.2008.2009807\">Motahari &amp; Khandani</a>, and <a href=\"https://doi.org/10.1109/TIT.2009.2021380\">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class=\"parameter\">u₁ + u₂ ≤ 1</strong>."
+    "intro": "<a href=\"https://doi.org/10.1109/TIT.2008.2009793\">Shang, Kramer &amp; Chen</a>, <a href=\"https://doi.org/10.1109/TIT.2008.2009807\">Motahari &amp; Khandani</a>, and <a href=\"https://doi.org/10.1109/TIT.2009.2021380\">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class=\"parameter\">\\(u_1+u_2\\le 1\\)</strong>."
   },
   {
     "slug": "three-user",
@@ -183,8 +183,8 @@
     "question": "Can upload and download be simultaneously optimal?",
     "summary": "For every feasible three-user linear task, a relay that starts with no information can match the broadcast cost of a server that knows the entire source. It can do so at the minimum possible total upload.",
     "card_highlights": [
-      "<strong>A rectangular cost region.</strong> For every feasible three-user linear task, we determine the exact region <strong class=\"finding parameter\">[U*, ∞) × [D*, ∞)</strong>. With just the minimum total upload U*, a relay that starts with no information can match the broadcast cost D* of a fully informed server.",
-      "<strong>Two instances always suffice.</strong> To attain both minima over the original finite field, the minimum linear blocklength is <strong class=\"block-size parameter\">L = 1</strong> if U* and D* are both integers, and <strong class=\"block-size parameter\">L = 2</strong> otherwise.",
+      "<strong>A rectangular cost region.</strong> For every feasible three-user linear task, we determine the exact region <strong class=\"finding parameter\">\\([U^\\star,\\infty)\\times[D^\\star,\\infty)\\)</strong>. With just the minimum total upload \\(U^\\star\\), a relay that starts with no information can match the broadcast cost \\(D^\\star\\) of a fully informed server.",
+      "<strong>Two instances always suffice.</strong> To attain both minima over the original finite field, the minimum linear blocklength is <strong class=\"block-size parameter\">\\(L=1\\)</strong> if \\(U^\\star\\) and \\(D^\\star\\) are both integers, and <strong class=\"block-size parameter\">\\(L=2\\)</strong> otherwise.",
       "<a class=\"lean-pass\" href=\"https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/docs/PUBLIC_RECHECK.md\"><span aria-hidden=\"true\">✓</span> All Lean 4 checks passed <span aria-hidden=\"true\">↗</span></a> <span class=\"lean-scope\">314/314 modules · 103/103 theorem targets</span>"
     ],
     "resources": [
@@ -287,7 +287,7 @@
     "long_pdf": "/papers/qrac/qrac-long-version.pdf",
     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     "card_highlights": [
-      "<strong>Exact limits.</strong> We determine the optimal average success probabilities for two infinite families, <span class=\"parameter\">(n,n−1)</span> and <span class=\"parameter\">(n,n−2)</span>, and establish the exact optimum for <span class=\"parameter\">(6,3)</span>.",
+      "<strong>Exact limits.</strong> We determine the optimal average success probabilities for two infinite families, <span class=\"parameter\">\\((n,n-1)\\)</span> and <span class=\"parameter\">\\((n,n-2)\\)</span>, and establish the exact optimum for <span class=\"parameter\">\\((6,3)\\)</span>.",
       "We developed an <strong>efficient LP toolkit</strong> that yields tighter numerical bounds than existing analytic benchmarks in the practically relevant high-rate regimes tested, highlighting its potential for quantum engineering."
     ]
   },

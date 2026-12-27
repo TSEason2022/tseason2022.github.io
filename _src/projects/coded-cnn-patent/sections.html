@@ -11,12 +11,12 @@
       <article class="channel">
         <span class="label">Patent · Polynomial coding</span>
         <h3>One convolution per worker</h3>
-        <p>With <i>k</i><sub>A</sub> input regions and <i>k</i><sub>B</sub> filter groups, the output has <i>k</i><sub>A</sub><i>k</i><sub>B</sub> blocks. Each worker evaluates the coded convolution at its own point. Any <i>k</i><sub>A</sub><i>k</i><sub>B</sub> distinct evaluations recover every block by interpolation.</p>
+        <p>With \(k_A\) input regions and \(k_B\) filter groups, the output has \(k_A k_B\) blocks. Each worker evaluates the coded convolution at its own point. Any \(k_A k_B\) distinct evaluations recover every block by interpolation.</p>
       </article>
       <article class="channel">
         <span class="label">FCDCC · Rotation matrices</span>
         <h3>Four convolutions per worker</h3>
-        <p>The <a href="/papers/coded-convolution/#tensors">FCDCC construction</a> uses circulant and rotation matrix embeddings to improve numerical stability. For even partition counts and the paper’s decoding conditions, the coordinator needs <i>k</i><sub>A</sub><i>k</i><sub>B</sub>/4 workers, each returning four convolutions.</p>
+        <p>The <a href="/papers/coded-convolution/#tensors">FCDCC construction</a> uses circulant and rotation matrix embeddings to improve numerical stability. For even partition counts and the paper’s decoding conditions, the coordinator needs \(k_A k_B/4\) workers, each returning four convolutions.</p>
       </article>
     </div>
     <p class="explain">The two worker thresholds correspond to different workloads per worker. The <a href="https://patents.google.com/patent/CN119514606B/zh#claims">patent claims</a> describe the underlying polynomial construction. <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A of the paper</a> derives the FCDCC recovery threshold.</p>
@@ -61,7 +61,7 @@
       <p>The coordinator can recover the entire layer from the first 16 replies, whichever two workers are still running.</p>
       <details>
         <summary>Why does the decoding work?</summary>
-        <p>Assign each worker a distinct value of <i>t</i>. Weight the four strips by <span class="math">1, <i>t</i>, <i>t</i>², <i>t</i>³</span> and the four filter groups by <span class="math">1, <i>t</i>⁴, <i>t</i>⁸, <i>t</i>¹²</span>. Convolution is bilinear, so each pair contributes a different power of <i>t</i>, from 0 through 15.</p>
+        <p>Assign each worker a distinct value of \(t\). Weight the four strips by \(1,t,t^2,t^3\) and the four filter groups by \(1,t^4,t^8,t^{12}\). Convolution is bilinear, so each pair contributes a different power of \(t\), from 0 through 15.</p>
         <p>The 16 output blocks are the coefficients of a polynomial of degree at most 15. Any 16 distinct evaluations determine those coefficients. The coordinator decodes the blocks and joins them along the spatial and channel dimensions.</p>
       </details>
     </div>

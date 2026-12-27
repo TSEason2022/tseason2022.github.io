@@ -1,50 +1,64 @@
 <div class="art-top"><strong>Triangle to quarter disk</strong><span>2009 – 2026</span></div>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
+<svg id="tin-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
   <title id="tin-region-title">From the 2009 triangle to the 2026 quarter disk</title>
-  <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the green triangle. Adding the blue region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
+  <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the pale green triangle. Adding the darker green region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
 
   <!-- Equal scales on both axes. The origin is (42, 360) and one unit is 310. -->
-  <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#bdd0ff"/>
-  <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#c1e5dc"/>
-  <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#146c61" stroke-width="2.5" stroke-dasharray="7 5"/>
-  <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#2454d5" stroke-width="3.5"/>
+  <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#9fc9b9"/>
+  <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#e2f0e9"/>
+  <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#465f56" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#205c53" stroke-width="3.5"/>
 
-  <g fill="none" stroke="#172845" stroke-width="1.85">
+  <g fill="none" stroke="#192321" stroke-width="1.85">
     <path d="M42 17 V360 H388"/>
     <path d="M36 50 H42 M352 360 V366"/>
   </g>
-  <path d="M42 9 L37 22 L42 20 L47 22 Z M395 360 L382 355 L384 360 L382 365 Z" fill="#172845"/>
-  <g fill="#172845" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+  <path d="M42 9 L37 22 L42 20 L47 22 Z M395 360 L382 355 L384 360 L382 365 Z" fill="#192321"/>
+  <g fill="#192321" text-anchor="middle">
     <g font-size="24">
-      <text x="65" y="26"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">2</tspan></text>
-      <text x="414" y="366"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">1</tspan></text>
+      <text class="math-label" x="65" y="26"><tspan>𝑢</tspan><tspan font-size="16" dy="5">2</tspan></text>
+      <text class="math-label" x="414" y="366"><tspan>𝑢</tspan><tspan font-size="16" dy="5">1</tspan></text>
     </g>
     <g font-size="21">
-      <text x="23" y="57">1</text>
-      <text x="352" y="387">1</text>
-      <text x="24" y="384">0</text>
+      <text class="math-label" x="23" y="57">1</text>
+      <text class="math-label" x="352" y="387">1</text>
+      <text class="math-label" x="24" y="384">0</text>
     </g>
   </g>
 
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
-    <text x="135" y="266" fill="#146c61">2009</text>
-    <text x="355" y="103" fill="#2454d5">2026</text>
+  <g id="tin-annotations">
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
+    <text x="135" y="266" fill="#465f56">2009</text>
+    <text x="355" y="103" fill="#205c53">2026</text>
   </g>
-  <g font-family="Georgia, 'Times New Roman', serif" font-size="26">
-    <text x="135" y="301" text-anchor="middle" fill="#114f49"><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
-    <text x="292" y="139" fill="#163fa8"><tspan font-style="italic">u</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345" font-style="italic">u</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
+  <g font-size="26">
+    <text class="math-label" x="135" y="301" text-anchor="middle" fill="#304c44"><tspan>𝑢</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan>𝑢</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
+    <text class="math-label" x="292" y="139" fill="#194d44"><tspan>𝑢</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345">𝑢</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
   </g>
-  <path d="M290 174 L307 157 H404" stroke="#2454d5" stroke-width="1.5" fill="none"/>
+  <path d="M290 174 L307 157 H404" stroke="#205c53" stroke-width="1.5" fill="none"/>
 
-  <g id="tin-example" fill="#172845">
-    <path id="tin-leader" d="M228 112 V60" stroke="#172845" stroke-width="1.35"/>
-    <circle id="tin-point" cx="228" cy="112" r="6.5" stroke="white" stroke-width="2.5"/>
-    <text id="tin-label" x="228" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22">(0.6, 0.8)</text>
+  </g>
+  <g id="tin-example" fill="#192321">
+    <path id="tin-guides" d="M42 112H228V360" stroke="#345c71" stroke-dasharray="4 5" stroke-width="1.25" fill="none" visibility="hidden"/>
+    <circle cx="228" cy="112" r="15" fill="#2454d5" opacity=".13"/>
+    <path id="tin-leader" d="M228 112 V60" stroke="#192321" stroke-width="1.35"/>
+    <circle id="tin-point" cx="228" cy="112" r="8" fill="#174fb7" stroke="white" stroke-width="2.5"/>
+    <text id="tin-label" class="math-label" x="228" y="47" text-anchor="middle" font-size="22">(0.6, 0.8)</text>
   </g>
 </svg>
-<div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
-  <button type="button" aria-pressed="false" data-u="0.2">2009 line</button>
-  <button type="button" aria-pressed="true" data-u="0.6">2026 arc</button>
-  <button type="button" aria-pressed="false" data-u="0.8">Outside</button>
+<div id="tin-adjust" hidden>
+  <span>Drag the point or adjust either coordinate.</span>
+  <label>\(u_1\)<input id="tin-u1" aria-label="First reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.6"><output class="math-label" for="tin-u1">0.60</output></label>
+  <label>\(u_2\)<input id="tin-u2" aria-label="Second reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.8"><output class="math-label" for="tin-u2">0.80</output></label>
 </div>
-<figcaption id="point-caption" aria-live="polite" aria-atomic="true">0.6 + 0.8 = 1.4, yet 0.6² + 0.8² = 1. Even here, treating interference as noise achieves sum capacity on every channel with this pair.</figcaption>
+<div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
+  <button type="button" aria-controls="point-caption" aria-pressed="false" data-u="0.2">2009 line</button>
+  <button type="button" aria-controls="point-caption" aria-pressed="true" data-u="0.6">2026 arc</button>
+  <button type="button" aria-controls="point-caption" aria-pressed="false" data-u="0.8">Outside</button>
+</div>
+<figcaption id="point-caption" aria-live="polite" aria-atomic="true">
+  <span data-point="0.2" hidden>\(0.2+0.8=1\). On this line, the 2009 result already guarantees that treating interference as noise achieves sum capacity.</span>
+  <span data-point="0.6">\(0.6+0.8=1.4\), yet \(0.6^2+0.8^2=1\). Even here, treating interference as noise achieves sum capacity on every channel with this pair.</span>
+  <span data-point="0.8" hidden>\(0.8^2+0.8^2=1.28\). For this pair, the two channels in Section 03 give opposite answers.</span>
+  <span id="tin-evaluation" hidden><math><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mn id="tin-total">1</mn><mrow id="tin-comparison"><mo id="tin-relation">=</mo><mn>1</mn></mrow></math>. <span id="tin-conclusion"></span></span>
+</figcaption>

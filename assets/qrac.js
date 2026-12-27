@@ -10,16 +10,11 @@
     document.getElementById('qrac-selected').setAttribute('x', String(x + (second ? 4 : -47)));
     document.getElementById('qrac-measure').setAttribute('transform', 'translate(' + x + ' 197)');
     document.getElementById('qrac-axis').setAttribute('d', second ? 'M-48 0H48' : 'M0 -48V48');
-    document.getElementById('qrac-answer').textContent =
-      'For bit ' +
-      (index + 1) +
-      ', measure qubit ' +
-      (pair + 1) +
-      ' along ' +
-      (second ? 'X' : 'Z') +
-      '. The probability of reading the correct value, ' +
-      message[index] +
-      ', is ½(1 + 1/√2).';
+    // Update only the values, preserving the typeset success probability.
+    document.getElementById('qrac-bit').textContent = String(index + 1);
+    document.getElementById('qrac-qubit').textContent = String(pair + 1);
+    document.getElementById('qrac-direction').textContent = second ? 'X' : 'Z';
+    document.getElementById('qrac-value').textContent = message[index];
   };
   site.choices(picker, select);
 })();

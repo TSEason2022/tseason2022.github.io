@@ -10,16 +10,10 @@
     const input = first + '–' + (first + 3);
     const output = first + '–' + (first + 1);
     document.getElementById('conv-window').setAttribute('transform', 'translate(0 ' + 38 * index + ')');
-    setText('conv-input', 'Rows ' + input);
-    setText('conv-output', 'Rows ' + output);
-    setText(
-      'conv-caption',
-      'Input rows ' +
-        input +
-        ' produce output rows ' +
-        output +
-        '. The dark blue patch gives the dark green cell.',
-    );
+    setText('conv-input-value', input);
+    setText('conv-output-value', output);
+    setText('conv-caption-input', input);
+    setText('conv-caption-output', output);
     setText(
       'conv-desc',
       'A 3 by 3 filter slides one cell at a time. Input rows ' +

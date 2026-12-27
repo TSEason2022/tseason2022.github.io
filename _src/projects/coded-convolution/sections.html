@@ -35,7 +35,7 @@
     <div class="discussion">
       <h3>Adaptive-Padding Coded Partitioning</h3>
       <p>A filter can straddle the boundary between two regions. We start with the output rows each worker must produce and work backwards to find the input rows it needs.</p>
-      <p>Try two adjacent strips. A 3 × 3 filter moving one pixel at a time needs two rows of overlap, even though the output strips are disjoint.</p>
+      <p>Try two adjacent strips. A \(3\times 3\) filter moving one pixel at a time needs two rows of overlap, even though the output strips are disjoint.</p>
       <h3>Kernel-Channel Coded Partitioning</h3>
       <p>Each filter produces one output channel. Pairing a strip with a group of filters gives one block of the output tensor. See <a href="https://arxiv.org/pdf/2411.01579v3#page=8">Algorithms 2 and 3</a> for the two partitioning rules.</p>
     </div>
@@ -51,11 +51,11 @@
     </div>
   </div>
   <div class="section-body">
-    <p class="callout">For even partition counts <span class="math">k<sub>A</sub></span> and <span class="math">k<sub>B</sub></span>, the recovery threshold of this construction is <span class="math">δ = k<sub>A</sub>k<sub>B</sub>/4</span> workers.</p>
-    <p>With distinct evaluation points and the full-rank decoding matrix specified by the construction, any δ worker replies determine every block in exact arithmetic. The number of workers that can fall behind is the total number of workers minus δ. See <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A</a>.</p>
+    <p class="callout">For even partition counts \(k_A\) and \(k_B\), the recovery threshold of this construction is \(\delta=k_A k_B/4\) workers.</p>
+    <p>With distinct evaluation points and the full-rank decoding matrix specified by the construction, any \(\delta\) worker replies determine every block in exact arithmetic. The number of workers that can fall behind is the total number of workers minus \(\delta\). See <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A</a>.</p>
     <details>
       <summary>Example with five workers</summary>
-      <p>Four input strips and four filter groups produce 16 output blocks. The threshold is <span class="math">4 × 4 / 4 = 4</span>. Any four workers supply enough independent equations for the decoder to recover all 16 blocks.</p>
+      <p>Four input strips and four filter groups produce 16 output blocks. The threshold is \(4\times 4/4=4\). Any four workers supply enough independent equations for the decoder to recover all 16 blocks.</p>
     </details>
   </div>
 </section>

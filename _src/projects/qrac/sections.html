@@ -6,7 +6,7 @@
     </div>
   </div>
   <div class="section-body qrac-abstract" id="abstract">
-    <p>A binary <span class="math">(n, m)</span> quantum random access code (QRAC) compresses an <span class="math">n</span>-bit classical string into an <span class="math">m</span>-qubit quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, <span class="math">P<sup>Q,avg,opt</sup><sub>n,m</sub></span>. The square-root expression <span class="math">½ + ½ √(m/n)</span> was conjectured to upper-bound this quantity, and recent constructions of <span class="math">(n, n−1)</span> QRACs by Suzuki and <span class="math">(n, n−2)</span> QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−1</sub></span> and <span class="math">P<sup>Q,avg,opt</sup><sub>n,n−2</sub></span>. The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary <span class="math">(n, m)</span> QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except <span class="math">(n, m) = (3, 1)</span>, where the two coincide.</p>
+    <p>A binary \((n,m)\) quantum random access code (QRAC) compresses an <span class="parameter">\(n\)-bit</span> classical string into an <span class="parameter">\(m\)-qubit</span> quantum state, from which a decoder attempts to recover a randomly selected target bit. Of particular interest is the optimal average probability of success, \(P_{n,m}^{\text{Q,avg,opt}}\). The square-root expression \(\tfrac{1}{2}+\tfrac{1}{2}\sqrt{m/n}\) was conjectured to upper-bound this quantity, and recent constructions of \((n,n-1)\) QRACs by Suzuki and \((n,n-2)\) QRACs by Akibue et al. meet it exactly. In this work, we prove that these constructions are optimal, thereby determining \(P_{n,n-1}^{\text{Q,avg,opt}}\) and \(P_{n,n-2}^{\text{Q,avg,opt}}\). The proof uses the local-to-global reconstruction framework of Lin and de Wolf, based on the pretty good measurement (PGM), together with dimensional and positive-semidefinite (PSD) constraints on the induced channel. Based on these constraints, we also derive an efficient linear-programming (LP) converse for general binary \((n,m)\) QRACs. We evaluate this converse in closed form for two infinite parameter families and prove that it is strictly tighter than Akibue et al.’s bound at every point in those families except \((n,m)=(3,1)\), where the two coincide.</p>
     <p class="archive-note">The <a href="/papers/qrac/qrac-long-version.pdf">long version</a> was deposited in <a href="https://escholarship.org/uc/item/5910g713">UC Irvine: Recent Work</a> on <time datetime="2026-10-21">October 21, 2026</time>. The PDF is reproduced unchanged under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
   </div>
 </section>
@@ -15,7 +15,7 @@
     <span class="section-number">02</span>
     <div>
       <h2 id="qrac-families-title">How reliably can we recover a bit?</h2>
-      <p>Suppose we encode <i>n</i> uniformly random bits in <i>m</i> qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for <span class="parameter">(n, n−1)</span> and the construction of Akibue and collaborators for <span class="parameter">(n, n−2)</span> attain the optimal average success probability.</p>
+      <p>Suppose we encode \(n\) uniformly random bits in \(m\) qubits and choose the target bit uniformly at random. We prove that Suzuki’s construction for \((n,n-1)\) and the construction of Akibue and collaborators for \((n,n-2)\) attain the optimal average success probability.</p>
     </div>
   </div>
   <div class="section-body">
@@ -23,7 +23,7 @@
       <div class="formula dark">
         <span class="label">Theorem 1 and Corollary 1</span>
         <span class="math"><math aria-label="Optimal average success probability equals one half plus one half times the square root of m over n"><msubsup><mi>P</mi><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><mtext>Q,avg,opt</mtext></msubsup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><mfrac><mi>m</mi><mi>n</mi></mfrac></msqrt></math></span>
-        <p>For m = n − 1 or m = n − 2, with 0 &lt; m &lt; n.</p>
+        <p>For \(m=n-1\) or \(m=n-2\), with \(0<m<n\).</p>
       </div>
       <article class="channel">
         <span class="label">Proof idea</span>
@@ -31,7 +31,7 @@
         <p>If each bit can be read very reliably, a measurement called the pretty good measurement can reconstruct a candidate string with few errors on average. The dimension of the quantum state limits how few errors are possible. The two bounds meet.</p>
       </article>
     </div>
-    <p class="explain">For general <span class="math">(n, m)</span>, the same constraints give a <a href="/papers/qrac/qrac-long-version.pdf#page=11">linear program</a> that upper-bounds the success probability of any code. Our <a href="https://github.com/TSEason2022/QRAC-LP">LP toolkit</a> gives tighter numerical bounds than the analytic benchmarks in the high-rate regimes we tested. When a construction meets a proven upper bound, we know the exact optimum.</p>
+    <p class="explain">For general \((n,m)\), the same constraints give a <a href="/papers/qrac/qrac-long-version.pdf#page=11">linear program</a> that upper-bounds the success probability of any code. Our <a href="https://github.com/TSEason2022/QRAC-LP">LP toolkit</a> gives tighter numerical bounds than the analytic benchmarks in the high-rate regimes we tested. When a construction meets a proven upper bound, we know the exact optimum.</p>
   </div>
 </section>
 <section id="one-bit" data-nav="An example" aria-labelledby="qrac-one-title">
@@ -39,18 +39,18 @@
     <span class="section-number">03</span>
     <div>
       <h2 id="qrac-one-title">Can a joint encoding beat three separate pairs?</h2>
-      <p>The case <span class="math">(6, 3)</span> lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
+      <p>The case \((6,3)\) lies outside both families. Here the linear program gives an exact answer. Choose any of the six bits to see how the decoder reads it.</p>
     </div>
   </div>
   <div class="section-body columns illustration">
     <div class="discussion">
       <h3>One qubit for each pair</h3>
-      <p>For the string <span class="math">10 01 11</span>, bits 3 and 4 share the middle qubit. To read bit 3, measure it along Z. To read bit 4, measure it along X.</p>
+      <p>For the string \(10\;01\;11\), bits 3 and 4 share the middle qubit. To read bit 3, measure it along \(Z\). To read bit 4, measure it along \(X\).</p>
       <h3>Why this is optimal</h3>
-      <p>Each bit is recovered with probability <span class="math">½(1 + 1/√2)</span>. In <a href="/papers/qrac/qrac-long-version.pdf#page=16">Corollary 2 of the long version</a>, we prove that even an encoding of all six bits together cannot do better on average.</p>
+      <p>Each bit is recovered with probability \(\tfrac{1}{2}(1+1/\sqrt{2})\). In <a href="/papers/qrac/qrac-long-version.pdf#page=16">Corollary 2 of the long version</a>, we prove that even an encoding of all six bits together cannot do better on average.</p>
       <details>
         <summary>Why do the two measurements work equally well?</summary>
-        <p>The green arrows show qubit states in the X–Z plane of the Bloch sphere. The first bit sets the sign of the Z component and the second sets the sign of the X component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude <span class="math">1/√2</span>, so either measurement returns the correct sign with probability <span class="math">½(1 + 1/√2)</span>.</p>
+        <p>The green arrows show qubit states in the <span class="parameter">\(X\)–\(Z\)</span> plane of the Bloch sphere. The first bit sets the sign of the \(Z\) component and the second sets the sign of the \(X\) component. A zero gives a positive sign and a one gives a negative sign. Each component has magnitude \(1/\sqrt{2}\), so either measurement returns the correct sign with probability \(\tfrac{1}{2}(1+1/\sqrt{2})\).</p>
       </details>
     </div>
     @FIGURE@

@@ -44,9 +44,10 @@
       "identifier": "CN119514606B"
     }
   </script>
-  <link rel="stylesheet" href="/assets/projects.css">
-  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/projects.css?v=25478f4348d6">
+  <script defer src="/assets/site.js?v=fb02266b0ca2"></script>
 
+  <link rel="stylesheet" href="/assets/typography.css?v=1715ce1cbe50">
 </head>
 <body data-project="coded-cnn-patent">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +64,7 @@
     <div class="hero paper-intro">
       <div class="hero-copy">
         <p class="eyebrow">Granted patent · September 23, 2025</p>
-        <h1>A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing</h1>
+        <h1 aria-label="A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing">A Method for Accelerating Convolutional Layers in Convolutional Neural Networks Based on Coded Distributed Computing</h1>
         <p class="lede"><strong>How can a CNN recover an entire layer without waiting for every worker?</strong></p>
         <p class="summary">This patent describes the polynomial coding algorithm underlying Flexible Coded Distributed Convolution Computing (FCDCC). It lets a coordinator recover every output block even when some workers are still computing.</p>
         <p class="authors">Yong Li, Shuo Tan, Rui Liu</p>
@@ -96,12 +97,12 @@
           <article class="channel">
             <span class="label">Patent · Polynomial coding</span>
             <h3>One convolution per worker</h3>
-            <p>With <i>k</i><sub>A</sub> input regions and <i>k</i><sub>B</sub> filter groups, the output has <i>k</i><sub>A</sub><i>k</i><sub>B</sub> blocks. Each worker evaluates the coded convolution at its own point. Any <i>k</i><sub>A</sub><i>k</i><sub>B</sub> distinct evaluations recover every block by interpolation.</p>
+            <p>With <math><mrow><msub><mi>k</mi><mi>A</mi></msub></mrow></math> input regions and <math><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></math> filter groups, the output has <math><mrow><msub><mi>k</mi><mi>A</mi></msub><msub><mi>k</mi><mi>B</mi></msub></mrow></math> blocks. Each worker evaluates the coded convolution at its own point. Any <math><mrow><msub><mi>k</mi><mi>A</mi></msub><msub><mi>k</mi><mi>B</mi></msub></mrow></math> distinct evaluations recover every block by interpolation.</p>
           </article>
           <article class="channel">
             <span class="label">FCDCC · Rotation matrices</span>
             <h3>Four convolutions per worker</h3>
-            <p>The <a href="/papers/coded-convolution/#tensors">FCDCC construction</a> uses circulant and rotation matrix embeddings to improve numerical stability. For even partition counts and the paper’s decoding conditions, the coordinator needs <i>k</i><sub>A</sub><i>k</i><sub>B</sub>/4 workers, each returning four convolutions.</p>
+            <p>The <a href="/papers/coded-convolution/#tensors">FCDCC construction</a> uses circulant and rotation matrix embeddings to improve numerical stability. For even partition counts and the paper’s decoding conditions, the coordinator needs <math><mrow><msub><mi>k</mi><mi>A</mi></msub><msub><mi>k</mi><mi>B</mi></msub><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></math> workers, each returning four convolutions.</p>
           </article>
         </div>
         <p class="explain">The two worker thresholds correspond to different workloads per worker. The <a href="https://patents.google.com/patent/CN119514606B/zh#claims">patent claims</a> describe the underlying polynomial construction. <a href="https://arxiv.org/pdf/2411.01579v3#page=11">Section V-A of the paper</a> derives the FCDCC recovery threshold.</p>
@@ -146,72 +147,72 @@
           <p>The coordinator can recover the entire layer from the first 16 replies, whichever two workers are still running.</p>
           <details>
             <summary>Why does the decoding work?</summary>
-            <p>Assign each worker a distinct value of <i>t</i>. Weight the four strips by <span class="math">1, <i>t</i>, <i>t</i>², <i>t</i>³</span> and the four filter groups by <span class="math">1, <i>t</i>⁴, <i>t</i>⁸, <i>t</i>¹²</span>. Convolution is bilinear, so each pair contributes a different power of <i>t</i>, from 0 through 15.</p>
+            <p>Assign each worker a distinct value of <span class="math-inline"><math><mrow><mi>t</mi></mrow></math>.</span> Weight the four strips by <math><mrow><mn>1</mn><mo>,</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><msup><mi>t</mi><mn>3</mn></msup></mrow></math> and the four filter groups by <span class="math-inline"><math><mrow><mn>1</mn><mo>,</mo><msup><mi>t</mi><mn>4</mn></msup><mo>,</mo><msup><mi>t</mi><mn>8</mn></msup><mo>,</mo><msup><mi>t</mi><mrow><mn>12</mn></mrow></msup></mrow></math>.</span> Convolution is bilinear, so each pair contributes a different power of <span class="math-inline"><math><mrow><mi>t</mi></mrow></math>,</span> from 0 through 15.</p>
             <p>The 16 output blocks are the coefficients of a polynomial of degree at most 15. Any 16 distinct evaluations determine those coefficients. The coordinator decodes the blocks and joins them along the spatial and channel dimensions.</p>
           </details>
         </div>
         <figure class="hero-art">
           <div class="art-top"><strong>Coded convolution</strong><span>AlexNet example</span></div>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 355" role="img" aria-labelledby="ccp-title ccp-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 355" role="img" aria-labelledby="ccp-title ccp-desc" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle">
             <title id="ccp-title">From 18 workers to a complete convolutional layer</title>
             <desc id="ccp-desc">In this illustration, workers 5 and 15 are still running. The other 16 coded replies suffice to recover the four by four array of output blocks. Its rows represent spatial strips and its columns represent filter groups.</desc>
             <defs>
-              <circle id="ccp-worker" r="17.5" fill="#2454d5"/>
-              <circle id="ccp-late" r="16.5" fill="#f6f9ff" stroke="#52647b" stroke-width="2" stroke-dasharray="4 3"/>
-              <g id="ccp-row" stroke="#469485" stroke-width="1.3">
-                <rect width="35" height="35" rx="5" fill="#d5eee7"/>
-                <rect x="40" width="35" height="35" rx="5" fill="#bce6da"/>
-                <rect x="80" width="35" height="35" rx="5" fill="#a3dacc"/>
-                <rect x="120" width="35" height="35" rx="5" fill="#8acebc"/>
+              <circle id="ccp-worker" r="17.5" fill="#205c53"/>
+              <circle id="ccp-late" r="16.5" fill="#faf9f6" stroke="#465955" stroke-width="2" stroke-dasharray="4 3"/>
+              <g id="ccp-row" stroke="#4e887a" stroke-width="1.3">
+                <rect width="35" height="35" rx="5" fill="#e3f0ea"/>
+                <rect x="40" width="35" height="35" rx="5" fill="#cce4db"/>
+                <rect x="80" width="35" height="35" rx="5" fill="#aed4c6"/>
+                <rect x="120" width="35" height="35" rx="5" fill="#90bfaf"/>
               </g>
             </defs>
-            <g fill="#203a5d" font-size="19" font-weight="650">
+            <g fill="#192321" font-size="19" font-weight="650">
               <text x="76" y="26">18 workers</text>
               <text x="353" y="26">16 output blocks</text>
             </g>
             <g font-size="17" fill="#fff" font-weight="600">
               <g transform="translate(0,62)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-worker" x="76"/><use href="#ccp-worker" x="120"/>
-                <text x="32" y="6">1</text><text x="76" y="6">2</text><text x="120" y="6">3</text>
+                <text class="math-label" x="32" y="6">1</text><text class="math-label" x="76" y="6">2</text><text class="math-label" x="120" y="6">3</text>
               </g>
               <g transform="translate(0,106)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-late" x="76"/><use href="#ccp-worker" x="120"/>
-                <text x="32" y="6">4</text><text x="76" y="6" fill="#52647b">5</text><text x="120" y="6">6</text>
+                <text class="math-label" x="32" y="6">4</text><text class="math-label" x="76" y="6" fill="#465955">5</text><text class="math-label" x="120" y="6">6</text>
               </g>
               <g transform="translate(0,150)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-worker" x="76"/><use href="#ccp-worker" x="120"/>
-                <text x="32" y="6">7</text><text x="76" y="6">8</text><text x="120" y="6">9</text>
+                <text class="math-label" x="32" y="6">7</text><text class="math-label" x="76" y="6">8</text><text class="math-label" x="120" y="6">9</text>
               </g>
               <g transform="translate(0,194)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-worker" x="76"/><use href="#ccp-worker" x="120"/>
-                <text x="32" y="6">10</text><text x="76" y="6">11</text><text x="120" y="6">12</text>
+                <text class="math-label" x="32" y="6">10</text><text class="math-label" x="76" y="6">11</text><text class="math-label" x="120" y="6">12</text>
               </g>
               <g transform="translate(0,238)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-worker" x="76"/><use href="#ccp-late" x="120"/>
-                <text x="32" y="6">13</text><text x="76" y="6">14</text><text x="120" y="6" fill="#52647b">15</text>
+                <text class="math-label" x="32" y="6">13</text><text class="math-label" x="76" y="6">14</text><text class="math-label" x="120" y="6" fill="#465955">15</text>
               </g>
               <g transform="translate(0,282)">
                 <use href="#ccp-worker" x="32"/><use href="#ccp-worker" x="76"/><use href="#ccp-worker" x="120"/>
-                <text x="32" y="6">16</text><text x="76" y="6">17</text><text x="120" y="6">18</text>
+                <text class="math-label" x="32" y="6">16</text><text class="math-label" x="76" y="6">17</text><text class="math-label" x="120" y="6">18</text>
               </g>
             </g>
-            <g fill="#203a5d" font-size="17">
+            <g fill="#192321" font-size="17">
               <text x="195" y="153" font-weight="650">Decode</text>
-              <path d="M151 172H236M227 164L237 172L227 180" stroke="#2454d5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M151 172H236M227 164L237 172L227 180" stroke="#205c53" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               <text x="195" y="204">16 replies</text>
             </g>
             <g transform="translate(280,102)">
               <use href="#ccp-row"/><use href="#ccp-row" y="40"/><use href="#ccp-row" y="80"/><use href="#ccp-row" y="120"/>
-              <g fill="#146c61" font-size="18" font-family="Georgia, 'Times New Roman', serif">
-                <text x="17.5" y="-10">K₁</text><text x="57.5" y="-10">K₂</text><text x="97.5" y="-10">K₃</text><text x="137.5" y="-10">K₄</text>
-                <text x="-16" y="23">X₁</text><text x="-16" y="63">X₂</text><text x="-16" y="103">X₃</text><text x="-16" y="143">X₄</text>
+              <g fill="#205c53" font-size="18">
+                <text class="math-label" x="17.5" y="-10">𝐾<tspan dy="4" font-size="72%">1</tspan></text><text class="math-label" x="57.5" y="-10">𝐾<tspan dy="4" font-size="72%">2</tspan></text><text class="math-label" x="97.5" y="-10">𝐾<tspan dy="4" font-size="72%">3</tspan></text><text class="math-label" x="137.5" y="-10">𝐾<tspan dy="4" font-size="72%">4</tspan></text>
+                <text class="math-label" x="-16" y="23">𝑋<tspan dy="4" font-size="72%">1</tspan></text><text class="math-label" x="-16" y="63">𝑋<tspan dy="4" font-size="72%">2</tspan></text><text class="math-label" x="-16" y="103">𝑋<tspan dy="4" font-size="72%">3</tspan></text><text class="math-label" x="-16" y="143">𝑋<tspan dy="4" font-size="72%">4</tspan></text>
               </g>
             </g>
-            <path d="M13 315H437" stroke="#bed0e8"/>
-            <g font-size="16" fill="#405984" text-anchor="start">
-              <circle cx="86" cy="338" r="8" fill="#2454d5"/>
+            <path d="M13 315H437" stroke="#c9d5cf"/>
+            <g font-size="16" fill="#364e47" text-anchor="start">
+              <circle cx="86" cy="338" r="8" fill="#205c53"/>
               <text x="103" y="344">Returned</text>
-              <circle cx="243" cy="338" r="8" fill="none" stroke="#52647b" stroke-width="2" stroke-dasharray="4 2"/>
+              <circle cx="243" cy="338" r="8" fill="none" stroke="#465955" stroke-width="2" stroke-dasharray="4 2"/>
               <text x="260" y="344">Still running</text>
             </g>
           </svg>

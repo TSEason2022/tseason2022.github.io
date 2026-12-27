@@ -34,7 +34,7 @@
 .tin-intro figure { margin: 0; border: 1px solid var(--rule); border-radius: 16px; background: #fffbf6; padding: clamp(14px, 1.6vw, 23px); }
 .tin-plot { position: relative; max-width: 360px; margin: 0 auto 6px; }
 .tin-plot img, .tin-plot svg { display: block; width: 100%; height: auto; }
-.tin-plot svg { position: absolute; inset: 0; pointer-events: none; }
+.tin-plot svg:not(.tin-region-chart) { position: absolute; inset: 0; pointer-events: none; }
 #tin-pairs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
 #tin-pairs button { color: var(--pine); background: white; border: 1px solid #b0ccc4; border-radius: 8px; font: 600 14px/1.2 var(--sans); padding: 6px 0; min-height: 44px; }
 #tin-pairs button:hover { border-color: var(--pine); }
@@ -108,7 +108,7 @@
 }
 .tin-project .tin-major { background: #ebf5f1; border: 1px solid #c2ddd5; }
 .tin-project .tin-continuation { column-gap: .26em; }
-.tin-project .tin-eq .tin-display { font-size: 1.04em; }
+.tin-project .tin-eq .math-display { font-size: 1.04em; }
 .tin-project details { padding-block: 7px; }
 .tin-project details + details { margin-top: 10px; }
 .tin-project details[open] { padding-block-end: 16px; }

@@ -40,3 +40,20 @@
   .teams a span { margin-top: 2px; }
   .channel .params { column-gap: 15px; }
 }
+
+/* The same three examples can also be explored with a pointer or keyboard. */
+#tin-chart.interactive { user-select: none; touch-action: none; cursor: crosshair; }
+#tin-chart.interactive #tin-example { cursor: grab; }
+#tin-chart.interactive:active, #tin-chart.interactive:active #tin-example { cursor: grabbing; }
+#tin-adjust { display: flex; flex-wrap: wrap; gap: 4px 6%; margin-block: 6px; }
+#tin-adjust > span { flex: 1 1 100%; color: var(--muted); font: 500 12px/1.6 var(--sans); }
+#tin-adjust label { display: flex; align-items: center; gap: 6px; width: 47%; font-size: 16px; }
+#tin-adjust input { flex: 1; min-width: 0; width: 100%; height: 32px; margin: 0; accent-color: var(--blue); }
+#tin-adjust output { width: 2.1em; text-align: right; color: var(--ink); }
+#tin-adjust input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 370px) {
+  #tin-adjust label { width: 100%; }
+}
+@media print {
+  #tin-adjust { display: none; }
+}

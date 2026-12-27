@@ -47,7 +47,7 @@ const site = (() => {
     const url = link.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: link.textContent.trim(), url });
+        await navigator.share({ title: link.getAttribute('aria-label') || link.textContent.trim(), url });
         return;
       } catch (error) {
         if (error.name === 'AbortError') return;

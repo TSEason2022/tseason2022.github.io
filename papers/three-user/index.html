@@ -43,10 +43,11 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="/assets/projects.css">
-  <script defer src="/assets/site.js"></script>
-  <link rel="stylesheet" href="/assets/three-user.css">
-  <script defer src="/assets/three-user.js"></script>
+  <link rel="stylesheet" href="/assets/projects.css?v=25478f4348d6">
+  <script defer src="/assets/site.js?v=fb02266b0ca2"></script>
+  <link rel="stylesheet" href="/assets/three-user.css?v=676d8ca6eb77">
+  <script defer src="/assets/three-user.js?v=5bc9039261ef"></script>
+  <link rel="stylesheet" href="/assets/typography.css?v=1715ce1cbe50">
 </head>
 <body data-project="three-user">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,20 +64,20 @@
     <div class="hero paper-intro">
       <div class="hero-copy">
         <p class="eyebrow">Preprint · November 16, 2026</p>
-        <h1>The Upload–Broadcast Cost Region of <span class="parameter">Three-User</span> Linear Computation</h1>
+        <h1 aria-label="The Upload–Broadcast Cost Region of Three-User Linear Computation">The Upload–Broadcast Cost Region of <span class="parameter">Three-User</span> Linear Computation</h1>
         <p class="lede"><strong>Can upload and download be simultaneously optimal?</strong></p>
         <p class="summary">For every feasible three-user linear task, a relay that starts with no information can match the broadcast cost of a server that knows the entire source. It can do so at the minimum possible total upload.</p>
         <div class="takeaway" aria-label="Theorem 1 and verification">
           <div class="main-result">
             <a class="corner" href="#result">
               <span>Exact budget region</span>
-              <strong>[U*, ∞) × [D*, ∞)</strong>
+              <strong><math class="math-display"><mrow><mo stretchy="false">[</mo><msup><mi>U</mi><mo>⋆</mo></msup><mo>,</mo><mo>∞</mo><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">[</mo><msup><mi>D</mi><mo>⋆</mo></msup><mo>,</mo><mo>∞</mo><mo stretchy="false">)</mo></mrow></math></strong>
               <small>One code attains both minima.</small>
             </a>
             <div class="length">
               <span>Minimum linear blocklength</span>
-              <div><strong>L = 1</strong> if U* and D* are both integers</div>
-              <div><strong>L = 2</strong> otherwise</div>
+              <div><strong><math><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow></math></strong> <span>if <math><mrow><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math> and <math><mrow><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math> are both integers</span></div>
+              <div><strong><math><mrow><mi>L</mi><mo>=</mo><mn>2</mn></mrow></math></strong> <span>otherwise</span></div>
             </div>
           </div>
           <a class="verified" href="https://github.com/TSEason2022/The-Upload-Broadcast-Cost-Region-of-Three-User-Linear-Computation/blob/main/lean/docs/PUBLIC_RECHECK.md">
@@ -112,7 +113,7 @@
         <div>
           <h2 id="result-title">Why is the cost region a rectangle?</h2>
           <p>
-            Let U* be the least total upload with no limit on the broadcast. Let D* be the least broadcast
+            Let <math><mrow><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math> be the least total upload with no limit on the broadcast. Let <math><mrow><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math> be the least broadcast
             cost when the server knows the entire source. The key step is to attain both benchmarks with
             one code, even though the relay learns everything it knows from the users.
           </p>
@@ -123,21 +124,21 @@
           <div>
             <p class="evidence">Proven in the preprint · Theorem 1</p>
             <div class="result-equation">
-              <span class="math">ℛ₂ = ℛ = <span class="parameter">[U*, ∞) × [D*, ∞)</span></span
+              <span class="math"><math class="math-display"><mrow><msub><mi>ℛ</mi><mn>2</mn></msub><mo>=</mo><mi>ℛ</mi><mo>=</mo></mrow></math> <span class="parameter"><math class="math-display"><mrow><mo stretchy="false">[</mo><msup><mi>U</mi><mo>⋆</mo></msup><mo>,</mo><mo>∞</mo><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">[</mo><msup><mi>D</mi><mo>⋆</mo></msup><mo>,</mo><mo>∞</mo><mo stretchy="false">)</mo></mrow></math></span></span
               ><span class="small">Coding two instances attains the full closed budget region. Longer blocks cannot enlarge it.</span>
             </div>
             <div class="definition">
-              <span class="math">U*</span
-              ><span><strong>Upload budget.</strong> Every feasible code must have <span class="parameter">U ≥ U*</span>.</span>
+              <span class="math"><math><mrow><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math></span
+              ><span><strong>Upload budget.</strong> Every feasible code must have <span class="parameter"><math><mrow><mi>U</mi><mo>≥</mo><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math></span>.</span>
             </div>
             <div class="definition">
-              <span class="math">D*</span
+              <span class="math"><math><mrow><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math></span
               ><span
-                ><strong>Broadcast budget.</strong> Every feasible code must have <span class="parameter">D ≥ D*</span>.</span
+                ><strong>Broadcast budget.</strong> Every feasible code must have <span class="parameter"><math><mrow><mi>D</mi><mo>≥</mo><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math></span>.</span
               >
             </div>
             <p class="region-note">
-              A linear code attains <span class="math">(U*, D*)</span> over the original field. The converse
+              A linear code attains <span class="math"><math><mrow><mo stretchy="false">(</mo><msup><mi>U</mi><mo>⋆</mo></msup><mo>,</mo><msup><mi>D</mi><mo>⋆</mo></msup><mo stretchy="false">)</mo></mrow></math></span> over the original field. The converse
               allows arbitrary nonlinear codes and arbitrary blocklengths.
             </p>
           </div>
@@ -150,7 +151,7 @@
               </desc>
               <defs>
                 <pattern id="region-grid" width="19" height="19" patternUnits="userSpaceOnUse">
-                  <path d="M19 0H0V19" fill="none" stroke="#ced9f9" stroke-width=".6" />
+                  <path d="M19 0H0V19" fill="none" stroke="#b6d0c3" stroke-width=".6" />
                 </pattern>
                 <marker
                   id="axis-arr"
@@ -161,38 +162,38 @@
                   markerHeight="5"
                   orient="auto"
                 >
-                  <path d="M0 0L10 5L0 10Z" fill="#71819d" />
+                  <path d="M0 0L10 5L0 10Z" fill="#566d69" />
                 </marker>
               </defs>
-              <rect x="150" y="32" width="220" height="145" fill="#edf1ff" />
+              <rect x="150" y="32" width="220" height="145" fill="#e0eee7" />
               <rect x="150" y="32" width="220" height="145" fill="url(#region-grid)" />
               <path
                 d="M65 245H388 M65 245V17"
-                stroke="#71819d"
+                stroke="#566d69"
                 stroke-width="1.3"
                 fill="none"
                 marker-end="url(#axis-arr)"
               />
-              <path d="M150 32V177H370" stroke="#2454d5" stroke-width="2.1" fill="none" />
+              <path d="M150 32V177H370" stroke="#205c53" stroke-width="2.1" fill="none" />
               <path
                 d="M65 177H150V245"
-                stroke="#8799bd"
+                stroke="#728a84"
                 stroke-width="1.2"
                 stroke-dasharray="4 5"
                 fill="none"
               />
-              <circle cx="150" cy="177" r="7" fill="#2454d5" stroke="#fff" stroke-width="3" />
-              <g font-family="Georgia,serif" fill="#263c62" font-size="18">
-                <text x="142" y="267">U*</text>
-                <text x="30" y="183">D*</text>
-                <text x="387" y="266">U</text>
-                <text x="37" y="24">D</text>
+              <circle cx="150" cy="177" r="7" fill="#205c53" stroke="#fff" stroke-width="3" />
+              <g fill="#192321" font-size="19">
+                <text class="math-label" x="150" y="267" text-anchor="middle">𝑈<tspan dy="-7" font-size="13">⋆</tspan></text>
+                <text class="math-label" x="53" y="183" text-anchor="end">𝐷<tspan dy="-7" font-size="13">⋆</tspan></text>
+                <text class="math-label" x="387" y="266">𝑈</text>
+                <text class="math-label" x="37" y="24">𝐷</text>
               </g>
-              <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle">
-                <text x="259" y="98" font-size="13" fill="#2454d5" font-weight="650">Achievable budgets</text>
-                <text x="259" y="120" font-size="11" fill="#60749b">U ≥ U* and D ≥ D*</text>
-                <text x="222" y="200" font-size="10" fill="#2454d5">One code attains both minima</text>
-                <text x="250" y="287" font-size="9" fill="#74819a">TOTAL UPLOAD BUDGET</text>
+              <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle">
+                <text x="259" y="98" font-size="13" fill="#205c53" font-weight="650">Achievable budgets</text>
+                <text x="259" y="120" font-size="12" fill="#334d46"><tspan class="math-label" font-size="14">𝑈 ≥ 𝑈<tspan dy="-5" font-size="10">⋆</tspan></tspan><tspan dy="5"> and </tspan><tspan class="math-label" font-size="14">𝐷 ≥ 𝐷<tspan dy="-5" font-size="10">⋆</tspan></tspan></text>
+                <text x="222" y="200" font-size="10" fill="#205c53">One code attains both minima</text>
+                <text x="250" y="287" font-size="9" fill="#51655f">TOTAL UPLOAD BUDGET</text>
               </g>
             </svg>
             <figcaption class="figure-caption">
@@ -208,11 +209,11 @@
           </div>
           <div class="cases">
             <div class="case">
-              <span class="big">L = 1</span>
-              <p>Both U* and D* are integers.</p>
+              <span class="big"><math><mrow><mi>L</mi><mo>=</mo><mn>1</mn></mrow></math></span>
+              <p>Both <math><mrow><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math> and <math><mrow><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math> are integers.</p>
             </div>
             <div class="case">
-              <span class="big">L = 2</span>
+              <span class="big"><math><mrow><mi>L</mi><mo>=</mo><mn>2</mn></mrow></math></span>
               <p>At least one minimum is fractional.</p>
             </div>
           </div>
@@ -237,30 +238,42 @@
         <div class="columns illustration">
           <div class="discussion">
             <h3>Local information</h3>
-            <p>For a finite-field source <span class="math">x</span>, user <span class="math">i</span> observes <span class="math">xᵀV′<sub>i</sub></span> and requests <span class="math">xᵀV<sub>i</sub></span>. The code designer knows all six matrices.</p>
+            <p>For a finite-field source <span class="math"><math><mrow><mi>x</mi></mrow></math></span>, user <span class="math"><math><mrow><mi>i</mi></mrow></math></span> observes <span class="math"><math><mrow><msup><mi>x</mi><mrow><mi mathvariant="normal">T</mi></mrow></msup><msubsup><mi>V</mi><mi>i</mi><mi>′</mi></msubsup></mrow></math></span> and requests <span class="math"><math><mrow><msup><mi>x</mi><mrow><mi mathvariant="normal">T</mi></mrow></msup><msub><mi>V</mi><mi>i</mi></msub></mrow></math></span>. The code designer knows all six matrices.</p>
             <h3>Total upload</h3>
-            <p>Each user sends the relay one message computed from its local observations. The upload cost <span class="math">U</span> counts the total length of the three messages per instance.</p>
+            <p>Each user sends the relay one message computed from its local observations. The upload cost <span class="math"><math><mrow><mi>U</mi></mrow></math></span> counts the total length of the three messages per instance.</p>
             <h3>Common broadcast</h3>
-            <p>The relay sends a single message to all three users. Each must recover its requested function exactly from this message and its own observations. The broadcast cost <span class="math">D</span> counts the message once per instance.</p>
+            <p>The relay sends a single message to all three users. Each must recover its requested function exactly from this message and its own observations. The broadcast cost <span class="math"><math><mrow><mi>D</mi></mrow></math></span> counts the message once per instance.</p>
           </div>
           <figure class="hero-art">
             <div class="art-top"><strong>Jointly optimal communication</strong><span>Three-user model</span></div>
             <svg viewBox="0 0 460 363" role="img" aria-labelledby="network-title network-desc">
               <title id="network-title">From local observations to one common broadcast</title>
               <desc id="network-desc">Three users send separate local uploads to an initially uninformed relay. The relay sends one common broadcast, and each user combines it with its local information to recover its demand. The minimum total upload and broadcast costs can be reached together.</desc>
-              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6e88cf"/></marker></defs>
-              <path d="M80 100 C80 135 163 129 195 160 M230 100 L230 150 M380 100 C380 135 297 129 265 160" fill="none" stroke="#6e88cf" stroke-width="1.7" marker-end="url(#arr)"/>
-              <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="41" width="120" height="59" rx="7"/><rect x="170" y="41" width="120" height="59" rx="7"/><rect x="320" y="41" width="120" height="59" rx="7"/></g>
-              <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle"><g fill="#2454d5" font-size="13" letter-spacing="1.1"><text x="80" y="62">USER 1</text><text x="230" y="62">USER 2</text><text x="380" y="62">USER 3</text></g><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="85">xᵀV′₁</text><text x="230" y="85">xᵀV′₂</text><text x="380" y="85">xᵀV′₃</text></g><text x="377" y="151" fill="#6077a5" font-size="13">Separate uploads</text></g>
-              <rect x="154" y="153" width="152" height="64" rx="8" fill="#2454d5"/>
-              <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" text-anchor="middle" fill="#fff"><text x="230" y="179" font-size="17" font-weight="650">Relay</text><text x="230" y="199" font-size="13" fill="#e9f1ff">Initially uninformed</text></g>
-              <path d="M230 218 L230 254 M80 274 L80 254 L380 254 L380 274 M230 254 L230 274" fill="none" stroke="#6e88cf" stroke-width="1.7"/>
-              <circle cx="230" cy="254" r="4" fill="#2454d5"/>
-              <text x="249" y="240" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" fill="#4c65a0" font-size="13">One common broadcast</text>
-              <g fill="#fff" stroke="#c5d0f1"><rect x="20" y="274" width="120" height="57" rx="7"/><rect x="170" y="274" width="120" height="57" rx="7"/><rect x="320" y="274" width="120" height="57" rx="7"/></g>
-              <g text-anchor="middle"><g fill="#263b60" font-family="Georgia,serif" font-size="18"><text x="80" y="298">xᵀV₁</text><text x="230" y="298">xᵀV₂</text><text x="380" y="298">xᵀV₃</text></g><g fill="#6077a5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="11"><text x="80" y="318">Recovered by user 1</text><text x="230" y="318">Recovered by user 2</text><text x="380" y="318">Recovered by user 3</text></g></g>
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64857d"/></marker></defs>
+              <path d="M80 100 C80 135 163 129 195 160 M230 100 L230 150 M380 100 C380 135 297 129 265 160" fill="none" stroke="#64857d" stroke-width="1.7" marker-end="url(#arr)"/>
+              <g fill="#fff" stroke="#a9c0b8"><rect x="20" y="41" width="120" height="59" rx="7"/><rect x="170" y="41" width="120" height="59" rx="7"/><rect x="320" y="41" width="120" height="59" rx="7"/></g>
+              <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle"><g fill="#205c53" font-size="13" letter-spacing="1.1"><text x="80" y="62">USER 1</text><text x="230" y="62">USER 2</text><text x="380" y="62">USER 3</text></g><g fill="#192321" font-size="19">
+                <text class="math-label" x="80" y="85">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="1" dy="-2" font-size="17">′</tspan><tspan dx="-8" dy="6" font-size="13">1</tspan></text>
+                <text class="math-label" x="230" y="85">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="1" dy="-2" font-size="17">′</tspan><tspan dx="-8" dy="6" font-size="13">2</tspan></text>
+                <text class="math-label" x="380" y="85">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="1" dy="-2" font-size="17">′</tspan><tspan dx="-8" dy="6" font-size="13">3</tspan></text>
+              </g><text x="377" y="151" fill="#475e58" font-size="13">Separate uploads</text></g>
+              <rect x="154" y="153" width="152" height="64" rx="8" fill="#205c53"/>
+              <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#fff"><text x="230" y="179" font-size="17" font-weight="650">Relay</text><text x="230" y="199" font-size="13" fill="#e1f2eb">Initially uninformed</text></g>
+              <path d="M230 218 L230 254 M80 274 L80 254 L380 254 L380 274 M230 254 L230 274" fill="none" stroke="#64857d" stroke-width="1.7"/>
+              <circle cx="230" cy="254" r="4" fill="#205c53"/>
+              <text x="249" y="240" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" fill="#205c53" font-size="13">One common broadcast</text>
+              <g fill="#fff" stroke="#a9c0b8"><rect x="20" y="274" width="120" height="57" rx="7"/><rect x="170" y="274" width="120" height="57" rx="7"/><rect x="320" y="274" width="120" height="57" rx="7"/></g>
+              <g text-anchor="middle"><g fill="#192321" font-size="19">
+                <text class="math-label" x="80" y="298">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="-2" dy="4" font-size="13">1</tspan></text>
+                <text class="math-label" x="230" y="298">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="-2" dy="4" font-size="13">2</tspan></text>
+                <text class="math-label" x="380" y="298">𝑥<tspan dy="-7" font-size="13">T</tspan><tspan dy="7">𝑉</tspan><tspan dx="-2" dy="4" font-size="13">3</tspan></text>
+              </g><g fill="#475e58" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11"><text x="80" y="318">Recovered by user 1</text><text x="230" y="318">Recovered by user 2</text><text x="380" y="318">Recovered by user 3</text></g></g>
             </svg>
-            <div class="art-bottom"><div><strong>U = U*</strong>Minimum total upload</div><div><strong>D = D*</strong>Minimum common broadcast</div><div><strong>L ≤ 2</strong>Original-field linear code</div></div>
+            <div class="art-bottom">
+              <div><strong><math><mrow><mi>U</mi><mo>=</mo><msup><mi>U</mi><mo>⋆</mo></msup></mrow></math></strong>Minimum total upload</div>
+              <div><strong><math><mrow><mi>D</mi><mo>=</mo><msup><mi>D</mi><mo>⋆</mo></msup></mrow></math></strong>Minimum common broadcast</div>
+              <div><strong><math><mrow><mi>L</mi><mo>≤</mo><mn>2</mn></mrow></math></strong>Original-field linear code</div>
+            </div>
           </figure>
         </div>
         <div class="scope-note">
@@ -268,7 +281,7 @@
           <p>
             The model has three users, noiseless links and fixed-length messages over any finite field. The
             demands must lie in the users’ joint observation span. Costs are normalized by blocklength and
-            measured in <span class="math">q</span>-ary units. Download means the common broadcast cost, counted
+            measured in <span class="math"><math><mrow><mi>q</mi></mrow></math></span>-ary units. Download means the common broadcast cost, counted
             once.
           </p>
         </div>
@@ -282,8 +295,8 @@
           <h2 id="example-title">How can two instances share one code?</h2>
           <p>
             Try the paper’s binary example. Each instance contains five source bits. Jointly coding two
-            instances reaches <span class="math">U* = 4</span> and <span class="math">D* = 3/2</span>. Here
-            every “+” is XOR.
+            instances reaches <span class="math"><math><mrow><msup><mi>U</mi><mo>⋆</mo></msup><mo>=</mo><mn>4</mn></mrow></math></span> and <span class="math"><math><mrow><msup><mi>D</mi><mo>⋆</mo></msup><mo>=</mo><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></math></span>. Here
+            every “<math><mrow><mo>+</mo></mrow></math>” is XOR.
           </p>
         </div>
       </div>
@@ -291,7 +304,7 @@
         <div class="demo" id="binary-demo">
           <div class="demo-head">
             <div>
-              <h3>A live zero-error code over 𝔽₂</h3>
+              <h3>A live zero-error code over <math><mrow><msub><mi>𝔽</mi><mn>2</mn></msub></mrow></math></h3>
               <p>Paper, equations (1)–(3) · Illustration of the construction</p>
             </div>
             <div class="demo-controls">
@@ -312,11 +325,11 @@
                 <thead>
                   <tr>
                     <th class="row-label" scope="col"><span class="sr-only">Instance</span></th>
-                    <th scope="col">a</th>
-                    <th scope="col">b</th>
-                    <th scope="col">c</th>
-                    <th scope="col">u</th>
-                    <th scope="col">v</th>
+                    <th scope="col" aria-label="a"><math><mrow><mi>a</mi></mrow></math></th>
+                    <th scope="col" aria-label="b"><math><mrow><mi>b</mi></mrow></math></th>
+                    <th scope="col" aria-label="c"><math><mrow><mi>c</mi></mrow></math></th>
+                    <th scope="col" aria-label="u"><math><mrow><mi>u</mi></mrow></math></th>
+                    <th scope="col" aria-label="v"><math><mrow><mi>v</mi></mrow></math></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -443,15 +456,15 @@
               <div class="upload-list">
                 <div class="flow-label">01 · Eight uploaded bits</div>
                 <div class="message">
-                  <span class="math">User 1: (a₁, u₁, a₂)</span
+                  <span class="math">User 1: <math><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></span
                   ><output class="bit-value" id="upload-1" aria-label="User 1 upload">1 1 0</output>
                 </div>
                 <div class="message">
-                  <span class="math">User 2: (b₁, b₂, v₂)</span
+                  <span class="math">User 2: <math><mrow><mo stretchy="false">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></span
                   ><output class="bit-value" id="upload-2" aria-label="User 2 upload">0 1 1</output>
                 </div>
                 <div class="message">
-                  <span class="math">User 3: (c₁, c₂)</span
+                  <span class="math">User 3: <math><mrow><mo stretchy="false">(</mo><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></span
                   ><output class="bit-value" id="upload-3" aria-label="User 3 upload">1 1</output>
                 </div>
               </div>
@@ -459,24 +472,24 @@
               <div class="broadcast-box">
                 <div class="flow-label">02 · Three common broadcast bits</div>
                 <div class="broadcast-bits">
-                  <span class="bit-name">C₁</span
+                  <span class="bit-name"><math><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow></math></span
                   ><output class="broadcast-bit" id="broadcast-1" aria-label="Broadcast C1">0</output
-                  ><span class="bit-name">C₂</span
+                  ><span class="bit-name"><math><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow></math></span
                   ><output class="broadcast-bit" id="broadcast-2" aria-label="Broadcast C2">1</output
-                  ><span class="bit-name">C₃</span
+                  ><span class="bit-name"><math><mrow><msub><mi>C</mi><mn>3</mn></msub></mrow></math></span
                   ><output class="broadcast-bit" id="broadcast-3" aria-label="Broadcast C3">1</output>
                 </div>
                 <p class="broadcast-formula">
-                  t<sub>ℓ</sub> = a<sub>ℓ</sub> + b<sub>ℓ</sub> + c<sub>ℓ</sub><br />C₁ = t₁ + t₂, &nbsp; C₂ =
-                  t₁ + u₁, &nbsp; C₃ = t₂ + v₂
+                  <math><mrow><msub><mi>t</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>a</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>b</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>c</mi><mi>ℓ</mi></msub></mrow></math><br />
+                  <span class="math-inline"><math><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub></mrow></math>,</span> &nbsp; <span class="math-inline"><math><mrow><msub><mi>C</mi><mn>2</mn></msub><mo>=</mo><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></math>,</span> &nbsp; <math><mrow><msub><mi>C</mi><mn>3</mn></msub><mo>=</mo><msub><mi>t</mi><mn>2</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub></mrow></math>
                 </p>
               </div>
             </div>
             <div class="decoders">
               <div class="decoder">
                 <h4>User 1</h4>
-                <p>Knows <span class="math">(a, u)</span></p>
-                <p>Wants <span class="math">b + c</span></p>
+                <p>Knows <span class="math"><math><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>u</mi><mo stretchy="false">)</mo></mrow></math></span></p>
+                <p>Wants <span class="math"><math><mrow><mi>b</mi><mo>+</mo><mi>c</mi></mrow></math></span></p>
                 <div class="decoded-line">
                   <output id="decoded-1" aria-label="User 1 demands for instances 1 and 2">1 0</output
                   ><span>Both recovered ✓</span>
@@ -484,8 +497,8 @@
               </div>
               <div class="decoder">
                 <h4>User 2</h4>
-                <p>Knows <span class="math">(b, v)</span></p>
-                <p>Wants <span class="math">a + c</span></p>
+                <p>Knows <span class="math"><math><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math></span></p>
+                <p>Wants <span class="math"><math><mrow><mi>a</mi><mo>+</mo><mi>c</mi></mrow></math></span></p>
                 <div class="decoded-line">
                   <output id="decoded-2" aria-label="User 2 demands for instances 1 and 2">0 1</output
                   ><span>Both recovered ✓</span>
@@ -493,8 +506,8 @@
               </div>
               <div class="decoder">
                 <h4>User 3</h4>
-                <p>Knows <span class="math">(c, u + v)</span></p>
-                <p>Wants <span class="math">a + b + u</span></p>
+                <p>Knows <span class="math"><math><mrow><mo stretchy="false">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math></span></p>
+                <p>Wants <span class="math"><math><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>u</mi></mrow></math></span></p>
                 <div class="decoded-line">
                   <output id="decoded-3" aria-label="User 3 demands for instances 1 and 2">0 1</output
                   ><span>Both recovered ✓</span>
@@ -513,11 +526,11 @@
           </div>
           <div class="demo-foot">
             <div class="cost-stat">
-              <span class="fraction">U = 8/2 = 4</span>
+              <span class="fraction"><math class="math-display"><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></math></span>
               <p><strong>Minimum total upload</strong>Eight uploaded bits across two instances.</p>
             </div>
             <div class="cost-stat">
-              <span class="fraction">D = 3/2</span>
+              <span class="fraction"><math class="math-display"><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></span>
               <p><strong>Minimum broadcast</strong>Three broadcast bits across two instances.</p>
             </div>
           </div>
@@ -525,26 +538,29 @@
         <details class="details">
           <summary>How does each user decode?</summary>
           <p>
-            Let the reconstructed parity for instance <span class="math">ℓ</span> be
-            <span class="math">t<sub>ℓ</sub> = a<sub>ℓ</sub> + b<sub>ℓ</sub> + c<sub>ℓ</sub></span
+            Let the reconstructed parity for instance <span class="math"><math><mrow><mi>ℓ</mi></mrow></math></span> be
+            <span class="math"><math><mrow><msub><mi>t</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>a</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>b</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>c</mi><mi>ℓ</mi></msub></mrow></math></span
             >. Users 1 and 2 recover both parities. User 3 directly recovers its two demanded sums. Every
             expression below uses only the common broadcast and that user’s local observations.
           </p>
           <div class="equations">
             <div>
-              <strong>USER 1</strong>t₁ = C₂ + u₁<br />t₂ = C₁ + t₁<br />b<sub>ℓ</sub> + c<sub>ℓ</sub> = t<sub
-                >ℓ</sub
-              >
-              + a<sub>ℓ</sub>
+              <strong>USER 1</strong>
+              <math><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><msub><mi>C</mi><mn>2</mn></msub><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></math><br />
+              <math><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>1</mn></msub></mrow></math><br />
+              <math><mrow><msub><mi>b</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>c</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>t</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>a</mi><mi>ℓ</mi></msub></mrow></math>
             </div>
             <div>
-              <strong>USER 2</strong>t₂ = C₃ + v₂<br />t₁ = C₁ + t₂<br />a<sub>ℓ</sub> + c<sub>ℓ</sub> = t<sub
-                >ℓ</sub
-              >
-              + b<sub>ℓ</sub>
+              <strong>USER 2</strong>
+              <math><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><msub><mi>C</mi><mn>3</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub></mrow></math><br />
+              <math><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub></mrow></math><br />
+              <math><mrow><msub><mi>a</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>c</mi><mi>ℓ</mi></msub><mo>=</mo><msub><mi>t</mi><mi>ℓ</mi></msub><mo>+</mo><msub><mi>b</mi><mi>ℓ</mi></msub></mrow></math>
             </div>
             <div>
-              <strong>USER 3</strong>a₁ + b₁ + u₁ = C₂ + c₁<br />a₂ + b₂ + u₂<br />= C₃ + c₂ + (u₂ + v₂)
+              <strong>USER 3</strong>
+              <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><msub><mi>C</mi><mn>2</mn></msub><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub></mrow></math><br />
+              <math><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub></mrow></math><br />
+              <math><mrow><mo>=</mo><msub><mi>C</mi><mn>3</mn></msub><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math>
             </div>
           </div>
         </details>
@@ -568,23 +584,23 @@
             <h3>An upload optimum can be the wrong one.</h3>
             <p>
               In the binary example, a valid scalar upload is
-              <span class="math">M₁ = (a, u), M₂ = b, M₃ = c</span>. It already minimizes upload. But repeating
+              <span class="math"><span class="math-inline"><math><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>u</mi><mo stretchy="false">)</mo></mrow></math>,</span> <span class="math-inline"><math><mrow><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mi>b</mi></mrow></math>,</span> <math><mrow><msub><mi>M</mi><mn>3</mn></msub><mo>=</mo><mi>c</mi></mrow></math></span>. It already minimizes upload. But repeating
               this observation pattern forces broadcast cost at least 2 per instance, even if the relay uses
               nonlinear block coding.
             </p>
             <div class="comparison">
-              <span>Repeat that upload pattern</span><span class="math">U = 4, &nbsp; D ≥ 2</span>
+              <span>Repeat that upload pattern</span><span class="math"><math><mrow><mi>U</mi><mo>=</mo><mn>4</mn><mo>,</mo><mspace width="1em" /><mi>D</mi><mo>≥</mo><mn>2</mn></mrow></math></span>
             </div>
           </div>
           <div>
             <h3>Coordinate across the two instances.</h3>
             <p>
-              The joint code instead uploads <span class="math">u₁</span> from user 1 and
-              <span class="math">v₂</span> from user 2. This changes which upload-optimal information reaches
+              The joint code instead uploads <span class="math"><math><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math></span> from user 1 and
+              <span class="math"><math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span> from user 2. This changes which upload-optimal information reaches
               the relay, and makes the fully informed broadcast optimum attainable.
             </p>
             <div class="comparison good">
-              <span>Jointly designed code</span><span class="math">U = 4, &nbsp; D = 3/2</span>
+              <span>Jointly designed code</span><span class="math"><math><mrow><mi>U</mi><mo>=</mo><mn>4</mn><mo>,</mo><mspace width="1em" /><mi>D</mi><mo>=</mo><mn>3</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>2</mn></mrow></math></span>
             </div>
           </div>
         </div>

@@ -1,28 +1,3 @@
-/* Local OpenType math subset. See fonts/OFL.txt for the license. */
-@font-face {
-  font-family: "TIN Math";
-  src: url("fonts/tin-math.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 400;
-  font-style: normal;
-}
-:is(.tin-note, .tin-project) math {
-  font-family: "TIN Math", "STIX Two Math", "Cambria Math", math;
-  font-size: 1.13em;
-  font-style: normal;
-  font-weight: 400;
-  font-synthesis: none;
-  letter-spacing: normal;
-  white-space: nowrap;
-  overflow-wrap: normal;
-  color: inherit;
-}
-:is(.tin-note, .tin-project) .tin-iff math { font-size: 1em; }
-.tin-display { math-style: normal; }
-.tin-inline { white-space: nowrap; }
-.tin-root { font-size: .83em; }
-.tin-root > mrow { font-size: 1.205em; }
-
 /* Shared accents distinguish the supplement from the original article. */
 .tin-note, .tin-project {
   --clay: #8e3f24;
@@ -231,3 +206,5 @@
   .tin-iff td b { margin-right: 1px; font-size: 12px; }
   .tin-iff td { font-size: 16px; }
 }
+
+.tin-region-chart { width: 100%; height: auto; display: block; }
