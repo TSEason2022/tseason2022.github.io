@@ -2,6 +2,11 @@
 .hero-art { --diagram-width: 395px; }
 .hero-art > svg { margin-block: 8px; }
 
+/* Leave space for all three examples at small sizes. */
+@media (max-width: 362px) {
+  #point-caption { min-height: 4lh; }
+}
+
 /* Independent 2009 papers */
 .teams {
   display: grid;
@@ -42,17 +47,27 @@
 }
 
 /* The same three examples can also be explored with a pointer or keyboard. */
-#tin-chart.interactive { user-select: none; touch-action: none; cursor: crosshair; }
-#tin-chart.interactive #tin-example { cursor: grab; }
-#tin-chart.interactive:active, #tin-chart.interactive:active #tin-example { cursor: grabbing; }
-#tin-adjust { display: flex; flex-wrap: wrap; gap: 4px 6%; margin-block: 6px; }
+#tin-chart .tin-year { font: 700 16px var(--sans); letter-spacing: 1.7px; }
+#tin-chart.interactive { user-select: none; cursor: crosshair; }
+#tin-chart.interactive #tin-hit { touch-action: none; cursor: grab; }
+#tin-chart.interactive:active, #tin-chart.interactive:active #tin-hit { cursor: grabbing; }
+#tin-adjust { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-block: 6px 10px; }
 #tin-adjust > span { flex: 1 1 100%; color: var(--muted); font: 500 12px/1.6 var(--sans); }
-#tin-adjust label { display: flex; align-items: center; gap: 6px; width: 47%; font-size: 16px; }
-#tin-adjust input { flex: 1; min-width: 0; width: 100%; height: 32px; margin: 0; accent-color: var(--blue); }
-#tin-adjust output { width: 2.1em; text-align: right; color: var(--ink); }
-#tin-adjust input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-@media (max-width: 370px) {
-  #tin-adjust label { width: 100%; }
+#tin-adjust > div {
+  flex: 1 1 11.5rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.1em;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+#tin-adjust input { width: 100%; min-width: 0; height: 34px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+#tin-adjust output { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+#tin-adjust input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 5px; }
+#tin-adjust input:is(:focus-visible, :active) + output { color: var(--blue); }
+@media (any-pointer: coarse) {
+  #tin-hit { r: 32px; }
+  #tin-adjust input { height: 44px; }
 }
 @media print {
   #tin-adjust { display: none; }

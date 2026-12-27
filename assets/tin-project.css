@@ -41,6 +41,18 @@
 #tin-pairs button[aria-pressed="true"] { color: white; background: var(--pine); border-color: var(--pine); }
 .tin-intro figcaption { font-size: 14px; margin: 13px 0 0; line-height: 1.55; min-height: 4.65em; }
 .tin-intro figcaption strong { color: var(--pine); }
+#regions-caption > p { margin: 0; }
+#tin-none strong, #tin-pairs [aria-controls="tin-none"] { color: var(--clay); }
+#tin-pairs [aria-controls="tin-none"] { border-color: #dfbda9; }
+#tin-pairs [aria-controls="tin-none"]:hover { border-color: var(--clay); }
+#tin-pairs [aria-controls="tin-none"][aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: white; }
+.tin-intro figure { container: examples / inline-size; }
+@container examples (max-width: 338px) {
+  #regions-caption { min-height: 6.2em; }
+}
+@container examples (max-width: 262px) {
+  #regions-caption { min-height: 7.75em; }
+}
 .tin-project .tin-label { color: var(--clay); font: 650 11px/1.55 var(--sans); text-transform: uppercase; letter-spacing: .1em; margin: 0 0 8px; }
 .tin-project .columns { gap: clamp(20px,3vw,40px); margin: 22px 0 0; font-size: 15px; }
 .tin-project .examples { gap: 16px; }
@@ -75,7 +87,9 @@
 }
 @media print {
   .tin-intro { grid-template-columns: 1fr; }
-  #tin-pairs { display: none; }
+  #tin-pairs, .tin-project .tin-nav { display: none; }
+  .tin-project :is(figure,.tin-iff,.tin-eq,.examples>div,.tin-cases>div) { break-inside: avoid; }
+  .tin-project :is(.tin-label,h2,h3) { break-after: avoid; }
 }
 
 /* Theorems and their optional calculation details. */
