@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" role="img" aria-labelledby="regions-title regions-desc">
+<svg class="tin-region-chart" xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" role="img" aria-labelledby="regions-title regions-desc">
   <title id="regions-title">Proposed regions of TIN optimality for fixed reduced parameters</title>
   <desc id="regions-desc">TIN is optimal on every compatible channel in the closed unit quarter disk. In the pale region it is optimal on some but not all. The hatched region includes its stepped boundary, where the smaller coordinate is at least one and the larger is at least the square root of e. No compatible channel there, or on either axis past one, is TIN-optimal.</desc>
   <defs>
@@ -33,19 +33,21 @@
     <circle cx="48" cy="163" r="4.2"/>
     <circle cx="183" cy="298" r="4.2"/>
   </g>
-  <g font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#422e27">
+  <g class="math-label" font-size="18" fill="#422e27">
     <g text-anchor="end">
       <text x="35" y="34">2</text>
-      <text x="35" y="81.422628">√<tspan font-style="italic">e</tspan></text>
+      <path d="M11 76l3 -2 4 8 5 -14h13" stroke="currentColor" fill="none" stroke-width="1.4"/>
+      <text x="35" y="81.422628"><tspan>𝑒</tspan></text>
       <text x="35" y="169">1</text>
       <text x="37" y="316">0</text>
     </g>
     <g text-anchor="middle">
       <text x="183" y="324">1</text>
-      <text x="270.577372" y="324">√<tspan font-style="italic">e</tspan></text>
+      <path d="M258 319l3 -2 4 8 5 -14h13" stroke="currentColor" fill="none" stroke-width="1.4"/>
+      <text x="276" y="324">𝑒</text>
       <text x="318" y="324">2</text>
-      <text x="341" y="303" font-size="21"><tspan font-style="italic">u</tspan><tspan dy="5" font-size="14">1</tspan></text>
-      <text x="48" y="15" font-size="21"><tspan font-style="italic">u</tspan><tspan dy="5" font-size="14">2</tspan></text>
+      <text x="341" y="303" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">1</tspan></text>
+      <text x="48" y="15" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">2</tspan></text>
     </g>
   </g>
   <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">

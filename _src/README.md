@@ -26,14 +26,18 @@ The templates use uppercase tokens wrapped in `@`. Only trusted, author-written 
 
 Set the parent publication's `supplement` field to a unique slug. Under `templates/supplements/<slug>/`, edit `card.html` for the standalone description after the publication and `index.html` for the page at `/projects/<slug>/`. Use the shared tokens `@PATH@` and `@PARENT@` for the two URLs. The card uses `@HEADING@` to follow the heading hierarchy and `@ANCHOR@` to preserve links. These projects do not add a publication, a citation, or a next-publication link.
 
-## TIN supplement formulas
+## Typography and formulas
 
-Edit the TeX between \(...\) or \[...\] in the supplement templates. The static pages use native MathML. Only after changing a formula, refresh the checked-in formulas.json before running the normal build and check.
+The shared stylesheet in `assets/typography.css` serves all fonts locally. Source Serif 4 and Inter come from the Latin variable subsets of the corresponding Fontsource packages, version 6.0.0. The font directory includes the [Source Serif 4](../assets/fonts/source-serif-4-OFL.txt) and [Inter](../assets/fonts/inter-OFL.txt) licenses.
+
+Research Math is a renamed WOFF2 subset of STIX Two Math 2.12 under the [SIL Open Font License 1.1](../assets/fonts/OFL.txt). It keeps the OpenType math layout tables and script glyphs. Use native MathML in body text and the math-label class for SVG text and dynamic numerical labels.
+
+Use \(...\) for inline formulas and \[...\] for display style. In JSON double the backslashes. Leave metadata, titles and citations in their original form. The generator typesets the visual QRAC title separately. Split long formulas at natural break points and check 320 px layouts. When adding or changing TeX, refresh the checked-in MathML dictionary and rebuild.
 
 ~~~sh
-uv run --no-project --with latex2mathml==3.81.1 python _src/tin_math.py
+uv run --no-project --with latex2mathml==3.81.1 python _src/mathml.py
 python3 _src/build.py
 python3 _src/build.py --check
 ~~~
 
-The locally served TIN Math font is a renamed WOFF2 subset of STIX Two Math 2.12 for these formulas, licensed under the [SIL Open Font License 1.1](../assets/fonts/OFL.txt). The math layout tables and script glyphs are retained. For new symbols outside the subset, check font coverage and the narrowest supported layout.
+The interactive plot on the noisy-interference project page uses the universal criterion from the original preprint. Its domain is the square from 0 to 1.1 on each coordinate. It tests hundredths as integers to keep equality on the circular arc. The labels Some and None belong to the separate AI-assisted supplement.

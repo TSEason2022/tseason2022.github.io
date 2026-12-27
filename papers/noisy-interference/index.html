@@ -44,11 +44,12 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="/assets/projects.css">
-  <script defer src="/assets/site.js"></script>
-  <link rel="stylesheet" href="/assets/noisy-interference.css">
-  <script defer src="/assets/noisy-interference.js"></script>
-  <link rel="stylesheet" href="/assets/supplements.css?v=cbe344ba5509">
+  <link rel="stylesheet" href="/assets/projects.css?v=25478f4348d6">
+  <script defer src="/assets/site.js?v=fb02266b0ca2"></script>
+  <link rel="stylesheet" href="/assets/noisy-interference.css?v=e15354ff7c16">
+  <script defer src="/assets/noisy-interference.js?v=b57d5ac99e4d"></script>
+  <link rel="stylesheet" href="/assets/supplements.css?v=253e65690fb9">
+  <link rel="stylesheet" href="/assets/typography.css?v=1715ce1cbe50">
 </head>
 <body data-project="noisy-interference">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,9 +66,9 @@
     <div class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Preprint · December 20, 2026</p>
-        <h1>An Exact Universal Noisy-Interference Region in Reduced Parameters for the <span class="parameter">Two-User</span> Gaussian Interference Channel</h1>
+        <h1 aria-label="An Exact Universal Noisy-Interference Region in Reduced Parameters for the Two-User Gaussian Interference Channel">An Exact Universal Noisy-Interference Region in Reduced Parameters for the <span class="parameter">Two-User</span> Gaussian Interference Channel</h1>
         <p class="lede"><strong>In 2009, three teams stopped at the same triangle. Was that the limit?</strong></p>
-        <p class="summary"><strong>17 years later, we prove the exact region is a quarter disk.</strong> With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class="parameter">(u₁, u₂)</span> if and only if <strong class="parameter">u₁² + u₂² ≤ 1</strong>.</p>
+        <p class="summary"><strong>17 years later, we prove the exact region is a quarter disk.</strong> With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class="parameter"><math><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></math></span> if and only if <strong class="parameter"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math></strong>.</p>
         <p class="authors">Shuo Tan &amp; Syed A. Jafar</p>
         <p class="affiliation">Electrical Engineering &amp; Computer Science · UC Irvine</p>
         <div class="actions" aria-label="Project resources">
@@ -78,55 +79,69 @@
       </div>
       <figure class="hero-art">
         <div class="art-top"><strong>Triangle to quarter disk</strong><span>2009 – 2026</span></div>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
+        <svg id="tin-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
           <title id="tin-region-title">From the 2009 triangle to the 2026 quarter disk</title>
-          <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the green triangle. Adding the blue region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
+          <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the pale green triangle. Adding the darker green region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
 
           <!-- Equal scales on both axes. The origin is (42, 360) and one unit is 310. -->
-          <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#bdd0ff"/>
-          <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#c1e5dc"/>
-          <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#146c61" stroke-width="2.5" stroke-dasharray="7 5"/>
-          <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#2454d5" stroke-width="3.5"/>
+          <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#9fc9b9"/>
+          <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#e2f0e9"/>
+          <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#465f56" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#205c53" stroke-width="3.5"/>
 
-          <g fill="none" stroke="#172845" stroke-width="1.85">
+          <g fill="none" stroke="#192321" stroke-width="1.85">
             <path d="M42 17 V360 H388"/>
             <path d="M36 50 H42 M352 360 V366"/>
           </g>
-          <path d="M42 9 L37 22 L42 20 L47 22 Z M395 360 L382 355 L384 360 L382 365 Z" fill="#172845"/>
-          <g fill="#172845" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+          <path d="M42 9 L37 22 L42 20 L47 22 Z M395 360 L382 355 L384 360 L382 365 Z" fill="#192321"/>
+          <g fill="#192321" text-anchor="middle">
             <g font-size="24">
-              <text x="65" y="26"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">2</tspan></text>
-              <text x="414" y="366"><tspan font-style="italic">u</tspan><tspan font-size="16" dy="5">1</tspan></text>
+              <text class="math-label" x="65" y="26"><tspan>𝑢</tspan><tspan font-size="16" dy="5">2</tspan></text>
+              <text class="math-label" x="414" y="366"><tspan>𝑢</tspan><tspan font-size="16" dy="5">1</tspan></text>
             </g>
             <g font-size="21">
-              <text x="23" y="57">1</text>
-              <text x="352" y="387">1</text>
-              <text x="24" y="384">0</text>
+              <text class="math-label" x="23" y="57">1</text>
+              <text class="math-label" x="352" y="387">1</text>
+              <text class="math-label" x="24" y="384">0</text>
             </g>
           </g>
 
-          <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
-            <text x="135" y="266" fill="#146c61">2009</text>
-            <text x="355" y="103" fill="#2454d5">2026</text>
+          <g id="tin-annotations">
+          <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
+            <text x="135" y="266" fill="#465f56">2009</text>
+            <text x="355" y="103" fill="#205c53">2026</text>
           </g>
-          <g font-family="Georgia, 'Times New Roman', serif" font-size="26">
-            <text x="135" y="301" text-anchor="middle" fill="#114f49"><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan font-style="italic">u</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
-            <text x="292" y="139" fill="#163fa8"><tspan font-style="italic">u</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345" font-style="italic">u</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
+          <g font-size="26">
+            <text class="math-label" x="135" y="301" text-anchor="middle" fill="#304c44"><tspan>𝑢</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan>𝑢</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
+            <text class="math-label" x="292" y="139" fill="#194d44"><tspan>𝑢</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345">𝑢</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
           </g>
-          <path d="M290 174 L307 157 H404" stroke="#2454d5" stroke-width="1.5" fill="none"/>
+          <path d="M290 174 L307 157 H404" stroke="#205c53" stroke-width="1.5" fill="none"/>
 
-          <g id="tin-example" fill="#172845">
-            <path id="tin-leader" d="M228 112 V60" stroke="#172845" stroke-width="1.35"/>
-            <circle id="tin-point" cx="228" cy="112" r="6.5" stroke="white" stroke-width="2.5"/>
-            <text id="tin-label" x="228" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22">(0.6, 0.8)</text>
+          </g>
+          <g id="tin-example" fill="#192321">
+            <path id="tin-guides" d="M42 112H228V360" stroke="#345c71" stroke-dasharray="4 5" stroke-width="1.25" fill="none" visibility="hidden"/>
+            <circle cx="228" cy="112" r="15" fill="#2454d5" opacity=".13"/>
+            <path id="tin-leader" d="M228 112 V60" stroke="#192321" stroke-width="1.35"/>
+            <circle id="tin-point" cx="228" cy="112" r="8" fill="#174fb7" stroke="white" stroke-width="2.5"/>
+            <text id="tin-label" class="math-label" x="228" y="47" text-anchor="middle" font-size="22">(0.6, 0.8)</text>
           </g>
         </svg>
-        <div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
-          <button type="button" aria-pressed="false" data-u="0.2">2009 line</button>
-          <button type="button" aria-pressed="true" data-u="0.6">2026 arc</button>
-          <button type="button" aria-pressed="false" data-u="0.8">Outside</button>
+        <div id="tin-adjust" hidden>
+          <span>Drag the point or adjust either coordinate.</span>
+          <label><math><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math><input id="tin-u1" aria-label="First reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.6"><output class="math-label" for="tin-u1">0.60</output></label>
+          <label><math><mrow><msub><mi>u</mi><mn>2</mn></msub></mrow></math><input id="tin-u2" aria-label="Second reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.8"><output class="math-label" for="tin-u2">0.80</output></label>
         </div>
-        <figcaption id="point-caption" aria-live="polite" aria-atomic="true">0.6 + 0.8 = 1.4, yet 0.6² + 0.8² = 1. Even here, treating interference as noise achieves sum capacity on every channel with this pair.</figcaption>
+        <div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
+          <button type="button" aria-controls="point-caption" aria-pressed="false" data-u="0.2">2009 line</button>
+          <button type="button" aria-controls="point-caption" aria-pressed="true" data-u="0.6">2026 arc</button>
+          <button type="button" aria-controls="point-caption" aria-pressed="false" data-u="0.8">Outside</button>
+        </div>
+        <figcaption id="point-caption" aria-live="polite" aria-atomic="true">
+          <span data-point="0.2" hidden><span class="math-inline"><math><mrow><mn>0.2</mn><mo>+</mo><mn>0.8</mn><mo>=</mo><mn>1</mn></mrow></math>.</span> On this line, the 2009 result already guarantees that treating interference as noise achieves sum capacity.</span>
+          <span data-point="0.6"><span class="math-inline"><math><mrow><mn>0.6</mn><mo>+</mo><mn>0.8</mn><mo>=</mo><mn>1.4</mn></mrow></math>,</span> yet <span class="math-inline"><math><mrow><msup><mn>0.6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.8</mn><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>.</span> Even here, treating interference as noise achieves sum capacity on every channel with this pair.</span>
+          <span data-point="0.8" hidden><span class="math-inline"><math><mrow><msup><mn>0.8</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.8</mn><mn>2</mn></msup><mo>=</mo><mn>1.28</mn></mrow></math>.</span> For this pair, the two channels in Section 03 give opposite answers.</span>
+          <span id="tin-evaluation" hidden><math><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>=</mo><mn id="tin-total">1</mn><mrow id="tin-comparison"><mo id="tin-relation">=</mo><mn>1</mn></mrow></math>. <span id="tin-conclusion"></span></span>
+        </figcaption>
       </figure>
     </div>
 
@@ -142,7 +157,7 @@
         <div>
           <h2 id="history-title">2009 · Three teams, one triangle</h2>
           <p>Two transmitters send independent messages at the same time. Each receiver hears both. With independent full-power Gaussian codebooks, each receiver can simply decode its own message and treat the other signal as noise. We call this strategy TIN.</p>
-          <p class="explain">Three teams independently showed that TIN achieves the largest possible sum rate whenever <span class="math">u₁ + u₂ ≤ 1</span>. All three papers appeared in <em>IEEE Transactions on Information Theory</em> in 2009. Their common sufficient condition left open what happens beyond the triangle.</p>
+          <p class="explain">Three teams independently showed that TIN achieves the largest possible sum rate whenever <span class="math-inline"><math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mn>2</mn></msub><mo>≤</mo><mn>1</mn></mrow></math>.</span> All three papers appeared in <em>IEEE Transactions on Information Theory</em> in 2009. Their common sufficient condition left open what happens beyond the triangle.</p>
         </div>
       </div>
       <div class="section-body">
@@ -160,7 +175,7 @@
             <span>July 2009 · pp. 3032–3050</span>
           </a>
         </div>
-        <p class="callout">If we know only <span class="math">u₁</span> and <span class="math">u₂</span>, when can we guarantee that TIN achieves sum capacity on <em>every</em> channel with those two values?</p>
+        <p class="callout">If we know only <math><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math> and <span class="math-inline"><math><mrow><msub><mi>u</mi><mn>2</mn></msub></mrow></math>,</span> when can we guarantee that TIN achieves sum capacity on <em>every</em> channel with those two values?</p>
       </div>
     </section>
     <section id="result" data-nav="Quarter disk" aria-labelledby="result-title">
@@ -175,9 +190,9 @@
         <div class="columns">
           <div class="formula">
             <span class="label">The reduced parameters</span>
-            <span class="math"><math aria-label="u₁ = |h₂₁| (1 + h₁₂² P₂)"><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mo>|</mo><msub><mi>h</mi><mn>21</mn></msub><mo>|</mo><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>12</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>2</mn></msub><mo>)</mo></math></span>
-            <span class="math"><math aria-label="u₂ = |h₁₂| (1 + h₂₁² P₁)"><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mo>|</mo><msub><mi>h</mi><mn>12</mn></msub><mo>|</mo><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>21</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>1</mn></msub><mo>)</mo></math></span>
-            <p>Here P₁ and P₂ are the transmit powers, and <i>h</i><sub>ij</sub> is the gain from transmitter <i>j</i> to receiver <i>i</i>. Each receiver has unit noise variance.</p>
+            <span class="math"><math aria-label="u₁ = |h₂₁| (1 + h₁₂² P₂)"><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mrow><mo fence="true" form="prefix">|</mo><msub><mi>h</mi><mn>21</mn></msub><mo fence="true" form="postfix">|</mo></mrow><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>12</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>2</mn></msub><mo>)</mo></math></span>
+            <span class="math"><math aria-label="u₂ = |h₁₂| (1 + h₂₁² P₁)"><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mrow><mo fence="true" form="prefix">|</mo><msub><mi>h</mi><mn>12</mn></msub><mo fence="true" form="postfix">|</mo></mrow><mo>(</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mn>21</mn><mn>2</mn></msubsup><msub><mi>P</mi><mn>1</mn></msub><mo>)</mo></math></span>
+            <p>Here <math><mrow><msub><mi>P</mi><mn>1</mn></msub></mrow></math> and <math><mrow><msub><mi>P</mi><mn>2</mn></msub></mrow></math> are the transmit powers, and <math><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> is the gain from transmitter <math><mrow><mi>j</mi></mrow></math> to receiver <span class="math-inline"><math><mrow><mi>i</mi></mrow></math>.</span> Each receiver has unit noise variance.</p>
           </div>
           <div class="formula dark">
             <span class="label">Theorem 1 · Necessary and sufficient</span>
@@ -185,7 +200,7 @@
             <p>We prove that TIN achieves sum capacity on every channel with the given pair if and only if the pair lies in this quarter disk, including its boundary.</p>
           </div>
         </div>
-        <p class="explain">Fix <span class="math">u₂ = 0.8</span>. The 2009 triangle takes us up to <span class="math">u₁ = 0.2</span>. The quarter disk takes us all the way to <span class="math">u₁ = 0.6</span>. For any point outside the disk, we can construct a channel with that pair on which the users do strictly better by taking turns.</p>
+        <p class="explain">Fix <span class="math-inline"><math><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>0.8</mn></mrow></math>.</span> The 2009 triangle takes us up to <span class="math-inline"><math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0.2</mn></mrow></math>.</span> The quarter disk takes us all the way to <span class="math-inline"><math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0.6</mn></mrow></math>.</span> For any point outside the disk, we can construct a channel with that pair on which the users do strictly better by taking turns.</p>
         <details>
           <summary>How do we prove the two directions?</summary>
           <p>One transmitter’s signal carries information at its own receiver and creates interference at the other. We compare the entropy changes at the two receivers when we move away from Gaussian signaling. A sequence of rotations in a higher-dimensional space makes the intermediate terms cancel. The resulting sum-rate bound matches TIN throughout the quarter disk.</p>
@@ -198,7 +213,7 @@
         <span class="section-number">03</span>
         <div>
           <h2 id="outside-title">Same point. Two different answers.</h2>
-          <p>Take <span class="math">(u₁, u₂) = (0.8, 0.8)</span>. Its squared distance from the origin is 1.28, so the point lies outside the quarter disk. Consider two symmetric channels. In each, both users have the same power P and both cross-gains have magnitude |h|.</p>
+          <p>Take <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>0.8</mn><mo>,</mo><mn>0.8</mn><mo stretchy="false">)</mo></mrow></math>.</span> Its squared distance from the origin is <span class="math-inline"><math><mrow><mn>1.28</mn></mrow></math>,</span> so the point lies outside the quarter disk. Consider two symmetric channels. In each, both users have the same power <math><mrow><mi>P</mi></mrow></math> and both cross-gains have magnitude <span class="math-inline"><math><mrow><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" fence="true" form="postfix">|</mo></mrow></mrow></math>.</span></p>
         </div>
       </div>
       <div class="section-body">
@@ -206,21 +221,21 @@
           <article class="channel">
             <span class="label">Channel A · Appendix B, Eq. (81)</span>
             <h3>Time division beats TIN</h3>
-            <div class="params"><span class="math">|h| = 2/3</span><span class="math">P = 9/20</span><span class="math">B = 6/5</span></div>
+            <div class="params"><span class="math"><math><mrow><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>3</mn></mrow></math></span><span class="math"><math><mrow><mi>P</mi><mo>=</mo><mn>9</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>20</mn></mrow></math></span><span class="math"><math><mrow><mi>B</mi><mo>=</mo><mn>6</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>5</mn></mrow></math></span></div>
             <p>Each user transmits alone for half the time at twice its usual power. This gives a strictly higher sum rate than treating interference as noise.</p>
           </article>
           <article class="channel">
             <span class="label">Channel B · Theorem 2, Eq. (9)</span>
             <h3>TIN achieves sum capacity</h3>
-            <div class="params"><span class="math">|h| = 2/5</span><span class="math">P = 25/4</span><span class="math">B = 2</span></div>
+            <div class="params"><span class="math"><math><mrow><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>5</mn></mrow></math></span><span class="math"><math><mrow><mi>P</mi><mo>=</mo><mn>25</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>4</mn></mrow></math></span><span class="math"><math><mrow><mi>B</mi><mo>=</mo><mn>2</mn></mrow></math></span></div>
             <p>Both users transmit at full power at the same time. Each receiver decodes only its own message. No strategy can improve their sum rate.</p>
           </article>
         </div>
-        <p class="explain">Both channels give <span class="math">u = |h|B = 0.8</span>, where <span class="math">B = 1 + h²P</span>. The pair alone cannot distinguish them. This is why the word <strong>every</strong> matters in Theorem 1.</p>
+        <p class="explain">Both channels give <span class="math-inline"><math><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" fence="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" fence="true" form="postfix">|</mo></mrow><mi>B</mi><mo>=</mo><mn>0.8</mn></mrow></math>,</span> where <span class="math"><math><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mi>P</mi></mrow></math></span>. The pair alone cannot distinguish them. This is why the word <strong>every</strong> matters in Theorem 1.</p>
         <details>
           <summary>Check the two channels by hand</summary>
-          <p>In Channel A, time division beats TIN because <span class="math">2u²/B = 16/15 &gt; 1</span>. In Channel B, the two sufficient conditions of Theorem 2 coincide and give <span class="math">u²/B + u² = 24/25 &lt; 1</span>.</p>
-          <p>More generally, let <span class="math">B₁ = 1 + h₁₂² P₂</span> and <span class="math">B₂ = 1 + h₂₁² P₁</span>. Theorem 2 guarantees sum capacity with TIN whenever both <span class="math">u₁²/B₁ + u₂² ≤ 1</span> and <span class="math">u₁² + u₂²/B₂ ≤ 1</span> hold. These sufficient conditions leave some individual channels undecided.</p>
+          <p>In Channel A, time division beats TIN because <span class="math-inline"><math><mrow><mn>2</mn><msup><mi>u</mi><mn>2</mn></msup><mo lspace="0.05em" rspace="0.05em">/</mo><mi>B</mi><mo>=</mo><mn>16</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>15</mn><mo>&gt;</mo><mn>1</mn></mrow></math>.</span> In Channel B, the two sufficient conditions of Theorem 2 coincide and give <span class="math-inline"><math><mrow><msup><mi>u</mi><mn>2</mn></msup><mo lspace="0.05em" rspace="0.05em">/</mo><mi>B</mi><mo>+</mo><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mn>24</mn><mo lspace="0.05em" rspace="0.05em">/</mo><mn>25</mn><mo>&lt;</mo><mn>1</mn></mrow></math>.</span></p>
+          <p>More generally, let <math><mrow><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mrow><mn>12</mn></mrow><mn>2</mn></msubsup><msub><mi>P</mi><mn>2</mn></msub></mrow></math> and <span class="math-inline"><math><mrow><msub><mi>B</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><msubsup><mi>h</mi><mrow><mn>21</mn></mrow><mn>2</mn></msubsup><msub><mi>P</mi><mn>1</mn></msub></mrow></math>.</span> Theorem 2 guarantees sum capacity with TIN whenever both <math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo lspace="0.05em" rspace="0.05em">/</mo><msub><mi>B</mi><mn>1</mn></msub><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math> and <math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo lspace="0.05em" rspace="0.05em">/</mo><msub><mi>B</mi><mn>2</mn></msub><mo>≤</mo><mn>1</mn></mrow></math> hold. These sufficient conditions leave some individual channels undecided.</p>
         </details>
       </div>
     </section>
@@ -267,7 +282,7 @@
       </div>
       <h2 id="tin-note-title"><a href="/projects/tin-beyond-the-quarter-disk/">TIN beyond the quarter disk</a></h2>
       <div class="tin-classification">
-        <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with <math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>&gt;</mo><mn>1</mn></mrow></math>.</span></p>
+        <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with <math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <span class="math-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>&gt;</mo><mn>1</mn></mrow></math>.</span></p>
         <table class="tin-iff" aria-label="TIN optimality outside the closed quarter disk for positive reduced parameters">
           <thead>
             <tr><th scope="col">Class</th><th scope="col">Necessary and sufficient condition</th></tr>
@@ -275,23 +290,80 @@
           <tbody>
             <tr>
               <th scope="row">Some</th>
-              <td aria-label="The smaller coordinate is less than one or the larger coordinate is less than the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mrow></math></span> <span><b>or</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+              <td aria-label="The smaller coordinate is less than one or the larger coordinate is less than the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mrow></math></span> <span><b>or</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>&lt;</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
             </tr>
             <tr>
               <th scope="row">None</th>
-              <td aria-label="The smaller coordinate is at least one and the larger coordinate is at least the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow></math></span> <span><b>and</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
+              <td aria-label="The smaller coordinate is at least one and the larger coordinate is at least the square root of e"><span><math><mrow><mi>min</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow></math></span> <span><b>and</b> <math><mrow><mi>max</mi><mo stretchy="false">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></td>
             </tr>
           </tbody>
         </table>
         <p class="tin-meaning"><strong>Some</strong> means TIN achieves sum capacity on some but not all compatible channels. <strong>None</strong> rules it out for all of them.</p>
       </div>
     </div>
-    <img class="tin-note-plot" src="/assets/tin-regions.svg?v=09be0d71b615" width="360" height="340" alt="The proposed three regions, with the universal quarter disk in dark green.">
+    <div class="tin-note-plot"><svg class="tin-region-chart" xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" role="img" aria-labelledby="regions-title regions-desc">
+    <title id="regions-title">Proposed regions of TIN optimality for fixed reduced parameters</title>
+    <desc id="regions-desc">TIN is optimal on every compatible channel in the closed unit quarter disk. In the pale region it is optimal on some but not all. The hatched region includes its stepped boundary, where the smaller coordinate is at least one and the larger is at least the square root of e. No compatible channel there, or on either axis past one, is TIN-optimal.</desc>
+    <defs>
+      <pattern id="clay-lines" width="7" height="7" patternUnits="userSpaceOnUse">
+        <path d="M-1 1 1-1 M0 7 7 0 M6 8 8 6" fill="none" stroke="#bd785e" stroke-opacity=".55" stroke-width="1"/>
+      </pattern>
+      <!-- The staircase turns at (1, sqrt(e)), (sqrt(e), sqrt(e)) and (sqrt(e), 1). -->
+      <path id="none" d="M183 28H318V163H270.577372V75.422628H183Z"/>
+    </defs>
+
+    <!-- x = 48 + 135 u1, y = 298 - 135 u2. -->
+    <rect x="48" y="28" width="270" height="270" fill="#e0f0eb"/>
+    <use href="#none" fill="#f9e9dc"/>
+    <use href="#none" fill="url(#clay-lines)"/>
+    <g fill="none">
+      <path d="M48 28H318V298" stroke="#9faea5"/>
+      <path d="M48 75.422628H183 M48 163H270.577372 M183 75.422628V298 M270.577372 163V298"
+            stroke="#82a79c" stroke-width="1.1" stroke-dasharray="3 4"/>
+      <path d="M183 28V75.422628H270.577372V163H318" stroke="#913d24" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <path d="M48 298V163A135 135 0 0 1 183 298Z" fill="#155f59"/>
+    <path d="M48 163A135 135 0 0 1 183 298" fill="none" stroke="#0b4642" stroke-width="2.5"/>
+
+    <!-- The unit intercepts belong to the disk. The open axis tails belong to None. -->
+    <g fill="none">
+      <path d="M42 28H48 M42 75.422628H48 M42 163H48 M183 298V304 M270.577372 298V304 M318 298V304"
+            stroke="#422e27" stroke-width="1.4"/>
+      <path d="M48 163V298H183" stroke="#0b4642" stroke-width="2.5"/>
+      <path d="M48 28V163 M183 298H318" stroke="#913d24" stroke-width="3.5"/>
+    </g>
+    <g fill="#0b4642" stroke="#fffbf7" stroke-width="1.5">
+      <circle cx="48" cy="163" r="4.2"/>
+      <circle cx="183" cy="298" r="4.2"/>
+    </g>
+    <g class="math-label" font-size="18" fill="#422e27">
+      <g text-anchor="end">
+        <text x="35" y="34">2</text>
+        <path d="M11 76l3 -2 4 8 5 -14h13" stroke="currentColor" fill="none" stroke-width="1.4"/>
+        <text x="35" y="81.422628"><tspan>𝑒</tspan></text>
+        <text x="35" y="169">1</text>
+        <text x="37" y="316">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="183" y="324">1</text>
+        <path d="M258 319l3 -2 4 8 5 -14h13" stroke="currentColor" fill="none" stroke-width="1.4"/>
+        <text x="276" y="324">𝑒</text>
+        <text x="318" y="324">2</text>
+        <text x="341" y="303" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">1</tspan></text>
+        <text x="48" y="15" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">2</tspan></text>
+      </g>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="103" y="251" fill="#fff">Every</text>
+      <text x="115" y="124" fill="#155f59">Some</text>
+      <text x="250.5" y="57" fill="#80351e" stroke="#f9e9dc" stroke-width="6" stroke-linejoin="round" paint-order="stroke">None</text>
+    </g>
+  </svg></div>
     <div class="tin-note-facts">
-      <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if <span class="tin-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>,</span> including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
-      <p><a href="/projects/tin-beyond-the-quarter-disk/#symmetric">Symmetric channels</a> · As the cross-gain magnitude <math><mrow><mi>g</mi></mrow></math> tends to zero, the logarithmic test matches the TIN power threshold to first order, <span class="tin-inline"><math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msqrt class="tin-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo lspace="0.05em" rspace="0.05em">/</mo><msup><mi>g</mi><mn>3</mn></msup></mrow></math>.</span></p>
+      <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if <span class="math-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>,</span> including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
+      <p><a href="/projects/tin-beyond-the-quarter-disk/#symmetric">Symmetric channels</a> · As the cross-gain magnitude <math><mrow><mi>g</mi></mrow></math> tends to zero, the logarithmic test matches the TIN power threshold to first order, <span class="math-inline"><math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo lspace="0.05em" rspace="0.05em">/</mo><msup><mi>g</mi><mn>3</mn></msup></mrow></math>.</span></p>
       <p><a href="/projects/tin-beyond-the-quarter-disk/#weights">Unequal gains</a> · An exact test for the two weighted entropy comparisons gives a sufficient condition for TIN optimality.</p>
-      <p><a href="/projects/tin-beyond-the-quarter-disk/#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math> and <span class="tin-inline"><math><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math>,</span> where every two-level choice fails.</p>
+      <p><a href="/projects/tin-beyond-the-quarter-disk/#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math> and <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math>,</span> where every two-level choice fails.</p>
     </div>
     <div class="tin-note-end">
       <p>The curators have not verified these extensions or proofs. <a href="/projects/tin-beyond-the-quarter-disk/#lean">What Lean checked</a></p>

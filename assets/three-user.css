@@ -352,7 +352,7 @@
   .verified > span:last-child { margin-left: 0; }
   .cost-stat { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
-@media (max-width: 720px) {
+@media (max-width: 840px) {
   .main-result, .result-grid, .equations, .joint-grid, .resources, .decoders, .demo-foot {
     grid-template-columns: 1fr;
   }

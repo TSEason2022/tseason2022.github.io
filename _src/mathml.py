@@ -1,11 +1,11 @@
-"""Static MathML for the TIN supplement. The normal build only reads the cache."""
+"""Static MathML for research pages. The normal build only reads the cache."""
 from functools import lru_cache
 import json
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
 
-DIRECTORY = Path(__file__).resolve().parent / "templates/supplements/tin-beyond-the-quarter-disk"
+DIRECTORY = Path(__file__).resolve().parent
 CACHE = DIRECTORY / "formulas.json"
 TEX = re.compile(r"\\\((.+?)\\\)([,.]?)|\\\[(.+?)\\\]")
 
@@ -21,10 +21,10 @@ def typeset(source):
         expr = (inline or display).strip()
         if expr not in formulas():
             raise ValueError(f"Missing MathML for {expr!r}. Refresh formulas per _src/README.md.")
-        style = ' class="tin-display"' if display else ''
+        style = ' class="math-display"' if display else ''
         math = f'<math{style}>{formulas()[expr]}</math>'
         if punctuation:
-            return f'<span class="tin-inline">{math}{punctuation}</span>'
+            return f'<span class="math-inline">{math}{punctuation}</span>'
         return math
 
     return TEX.sub(replace, source)
@@ -51,7 +51,7 @@ def convert_formula(tex):
             node.set("rspace", "0.05em")
         elif node.tag == "msqrt" and "".join(node.itertext()) == "e":
             # Reserve the height of a capital so the bar clears the italic e.
-            node.set("class", "tin-root")
+            node.set("class", "math-root")
             node[0].insert(0, ET.Element("mspace", height="0.65em"))
             node[0].append(ET.Element("mspace", width="0.06em"))
         elif node.text == "-":
@@ -60,8 +60,12 @@ def convert_formula(tex):
 
 
 if __name__ == "__main__":
-    expressions = {(m[1] or m[3]).strip() for path in DIRECTORY.glob("*.html")
-                   for m in TEX.finditer(path.read_text(encoding="utf-8"))}
+    sources = [path.read_text(encoding="utf-8") for path in DIRECTORY.rglob("*.html")]
+    for record in json.loads((DIRECTORY / "publications.json").read_text(encoding="utf-8")):
+        sources.extend(record.get("card_highlights", ()))
+        sources.extend(record.get(key, "") for key in ("intro", "summary"))
+    expressions = {(m[1] or m[3]).strip() for source in sources for m in TEX.finditer(source)}
+    expressions.update({"(n,n-1)", "(n,n-2)"})  # also appear in the QRAC title
     data = {expr: convert_formula(expr) for expr in sorted(expressions)}
     CACHE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Prepared {len(data)} formulas.")

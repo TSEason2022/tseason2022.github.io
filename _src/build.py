@@ -9,7 +9,7 @@ from textwrap import indent
 from pathlib import Path
 from urllib.parse import urljoin
 
-from tin_math import typeset
+from mathml import typeset
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -98,6 +98,7 @@ def common(p):
     # Keep short mathematical expressions together without changing metadata.
     heading = re.sub(r"\(n, n−[12]\)|(?:Two|Three)-User|Remote-Sensing",
                      r'<span class="parameter">\g<0></span>', info["title"])
+    heading = re.sub(r"\(n, n−([12])\)", lambda m: r"\((n,n-" + m[1] + r")\)", heading)
     lead = f'<strong>{escape(p["answer"])}</strong> ' if p.get("answer") else ""
     return dict(info, heading=heading, synopsis=lead + p.get("summary", ""),
                 bibtex=escape(bibtex(p)), path=slug_path(p))
@@ -124,9 +125,11 @@ def supplement(p, template, **fields):
     cases = SRC / "templates" / "supplements" / slug / "cases.html"
     if cases.is_file():
         fields["cases"] = read(cases)
+    if slug == "tin-beyond-the-quarter-disk":
+        fields["regions"] = read(ROOT / "assets/tin-regions.svg")
     html = render(f"supplements/{slug}/{template}", path=f"/projects/{slug}/",
                   parent=slug_path(p), **fields)
-    return typeset(html) if slug == "tin-beyond-the-quarter-disk" else html
+    return html
 
 
 def card(p, newest):
@@ -290,12 +293,15 @@ def main():
         if "supplement" in paper:
             target = ROOT / "projects" / paper["supplement"] / "index.html"
             pages[target] = supplement(paper, "index", origin=ORIGIN.rstrip("/"))
-    # Tie each supplemental asset URL to its contents so updates render together.
-    assets = ("supplements.css", "tin-project.css", "tin-demo.js", "tin-regions.svg")
+    # Version local styles and scripts together with the markup they target.
+    assets = [p.name for p in (ROOT / "assets").iterdir() if p.suffix in (".css", ".js")]
     versions = {name: hashlib.sha256((ROOT / "assets" / name).read_bytes()).hexdigest()[:12]
                 for name in assets}
     stale = []
     for path, html in pages.items():
+        # Keep literal titles, scholarly metadata and JSON-LD out of the typesetter.
+        head, body = html.split("</head>", 1)
+        html = head + "</head>" + typeset(body)
         for name, version in versions.items():
             html = html.replace(f'"/assets/{name}"', f'"/assets/{name}?v={version}"')
         html = re.sub(r"(<\!doctype html>)", r"\1\n" + NOTICE, html, count=1, flags=re.I) + "\n"

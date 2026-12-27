@@ -1,0 +1,67 @@
+/* OFL licenses and attribution are next to the local fonts. */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Research Math";
+  src: url("fonts/research-math.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --math: "Research Math", "STIX Two Math", "Cambria Math", math;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body math, body .math-label, body svg .math-label, body svg .math-label tspan {
+  font-family: var(--math);
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+body math { font-size: 1.13em; color: inherit; }
+body :is(.math, .math-inline, .parameter) { overflow-wrap: normal; }
+body :is(.math-inline, .parameter) { white-space: nowrap; }
+body .math { font-family: var(--math); font-weight: 400; font-style: normal; }
+body :is(.math, .formula > .math, .tin-iff, .cost-stat, .corner, .equations) math { font-size: 1em; }
+body :is(.paper-title, h1, h2, h3) math { font-size: 1.01em; }
+.math-display, .formula > .math > math { math-style: normal; }
+.math-root { font-size: .83em; }
+.math-root > mrow { font-size: 1.205em; }
+.tin-project .tin-label, .tin-tag, .tin-iff thead th, .tin-iff td b { font-family: var(--sans); }
+.tin-project .tin-eq { font-family: var(--serif); }
+
+/* Preserve the publication list and the color language of each project. */
+body.font-body { font-family: var(--sans); }
+.research-hero .hero-principle { font-family: var(--serif); }
+.publication-card .highlights { line-height: 1.75; }
+.publication-card .highlights math { font-size: 1.21em; }
+.publication-card .paper-title { line-height: 1.44; }
+[data-project] :is(h1,h2) { text-wrap: balance; }
+[data-project] .hero h1 { font-family: var(--serif); font-weight: 560; line-height: 1.12; }
+[data-project] .section-head h2 { font-family: var(--serif); font-weight: 570; line-height: 1.19; }
+[data-project] .hero-art figcaption { line-height: 1.68; }
+[data-project] .hero-art math { font-size: 1.16em; }
+[data-project] :is(.math, .formula, .message) math { font-size: 1em; }
+[data-project] .math-display { math-style: normal; }
+.tin-note .tin-iff math, .tin-project .tin-iff math { font-size: 1em; }
+:is(.skip,.skip-link):not(:focus) { clip-path: inset(50%); }

@@ -36,9 +36,9 @@
         <p>We split the input into spatial tiles and keep the neighboring pixels each tile needs at its edges. We also split the filters by output channel. Each worker runs an ordinary real-valued convolution on its encoded inputs.</p>
       </div>
       <div class="formula dark">
-        <span class="label">Recovery threshold · ℓ = 2</span>
+        <span class="label">Recovery threshold · \(\ell=2\)</span>
         <span class="math"><math aria-label="delta equals k A times k B divided by four"><mi>δ</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>A</mi></msub><msub><mi>k</mi><mi>B</mi></msub></mrow><mn>4</mn></mfrac></math></span>
-        <p>For <i>k</i><sub>A</sub> spatial partitions and <i>k</i><sub>B</sub> output-channel partitions, any admissible set of δ workers suffices under the construction’s distinct-point and full-rank conditions.</p>
+        <p>For \(k_A\) spatial partitions and \(k_B\) output-channel partitions, any admissible set of \(\delta\) workers suffices under the construction’s distinct-point and full-rank conditions.</p>
       </div>
     </div>
     <details>
