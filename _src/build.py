@@ -108,10 +108,17 @@ def highlights(p, synopsis):
         paragraphs = [p.get("intro", ""), synopsis]
     else:
         return ""
-    if p.get("card_note"):
-        paragraphs = [*paragraphs, p["card_note"]]
     body = "\n".join("  <p>" + t + "</p>" if t else "" for t in paragraphs)
     return '<div class="highlights">\n' + body + '\n</div>'
+
+
+def supplement(p, template, **fields):
+    """Related material has its own page and never enters the publication catalog."""
+    slug = p.get("supplement")
+    if not slug:
+        return ""
+    return render(f"supplements/{slug}/{template}", path=f"/projects/{slug}/",
+                  parent=slug_path(p), **fields)
 
 
 def card(p, newest):
@@ -130,9 +137,11 @@ def card(p, newest):
     # Preserve line breaks when the parent template indents the entire card.
     info = common(p)
     info["bibtex"] = info["bibtex"].replace("\n", "&#10;")
-    return render("card", **info, byline=byline(p["authors"], True), meta=meta,
-                  doi=doi_line, highlights=highlights(p, info["synopsis"]),
-                  resources="\n".join(actions))
+    article = render("card", **info, byline=byline(p["authors"], True), meta=meta,
+                     doi=doi_line, highlights=highlights(p, info["synopsis"]),
+                     resources="\n".join(actions))
+    note = supplement(p, "card", anchor=p.get("supplement"), heading="h4")
+    return article + ("\n" + note if note else "")
 
 
 def group(kind, papers):
@@ -212,6 +221,9 @@ def project(p, following):
         local.append(f'<link rel="stylesheet" href="/assets/{slug}.css">')
     if (ROOT / "assets" / (slug + ".js")).is_file():
         local.append(f'<script defer src="/assets/{slug}.js"></script>')
+    companion = supplement(p, "card", anchor="lean", heading="h2")
+    if companion:
+        local.append('<link rel="stylesheet" href="/assets/supplements.css">')
     sources = []
     for i, (label, url, note) in enumerate(p["resources"], 1):
         sources.append(f'<li><span class="index">{i:02}</span><div>'
@@ -242,6 +254,7 @@ def project(p, following):
                   note=note, actions="\n".join(actions), figure="" if inline else figure,
                   layout=" paper-intro" if inline else "",
                   nav="\n".join(nav),
+                  supplement="\n" + indent(companion, "  ") if companion else "",
                   sections=sections, number=f"{len(links):02}", reference=ref, links="\n".join(sources),
                   next_path=slug_path(following), next_short=escape(following["short"]))
 
@@ -256,12 +269,19 @@ def main():
             raise ValueError("Duplicate " + field)
     if any(not re.fullmatch("[a-z0-9-]+", p["slug"]) or p["kind"] not in GROUPS for p in papers):
         raise ValueError("Invalid publication slug or kind")
+    supplements = [p["supplement"] for p in papers if "supplement" in p]
+    if len(set(supplements)) != len(supplements) or any(
+            not re.fullmatch("[a-z0-9-]+", slug) for slug in supplements):
+        raise ValueError("Supplement slugs must be unique URL segments")
     groups = "\n\n".join(group(kind, papers) for kind in GROUPS)
     home = render("home", cards=groups)
     pages = {ROOT / "index.html": home}
     for index, paper in enumerate(papers):
         target = ROOT / "papers" / paper["slug"] / "index.html"
         pages[target] = project(paper, papers[(index + 1) % len(papers)])
+        if "supplement" in paper:
+            target = ROOT / "projects" / paper["supplement"] / "index.html"
+            pages[target] = supplement(paper, "index", origin=ORIGIN.rstrip("/"))
     stale = []
     for path, html in pages.items():
         html = re.sub(r"(<\!doctype html>)", r"\1\n" + NOTICE, html, count=1, flags=re.I) + "\n"

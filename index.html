@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/assets/utilities.css">
   <link rel="stylesheet" href="/assets/home.css">
   <link rel="stylesheet" href="/assets/publications.css">
+  <link rel="stylesheet" href="/assets/supplements.css">
   <script defer src="/assets/site.js"></script>
   <script defer src="/assets/home.js"></script>
 </head>
@@ -279,7 +280,6 @@
               <div class="highlights">
                 <p><a href="https://doi.org/10.1109/TIT.2008.2009793">Shang, Kramer &amp; Chen</a>, <a href="https://doi.org/10.1109/TIT.2008.2009807">Motahari &amp; Khandani</a>, and <a href="https://doi.org/10.1109/TIT.2009.2021380">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class="parameter">u₁ + u₂ ≤ 1</strong>.</p>
                 <p><strong>17 years later, we prove the exact region is a quarter disk.</strong> With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class="parameter">(u₁, u₂)</span> if and only if <strong class="parameter">u₁² + u₂² ≤ 1</strong>.</p>
-                <p><span class="companion-links"><strong>AI-generated supplement</strong><a class="lean-pass" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/TIN-Lean.zip"><span aria-hidden="true">↓</span> Lean 4 package (ZIP)</a><a href="/papers/noisy-interference/#lean">Scope of checks <span aria-hidden="true">↗</span></a></span></p>
               </div>
               <div class="action-buttons" aria-label="Resources for Noisy interference">
                 <a href="/papers/noisy-interference/" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Project page <span aria-hidden="true">↗</span></a>
@@ -290,6 +290,25 @@
               </div>
               <template class="entry">@misc{tan2026noisy,&#10;  title={An Exact Universal Noisy-Interference Region in Reduced Parameters for the Two-User {Gaussian} Interference Channel},&#10;  author={Tan, Shuo and Jafar, Syed A.},&#10;  year={2026},&#10;  eprint={2612.33640},&#10;  archivePrefix={arXiv},&#10;  primaryClass={cs.IT},&#10;  url={https://arxiv.org/abs/2612.33640}&#10;}</template>
             </article>
+            <aside id="tin-beyond-the-quarter-disk" class="tin-note" aria-labelledby="tin-note-title">
+              <div class="tin-note-body">
+                <div class="tin-kicker">
+                  <span class="tin-tag">AI-assisted material</span>
+                  <span>Supplement to arXiv:2612.33640</span>
+                </div>
+                <h4 id="tin-note-title"><a href="/projects/tin-beyond-the-quarter-disk/">TIN beyond the quarter disk</a></h4>
+                <p>At <strong class="parameter">(u₁, u₂) = (1, 1)</strong>, TIN can achieve sum capacity on one channel and lose to time division on another. Outside the quarter disk, this AI-generated supplement proposes an exact test for whether TIN is optimal on <strong>some</strong> compatible channels or <strong>none</strong>.</p>
+              </div>
+              <img class="tin-note-plot" src="/assets/tin-regions.svg" width="360" height="340" alt="The proposed three regions, with the universal quarter disk in dark green.">
+              <div class="tin-note-end">
+                <p>The curators have not verified these extensions or proofs. <a href="/projects/tin-beyond-the-quarter-disk/#lean">What Lean checked</a></p>
+                <div class="tin-links" role="group" aria-label="Supplemental resources">
+                  <a class="tin-main" href="/projects/tin-beyond-the-quarter-disk/">Project page <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/Tan-Jafar-Beyond-the-Quarter-Disk.pdf">Supplemental PDF <span aria-hidden="true">↓</span></a>
+                  <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/TIN-Lean.zip">Lean 4 ZIP <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+            </aside>
             <article class="publication-card" id="three-user-preprint" aria-labelledby="title-three-user">
               <h4 class="paper-title" id="title-three-user"><a class="title-link" href="/papers/three-user/">The Upload–Broadcast Cost Region of <span class="parameter">Three-User</span> Linear Computation</a></h4>
               <div class="authors-section">

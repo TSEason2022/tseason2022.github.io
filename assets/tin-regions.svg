@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" role="img" aria-labelledby="regions-title regions-desc">
+  <title id="regions-title">Proposed regions of TIN optimality for fixed reduced parameters</title>
+  <desc id="regions-desc">TIN is optimal on every compatible channel in the closed unit quarter disk. In the pale region it is optimal on some but not all. The hatched region includes its stepped boundary, where the smaller coordinate is at least one and the larger is at least the square root of e. No compatible channel there, or on either axis past one, is TIN-optimal.</desc>
+  <defs>
+    <pattern id="clay-lines" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1 M0 7 7 0 M6 8 8 6" fill="none" stroke="#bd785e" stroke-opacity=".55" stroke-width="1"/>
+    </pattern>
+    <!-- The staircase turns at (1, sqrt(e)), (sqrt(e), sqrt(e)) and (sqrt(e), 1). -->
+    <path id="none" d="M183 28H318V163H270.577372V75.422628H183Z"/>
+  </defs>
+
+  <!-- x = 48 + 135 u1, y = 298 - 135 u2. -->
+  <rect x="48" y="28" width="270" height="270" fill="#e0f0eb"/>
+  <use href="#none" fill="#f9e9dc"/>
+  <use href="#none" fill="url(#clay-lines)"/>
+  <g fill="none">
+    <path d="M48 28H318V298" stroke="#9faea5"/>
+    <path d="M48 75.422628H183 M48 163H270.577372 M183 75.422628V298 M270.577372 163V298"
+          stroke="#82a79c" stroke-width="1.1" stroke-dasharray="3 4"/>
+    <path d="M183 28V75.422628H270.577372V163H318" stroke="#913d24" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <path d="M48 298V163A135 135 0 0 1 183 298Z" fill="#155f59"/>
+  <path d="M48 163A135 135 0 0 1 183 298" fill="none" stroke="#0b4642" stroke-width="2.5"/>
+
+  <!-- The unit intercepts belong to the disk. The open axis tails belong to None. -->
+  <g fill="none">
+    <path d="M42 28H48 M42 75.422628H48 M42 163H48 M183 298V304 M270.577372 298V304 M318 298V304"
+          stroke="#422e27" stroke-width="1.4"/>
+    <path d="M48 163V298H183" stroke="#0b4642" stroke-width="2.5"/>
+    <path d="M48 28V163 M183 298H318" stroke="#913d24" stroke-width="3.5"/>
+  </g>
+  <g fill="#0b4642" stroke="#fffbf7" stroke-width="1.5">
+    <circle cx="48" cy="163" r="4.2"/>
+    <circle cx="183" cy="298" r="4.2"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#422e27">
+    <g text-anchor="end">
+      <text x="35" y="34">2</text>
+      <text x="35" y="81.422628">√<tspan font-style="italic">e</tspan></text>
+      <text x="35" y="169">1</text>
+      <text x="37" y="316">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="183" y="324">1</text>
+      <text x="270.577372" y="324">√<tspan font-style="italic">e</tspan></text>
+      <text x="318" y="324">2</text>
+      <text x="341" y="303" font-size="21"><tspan font-style="italic">u</tspan><tspan dy="5" font-size="14">1</tspan></text>
+      <text x="48" y="15" font-size="21"><tspan font-style="italic">u</tspan><tspan dy="5" font-size="14">2</tspan></text>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="103" y="251" fill="#fff">Every</text>
+    <text x="115" y="124" fill="#155f59">Some</text>
+    <text x="250.5" y="57" fill="#80351e" stroke="#f9e9dc" stroke-width="6" stroke-linejoin="round" paint-order="stroke">None</text>
+  </g>
+</svg>
