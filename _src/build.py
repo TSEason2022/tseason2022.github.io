@@ -117,6 +117,10 @@ def supplement(p, template, **fields):
     slug = p.get("supplement")
     if not slug:
         return ""
+    # Share the exact inequalities between the short card and the full project.
+    cases = SRC / "templates" / "supplements" / slug / "cases.html"
+    if cases.is_file():
+        fields["cases"] = read(cases)
     return render(f"supplements/{slug}/{template}", path=f"/projects/{slug}/",
                   parent=slug_path(p), **fields)
 

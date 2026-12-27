@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TIN beyond the quarter disk · AI-assisted material · Shuo Tan</title>
-  <meta name="description" content="Proposed extensions of the universal TIN region for the two-user Gaussian interference channel. AI-generated supplemental material and its Lean 4 companion.">
+  <meta name="description" content="Proposed extensions of the universal TIN region for the two-user Gaussian interference channel. AI-assisted supplemental material and its Lean 4 companion.">
   <link rel="canonical" href="https://tseason2022.github.io/projects/tin-beyond-the-quarter-disk/">
   <link rel="stylesheet" href="/assets/projects.css">
   <link rel="stylesheet" href="/assets/supplements.css">
@@ -32,7 +32,7 @@
         </div>
         <h1>TIN beyond the quarter disk</h1>
         <p class="tin-question">Can treating interference as noise achieve sum capacity on one channel and fall short on another with the same reduced parameters?</p>
-        <p>In the <a href="/papers/noisy-interference/">original preprint</a>, the authors identify when TIN is optimal on <strong>every</strong> compatible channel. This AI-generated supplement asks where it remains optimal on <strong>some</strong> channels and where it is optimal on <strong>none</strong>.</p>
+        <p>In the <a href="/papers/noisy-interference/">original preprint</a>, the authors identify when TIN is optimal on <strong>every</strong> compatible channel. This AI-assisted supplement asks where it remains optimal on <strong>some</strong> channels and where it is optimal on <strong>none</strong>.</p>
         <p class="tin-credit">Curated by Shuo Tan and Syed A. Jafar</p>
         <div class="tin-links" role="group" aria-label="Project files">
           <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/Tan-Jafar-Beyond-the-Quarter-Disk.pdf">Supplemental PDF <span aria-hidden="true">↓</span></a>
@@ -86,8 +86,19 @@
       <p>Consider the real two-user Gaussian interference channel with unit direct gains and noise variances. Fix the signs of the cross gains and the <a href="/papers/noisy-interference/#result">reduced parameters</a> <span class="parameter">(u₁, u₂)</span>. Which of the compatible channels achieve sum capacity with TIN?</p>
       <dl class="tin-cases">
         <div><dt>Every</dt><dd>By the original preprint, TIN is optimal on every compatible channel if and only if <span class="parameter">u₁² + u₂² ≤ 1</span>.</dd></div>
-        <div><dt>Some</dt><dd>Outside the disk, with both coordinates positive, TIN is optimal for some but not all channels exactly when <strong class="parameter">min(u₁, u₂) &lt; 1</strong> or <strong class="parameter">max(u₁, u₂) &lt; √e</strong>.</dd></div>
-        <div><dt>None</dt><dd>TIN is optimal on no compatible channel in the hatched region, where <strong class="parameter">min(u₁, u₂) ≥ 1</strong> and <strong class="parameter">max(u₁, u₂) ≥ √e</strong>. This includes the stepped boundary. On either axis, TIN ceases to be optimal beyond the unit intercept.</dd></div>
+        <div>
+          <dt>Some</dt>
+          <dd>For <span class="parameter">u₁, u₂ &gt; 0</span> outside the closed quarter disk, TIN is optimal on some but not all compatible channels exactly when
+            <span class="tin-test"><strong class="parameter">min(u₁, u₂) &lt; 1</strong> <span class="tin-clause"><b>or</b> <strong class="parameter">max(u₁, u₂) &lt; √e</strong>.</span></span>
+          </dd>
+        </div>
+        <div>
+          <dt>None</dt>
+          <dd>No compatible channel achieves sum capacity with TIN when
+            <span class="tin-test"><strong class="parameter">min(u₁, u₂) ≥ 1</strong> <span class="tin-clause"><b>and</b> <strong class="parameter">max(u₁, u₂) ≥ √e</strong>.</span></span>
+            The hatched region includes its stepped boundary. On either axis, TIN ceases to be optimal beyond the unit intercept.
+          </dd>
+        </div>
       </dl>
       <div class="columns further">
         <div>
@@ -116,15 +127,15 @@
       <p class="tin-small">Lean 4.36.0 · Unzip the package and open <code>index.html</code> for the interactive diagram or <code>evidence/Index.html</code> for the offline theorem index.</p>
       <details open>
         <summary>Provenance and disclaimer</summary>
-        <p>The authors established the universal quarter-disk criterion for TIN optimality in the <a href="https://arxiv.org/abs/2612.33640">original preprint</a>. To facilitate further investigation of possible extensions, they curated this AI-generated supplemental material from a series of guided exchanges with GPT-6.2 and GPT-6.3 Astra.</p>
-        <p>The curators have not verified the proposed extensions, proof strategies or derivations. AI-generated arguments may omit assumptions, overlook boundary cases or contain logical or algebraic errors. References and citations have not been independently checked. Please verify all claims and sources before relying on them.</p>
+        <p>The authors established the universal quarter-disk criterion for TIN optimality in the <a href="https://arxiv.org/abs/2612.33640">original preprint</a>. They curated this AI-assisted supplement from a series of guided exchanges with GPT-6.2 and GPT-6.3 Astra.</p>
+        <p>The curators have not verified the extensions, proof strategies or derivations proposed by the models. The arguments may omit assumptions, overlook boundary cases or contain logical or algebraic errors. References and citations have not been independently checked. Please verify all claims and sources before relying on them.</p>
       </details>
     </section>
     <section id="archives" aria-labelledby="archive-title">
       <p class="tin-label">Zenodo</p>
       <h2 id="archive-title">Archived materials</h2>
       <div class="columns">
-        <div><h3>AI-generated supplement · 26 pages</h3><a href="https://doi.org/10.5281/zenodo.25643817">10.5281/zenodo.25643817 ↗</a></div>
+        <div><h3>AI-assisted supplement · 26 pages</h3><a href="https://doi.org/10.5281/zenodo.25643817">10.5281/zenodo.25643817 ↗</a></div>
         <div><h3>Lean 4 software archive</h3><a href="https://doi.org/10.5281/zenodo.25643783">10.5281/zenodo.25643783 ↗</a></div>
       </div>
       <p class="tin-small">The PDF and its figures remain under copyright. All rights reserved. The original software is licensed under MIT and the project documentation and diagrams under CC BY 4.0. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/LICENSE.md">License details</a></p>
