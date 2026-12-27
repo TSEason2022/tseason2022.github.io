@@ -131,6 +131,31 @@
 }
 .tin-note-end p a:hover { color: var(--earth); }
 
+/* Use the same two conditions on the homepage, preprint and supplement. */
+.tin-note-cases { margin: 14px 0 0; font-size: 14px; line-height: 1.58; }
+.tin-note-cases > div {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  gap: 10px;
+}
+.tin-note-cases > div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.tin-note-cases dt { font-weight: 700; color: var(--pine); }
+.tin-note-cases > div:last-child dt { color: var(--clay); }
+.tin-note-cases dd { margin: 0; text-wrap: pretty; }
+.tin-test { display: block; margin-block: 4px; }
+.tin-note-cases > div:first-child .tin-test { margin-bottom: 0; }
+.tin-test .parameter, .tin-clause { white-space: nowrap; }
+.tin-test b { margin-inline: 3px; font-weight: 650; color: var(--clay); }
+@media (max-width: 335px) {
+  .tin-project .tin-test { font-size: 14px; }
+}
+@container tin-note (max-width: 420px) {
+  .tin-note-cases > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}
+@container tin-note (max-width: 264px) {
+  .tin-test .tin-clause { display: block; }
+  .tin-test b { margin-left: 0; }
+}
 @container tin-note (min-width: 540px) {
   .tin-note-plot {
     display: block;
