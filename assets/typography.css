@@ -56,6 +56,8 @@ body.font-body { font-family: var(--sans); }
 .publication-card .highlights { line-height: 1.75; }
 .publication-card .highlights math { font-size: 1.21em; }
 .publication-card .paper-title { line-height: 1.44; }
+/* A wrapped title keeps one continuous click and focus area. */
+.publication-card .title-link { display: block; width: fit-content; max-width: 100%; }
 [data-project] :is(h1,h2) { text-wrap: balance; }
 [data-project] .hero h1 { font-family: var(--serif); font-weight: 560; line-height: 1.12; }
 [data-project] .section-head h2 { font-family: var(--serif); font-weight: 570; line-height: 1.19; }
