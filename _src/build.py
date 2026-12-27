@@ -1,5 +1,6 @@
 """Build the publication index and project pages with the Python standard library."""
 import argparse
+import hashlib
 import json
 import re
 from datetime import date
@@ -286,8 +287,12 @@ def main():
         if "supplement" in paper:
             target = ROOT / "projects" / paper["supplement"] / "index.html"
             pages[target] = supplement(paper, "index", origin=ORIGIN.rstrip("/"))
+    # A returning reader may still have the previous card layout in the browser cache.
+    style = "assets/supplements.css"
+    version = hashlib.sha256((ROOT / style).read_bytes()).hexdigest()[:12]
     stale = []
     for path, html in pages.items():
+        html = html.replace(f'href="/{style}"', f'href="/{style}?v={version}"')
         html = re.sub(r"(<\!doctype html>)", r"\1\n" + NOTICE, html, count=1, flags=re.I) + "\n"
         if path.exists() and path.read_text(encoding="utf-8") == html:
             continue
