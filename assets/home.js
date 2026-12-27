@@ -8,7 +8,9 @@ document.getElementById('email-reveal').addEventListener('click', () => {
   link.textContent = email;
   link.className = 'text-blue-600 hover:text-blue-800';
   const button = document.createElement('button');
+  button.type = 'button';
   button.textContent = 'Copy';
+  button.setAttribute('aria-label', 'Copy email address');
   button.className = 'ml-2 text-xs text-gray-600 hover:text-blue-700';
   button.addEventListener('click', async () =>
     site.notify((await site.copyText(email)) ? 'Email copied.' : 'Select the email address to copy it.'),
@@ -16,7 +18,17 @@ document.getElementById('email-reveal').addEventListener('click', () => {
   container.replaceChildren(link, button);
   container.classList.remove('hidden');
   document.getElementById('email-reveal').hidden = true;
+  link.focus({ preventScroll: true });
 });
+
+// Pin the profile only when its full contents fit under the navigation.
+const profile = document.querySelector('.profile-card');
+function fitProfile() {
+  profile.classList.toggle('fits', profile.offsetHeight + 104 <= window.innerHeight);
+}
+if ('ResizeObserver' in window) new ResizeObserver(fitProfile).observe(profile);
+window.addEventListener('resize', fitProfile);
+fitProfile();
 
 const menu = document.getElementById('mobile-menu');
 const menuPanel = document.getElementById('mobile-menu-panel');
@@ -56,6 +68,7 @@ menuOpen.addEventListener('click', () => {
   inertStates.forEach(([element]) => {
     element.inert = true;
   });
+  menuPanel.scrollTop = 0;
   menuClose.focus();
 });
 menuClose.addEventListener('click', () => closeMenu());
@@ -82,7 +95,8 @@ window.matchMedia('(min-width:768px)').addEventListener('change', (event) => {
   if (event.matches) closeMenu();
 });
 
-const navLinks = [...document.querySelectorAll('.nav-link')];
+const contact = document.getElementById('contact');
+const navLinks = [...document.querySelectorAll('body > nav a[href^="#"]:not([href="#"]), #mobile-menu-panel nav a')];
 const sections = [...document.querySelectorAll('section[id]')];
 let navFrame = false;
 function updateNavigation() {
@@ -92,9 +106,15 @@ function updateNavigation() {
     const top = section.getBoundingClientRect().top + window.scrollY;
     if (position >= top) current = section.id;
   }
+  const bounds = contact.getBoundingClientRect();
+  const contactVisible = bounds.top <= window.innerHeight - 80 && bounds.bottom > 66;
+  // In the wide layout the profile can stay pinned next to several sections.
+  if (contactVisible && (window.innerWidth < 1024 || contact.contains(document.activeElement))) {
+    current = 'contact';
+  }
   navLinks.forEach((link) => {
     const selected = link.hash === '#' + current;
-    link.classList.toggle('text-gray-900', selected);
+    if (selected === link.hasAttribute('aria-current')) return;
     const underline = link.querySelector('span');
     if (underline) underline.style.width = selected ? '100%' : '0';
     if (selected) link.setAttribute('aria-current', 'location');
@@ -112,5 +132,7 @@ window.addEventListener(
   },
   { passive: true },
 );
+contact.addEventListener('focusin', updateNavigation);
+contact.addEventListener('focusout', () => requestAnimationFrame(updateNavigation));
 window.addEventListener('resize', updateNavigation);
 updateNavigation();

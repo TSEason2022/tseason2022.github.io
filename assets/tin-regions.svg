@@ -50,7 +50,7 @@
       <text x="48" y="15" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">2</tspan></text>
     </g>
   </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+  <g class="tin-region-names" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
     <text x="103" y="251" fill="#fff">Every</text>
     <text x="115" y="124" fill="#155f59">Some</text>
     <text x="250.5" y="57" fill="#80351e" stroke="#f9e9dc" stroke-width="6" stroke-linejoin="round" paint-order="stroke">None</text>

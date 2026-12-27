@@ -11,14 +11,22 @@
   const choices = controls.querySelectorAll('button');
   const visibility = (id, visible) => byId(id).setAttribute('visibility', visible ? 'visible' : 'hidden');
 
+  let currentX, currentY;
   function render() {
     // Integer hundredths keep both the line and the circular boundary exact.
     const [x, y] = inputs.map(el => Math.round(100 * Number(el.value)));
+    if (x === currentX && y === currentY) return;
+    currentX = x;
+    currentY = y;
     const px = 42 + 3.1 * x;
     const py = 360 - 3.1 * y;
     const preset = y === 80 ? String(x / 100) : '';
     const active = [...choices].some(b => b.dataset.u === preset);
-    inputs.forEach((el, i) => { outputs[i].value = Number(el.value).toFixed(2); });
+    inputs.forEach((el, i) => {
+      const value = Number(el.value).toFixed(2);
+      outputs[i].value = value;
+      el.setAttribute('aria-valuetext', value);
+    });
     byId('tin-example').setAttribute('transform', 'translate(' + (px - 228) + ' ' + (py - 112) + ')');
     const label = '(' + x / 100 + ', ' + y / 100 + ')';
     byId('tin-label').textContent = label;
@@ -26,9 +34,12 @@
     visibility('tin-leader', active);
     visibility('tin-label', active);
     visibility('tin-guides', !active);
-    if (!active) byId('tin-guides').setAttribute('d', 'M' + (228 - x * 3.1) + ' 112H228v' + y * 3.1);
-    const nearText = (px < 213 && py > 242 && py < 322) || (px > 273 && py > 75 && py < 181);
-    byId('tin-annotations').setAttribute('opacity', !active && nearText ? '.28' : '1');
+    if (!active) byId('tin-guides').setAttribute('d', `M42 ${py}H${px}V360`);
+    // Fade only the annotation the marker actually crosses.
+    const nearLine = px > 60 && px < 210 && py > 242 && py < 321;
+    const nearArc = px > 280 && py > 78 && py < 158;
+    byId('tin-2009').setAttribute('opacity', nearLine ? '.38' : '1');
+    byId('tin-2026').setAttribute('opacity', !active && nearArc ? '.38' : '1');
 
     for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.u === preset));
     for (const example of examples) example.hidden = example.dataset.point !== preset;
@@ -48,22 +59,43 @@
           : 'Beyond the 2009 triangle, the quarter-disk theorem still guarantees TIN optimality on every compatible channel.';
   }
 
-  function move(event) {
+  function chartPoint(event) {
     const transform = chart.getScreenCTM();
-    if (!transform) return;
+    if (!transform) return null;
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform.inverse());
+    return { x: (point.x - 42) / 3.1, y: (360 - point.y) / 3.1 };
+  }
+
+  function place(point) {
+    if (!point) return;
     // The range controls clamp the point to the plotted square.
-    inputs[0].value = Math.round((point.x - 42) / 3.1) / 100;
-    inputs[1].value = Math.round((360 - point.y) / 3.1) / 100;
+    inputs[0].value = Math.round(point.x) / 100;
+    inputs[1].value = Math.round(point.y) / 100;
     render();
   }
+
+  let drag;
   chart.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary) return;
+    const touch = event.pointerType === 'touch';
+    // Away from the handle, allow the browser to distinguish scrolling from a tap.
+    if (touch && event.target !== byId('tin-hit')) return;
+    const point = chartPoint(event);
+    if (!point) return;
     chart.setPointerCapture(event.pointerId);
-    move(event);
+    drag = { id: event.pointerId, dx: touch ? point.x - currentX : 0, dy: touch ? point.y - currentY : 0 };
+    if (!touch) place(point);
   });
   chart.addEventListener('pointermove', event => {
-    if (chart.hasPointerCapture(event.pointerId)) move(event);
+    if (drag?.id !== event.pointerId || !chart.hasPointerCapture(event.pointerId)) return;
+    const point = chartPoint(event);
+    if (point) place({ x: point.x - drag.dx, y: point.y - drag.dy });
+  });
+  chart.addEventListener('pointerup', event => {
+    if (event.isPrimary && event.pointerType === 'touch' && drag?.id !== event.pointerId) place(chartPoint(event));
+  });
+  chart.addEventListener('lostpointercapture', event => {
+    if (drag?.id === event.pointerId) drag = null;
   });
   inputs.forEach(el => el.addEventListener('input', render));
   site.choices(controls, (_, button) => {

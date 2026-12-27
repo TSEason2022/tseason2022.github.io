@@ -5,6 +5,11 @@ const site = (() => {
   const byId = (id) => document.getElementById(id);
   const dialog = byId('citation-dialog');
   const field = byId('citation-text');
+  const copy = byId('copy-citation');
+  const status = byId('citation-status');
+  const copyLabel = copy.textContent;
+  let copyTimer;
+  let copyRequest = 0;
   const notification = byId('notification');
   let noticeTimer;
 
@@ -56,31 +61,51 @@ const site = (() => {
     notify((await copyText(url)) ? 'Project link copied.' : 'Use the project title to copy the link.');
   }
 
+  function resetCopy() {
+    clearTimeout(copyTimer);
+    copy.textContent = copyLabel;
+    status.textContent = '';
+  }
+
   if (dialog) {
     byId('close-citation').addEventListener('click', () => dialog.close());
     for (const card of document.querySelectorAll('.publication-card')) {
-      card.querySelector('.citation-btn').addEventListener('click', () => {
+      const title = card.querySelector('.title-link');
+      const cite = card.querySelector('.citation-btn');
+      cite.setAttribute('aria-describedby', title.parentElement.id);
+      cite.addEventListener('click', () => {
+        ++copyRequest;
+        resetCopy();
+        // Retain inline MathML without duplicating the link or its heading.
+        byId('citation-paper').replaceChildren(...title.cloneNode(true).childNodes);
         field.value = card.querySelector('.entry').content.textContent.trim();
-        byId('citation-status').textContent = '';
         dialog.showModal();
+        field.scrollTop = 0;
       });
       card.querySelector('.share-btn').addEventListener('click', () => share(card));
     }
   }
 
-  byId('copy-citation').addEventListener('click', async () => {
+  copy.addEventListener('click', async () => {
+    const request = ++copyRequest;
+    resetCopy();
     const bib = field || byId('bibtex');
     const copied = await copyText(field ? field.value : bib.textContent);
-    byId('citation-status').textContent = copied
-      ? 'BibTeX citation copied.'
-      : 'Use your keyboard to copy the selection.';
-    if (!copied) {
+    // A permission prompt may outlast the dialog, or a different citation may open.
+    if (request !== copyRequest || (dialog && !dialog.open)) return;
+    if (copied) {
+      // On project pages the live status can be below a long BibTeX entry.
+      if (!dialog) copy.textContent = 'Copied';
+      status.textContent = 'BibTeX citation copied.';
+      copyTimer = setTimeout(resetCopy, 3200);
+    } else {
       if (field) {
         field.focus();
         field.select();
       } else {
         window.getSelection().selectAllChildren(bib);
       }
+      status.textContent = 'Citation selected. Use Copy or press Ctrl+C or ⌘C.';
     }
   });
 

@@ -44,11 +44,11 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="/assets/projects.css?v=25478f4348d6">
-  <script defer src="/assets/site.js?v=fb02266b0ca2"></script>
-  <link rel="stylesheet" href="/assets/noisy-interference.css?v=e15354ff7c16">
-  <script defer src="/assets/noisy-interference.js?v=b57d5ac99e4d"></script>
-  <link rel="stylesheet" href="/assets/supplements.css?v=253e65690fb9">
+  <link rel="stylesheet" href="/assets/projects.css?v=a722d2fabff6">
+  <script defer src="/assets/site.js?v=ea2e26455108"></script>
+  <link rel="stylesheet" href="/assets/noisy-interference.css?v=f5c8a1877f4b">
+  <script defer src="/assets/noisy-interference.js?v=7e3fe07095fe"></script>
+  <link rel="stylesheet" href="/assets/supplements.css?v=261afa13e542">
   <link rel="stylesheet" href="/assets/typography.css?v=e0919e9a3d70">
 </head>
 <body data-project="noisy-interference">
@@ -79,13 +79,14 @@
       </div>
       <figure class="hero-art">
         <div class="art-top"><strong>Triangle to quarter disk</strong><span>2009 – 2026</span></div>
-        <svg id="tin-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title tin-region-desc">
+        <svg id="tin-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 400" width="438" height="400" role="img" aria-labelledby="tin-region-title" aria-describedby="tin-region-desc">
           <title id="tin-region-title">From the 2009 triangle to the 2026 quarter disk</title>
           <desc id="tin-region-desc">The axes show the nonnegative reduced parameters u1 and u2. The 2009 sufficient condition u1 + u2 ≤ 1 gives the pale green triangle. Adding the darker green region gives the exact universal region u1 squared + u2 squared ≤ 1. At (0.6, 0.8), the sum is 1.4 but the sum of squares is 1, so treating interference as noise achieves sum capacity on every compatible channel.</desc>
 
           <!-- Equal scales on both axes. The origin is (42, 360) and one unit is 310. -->
           <path id="tin-extension" d="M42 50 A310 310 0 0 1 352 360 Z" fill="#9fc9b9"/>
           <path id="tin-triangle" d="M42 50 L352 360 H42 Z" fill="#e2f0e9"/>
+          <path id="tin-guides" opacity=".65" d="M42 112H228V360" stroke="#345c71" stroke-dasharray="4 5" stroke-width="1.25" fill="none" visibility="hidden"/>
           <path id="tin-line" d="M42 50 L352 360" fill="none" stroke="#465f56" stroke-width="2.5" stroke-dasharray="7 5"/>
           <path id="tin-arc" d="M42 50 A310 310 0 0 1 352 360" fill="none" stroke="#205c53" stroke-width="3.5"/>
 
@@ -106,30 +107,37 @@
             </g>
           </g>
 
-          <g id="tin-annotations">
-          <g font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" letter-spacing="1.7" text-anchor="middle">
-            <text x="135" y="266" fill="#465f56">2009</text>
-            <text x="355" y="103" fill="#205c53">2026</text>
-          </g>
-          <g font-size="26">
-            <text class="math-label" x="135" y="301" text-anchor="middle" fill="#304c44"><tspan>𝑢</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan>𝑢</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
-            <text class="math-label" x="292" y="139" fill="#194d44"><tspan>𝑢</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345">𝑢</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
-          </g>
-          <path d="M290 174 L307 157 H404" stroke="#205c53" stroke-width="1.5" fill="none"/>
-
+          <g id="tin-annotations" font-size="26">
+            <g id="tin-2009" text-anchor="middle">
+              <text class="tin-year" x="135" y="266" fill="#465f56">2009</text>
+              <text class="math-label" x="135" y="301" fill="#304c44"><tspan>𝑢</tspan><tspan dy="6" font-size="17">1</tspan><tspan dy="-6"> + </tspan><tspan>𝑢</tspan><tspan dy="6" font-size="17">2</tspan><tspan dy="-6"> ≤ 1</tspan></text>
+            </g>
+            <g id="tin-2026">
+              <text class="tin-year" x="355" y="103" fill="#205c53" text-anchor="middle">2026</text>
+              <text class="math-label" x="292" y="139" fill="#194d44"><tspan>𝑢</tspan><tspan x="306" y="128" font-size="16">2</tspan><tspan x="306" y="145" font-size="16">1</tspan><tspan x="322" y="139">+</tspan><tspan x="345">𝑢</tspan><tspan x="359" y="128" font-size="16">2</tspan><tspan x="359" y="145" font-size="16">2</tspan><tspan x="375" y="139">≤ 1</tspan></text>
+              <path d="M290 174 L307 157 H404" stroke="#205c53" stroke-width="1.5" fill="none"/>
+            </g>
           </g>
           <g id="tin-example" fill="#192321">
-            <path id="tin-guides" d="M42 112H228V360" stroke="#345c71" stroke-dasharray="4 5" stroke-width="1.25" fill="none" visibility="hidden"/>
             <circle cx="228" cy="112" r="15" fill="#2454d5" opacity=".13"/>
             <path id="tin-leader" d="M228 112 V60" stroke="#192321" stroke-width="1.35"/>
             <circle id="tin-point" cx="228" cy="112" r="8" fill="#174fb7" stroke="white" stroke-width="2.5"/>
             <text id="tin-label" class="math-label" x="228" y="47" text-anchor="middle" font-size="22">(0.6, 0.8)</text>
+            <circle id="tin-hit" cx="228" cy="112" r="15" fill="transparent"/>
           </g>
         </svg>
         <div id="tin-adjust" hidden>
-          <span>Drag the point or adjust either coordinate.</span>
-          <label><math><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math><input id="tin-u1" aria-label="First reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.6"><output class="math-label" for="tin-u1">0.60</output></label>
-          <label><math><mrow><msub><mi>u</mi><mn>2</mn></msub></mrow></math><input id="tin-u2" aria-label="Second reduced parameter" type="range" min="0" max="1.1" step="0.01" value="0.8"><output class="math-label" for="tin-u2">0.80</output></label>
+          <span>Tap the graph, drag the point or use the sliders.</span>
+          <div>
+            <label for="tin-u1"><math><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow></math></label>
+            <input id="tin-u1" aria-label="First reduced parameter" type="range" aria-controls="tin-chart point-caption" min="0" max="1.1" step="0.01" value="0.6">
+            <output class="math-label" aria-hidden="true" for="tin-u1">0.60</output>
+          </div>
+          <div>
+            <label for="tin-u2"><math><mrow><msub><mi>u</mi><mn>2</mn></msub></mrow></math></label>
+            <input id="tin-u2" aria-label="Second reduced parameter" type="range" aria-controls="tin-chart point-caption" min="0" max="1.1" step="0.01" value="0.8">
+            <output class="math-label" aria-hidden="true" for="tin-u2">0.80</output>
+          </div>
         </div>
         <div id="point-controls" role="group" aria-label="Compare three points at u₂ = 0.8" hidden>
           <button type="button" aria-controls="point-caption" aria-pressed="false" data-u="0.2">2009 line</button>
@@ -353,7 +361,7 @@
         <text x="48" y="15" font-size="21"><tspan>𝑢</tspan><tspan dy="5" font-size="14">2</tspan></text>
       </g>
     </g>
-    <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <g class="tin-region-names" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
       <text x="103" y="251" fill="#fff">Every</text>
       <text x="115" y="124" fill="#155f59">Some</text>
       <text x="250.5" y="57" fill="#80351e" stroke="#f9e9dc" stroke-width="6" stroke-linejoin="round" paint-order="stroke">None</text>

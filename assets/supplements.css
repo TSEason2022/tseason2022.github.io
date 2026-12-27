@@ -81,7 +81,7 @@
 .tin-note {
   container: tin-note / inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
   row-gap: 13px;
   scroll-margin-top: 88px;
@@ -111,7 +111,15 @@
   text-underline-offset: 4px;
 }
 .tin-note-body a:hover { color: var(--clay); text-decoration: underline; }
-.tin-note-plot { display: none; }
+.tin-note-body { grid-column: 1/-1; }
+.tin-note-plot {
+  grid-column: 1/-1;
+  width: min(235px, 100%);
+  justify-self: center;
+}
+.tin-region-names { font-family: var(--sans); }
+.tin-note-plot .tin-region-names { font-size: 20px; }
+.tin-note-body :is(h2,h3,h4) a { display: block; width: fit-content; }
 .tin-note-end {
   grid-column: 1 / -1;
   padding-top: 14px;
@@ -161,8 +169,8 @@
 .tin-iff td { font-size: 19px; }
 .tin-iff td span { display: inline-block; white-space: nowrap; line-height: 1.7; }
 .tin-iff td b { font: 650 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--clay); margin: 0 5px 0 2px; }
-.tin-classification .tin-meaning { font-size: 13px; margin: 10px 0 0; color: var(--copy); line-height: 1.58; }
-.tin-note-facts { grid-column: 1/-1; font-size: 13.5px; line-height: 1.6; }
+.tin-classification .tin-meaning { font-size: 14px; margin: 10px 0 0; color: var(--copy); line-height: 1.58; }
+.tin-note-facts { grid-column: 1/-1; font-size: 14px; line-height: 1.6; }
 .tin-note-facts p + p { margin-top: 8px; }
 .tin-note-facts a { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
 .tin-note-facts p:first-child { color: var(--sepia); padding-bottom: 11px; margin-bottom: 11px; border-bottom: 1px solid var(--rule); }
@@ -177,12 +185,16 @@
   .tin-iff td span { display: block; }
   .tin-iff td b { margin-left: 0; }
 }
+@container tin-note (min-width: 475px) and (max-width: 607px) {
+  .tin-note-plot { grid-column: 1/6; width: 96%; justify-self: start; }
+  .tin-note-facts { grid-column: 6/-1; padding-left: 8px; }
+}
 @container tin-note (min-width: 608px) {
+  .tin-note-body { grid-column: 1/9; }
   .tin-note-plot {
-    display: block;
-    width: clamp(185px, 31cqi, 262px);
-    height: auto;
-    margin-inline-start: clamp(16px, 3cqi, 30px);
+    grid-column: 9/-1;
+    width: min(95%, 262px);
+    justify-self: end;
   }
 }
 @container tin-note (max-width: 465px) {
