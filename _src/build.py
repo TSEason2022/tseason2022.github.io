@@ -108,6 +108,8 @@ def highlights(p, synopsis):
         paragraphs = [p.get("intro", ""), synopsis]
     else:
         return ""
+    if p.get("card_note"):
+        paragraphs = [*paragraphs, p["card_note"]]
     body = "\n".join("  <p>" + t + "</p>" if t else "" for t in paragraphs)
     return '<div class="highlights">\n' + body + '\n</div>'
 
