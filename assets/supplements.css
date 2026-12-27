@@ -1,3 +1,28 @@
+/* Local OpenType math subset. See fonts/OFL.txt for the license. */
+@font-face {
+  font-family: "TIN Math";
+  src: url("fonts/tin-math.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+:is(.tin-note, .tin-project) math {
+  font-family: "TIN Math", "STIX Two Math", "Cambria Math", math;
+  font-size: 1.13em;
+  font-style: normal;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  color: inherit;
+}
+:is(.tin-note, .tin-project) .tin-iff math { font-size: 1em; }
+.tin-display { math-style: normal; }
+.tin-inline { white-space: nowrap; }
+.tin-root { font-size: .83em; }
+.tin-root > mrow { font-size: 1.205em; }
+
 /* Shared accents distinguish the supplement from the original article. */
 .tin-note, .tin-project {
   --clay: #8e3f24;
@@ -83,7 +108,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  row-gap: 17px;
+  row-gap: 13px;
   scroll-margin-top: 88px;
   margin-block: 16px 24px;
   padding: clamp(18px, 2.2vw, 28px);
@@ -131,35 +156,56 @@
 }
 .tin-note-end p a:hover { color: var(--earth); }
 
-/* Use the same two conditions on the homepage, preprint and supplement. */
-.tin-note-cases { margin: 14px 0 0; font-size: 14px; line-height: 1.58; }
-.tin-note-cases > div {
-  display: grid;
-  grid-template-columns: 45px minmax(0, 1fr);
-  gap: 10px;
+/* Shared by the homepage, the preprint footer and the supplement. */
+.tin-classification { min-width: 0; container: tin-note / inline-size; }
+.tin-classification .tin-domain { margin: 0 0 12px; font-size: 14px; line-height: 1.55; }
+.tin-iff {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fffdfa;
+  color: var(--earth);
+  text-align: left;
+  line-height: 1.55;
 }
-.tin-note-cases > div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
-.tin-note-cases dt { font-weight: 700; color: var(--pine); }
-.tin-note-cases > div:last-child dt { color: var(--clay); }
-.tin-note-cases dd { margin: 0; text-wrap: pretty; }
-.tin-test { display: block; margin-block: 4px; }
-.tin-note-cases > div:first-child .tin-test { margin-bottom: 0; }
-.tin-test .parameter, .tin-clause { white-space: nowrap; }
-.tin-test b { margin-inline: 3px; font-weight: 650; color: var(--clay); }
-@media (max-width: 335px) {
-  .tin-project .tin-test { font-size: 14px; }
+.tin-iff th, .tin-iff td { padding: 9px 12px; text-align: left; vertical-align: middle; }
+.tin-iff thead th {
+  background: #f6e7db;
+  color: #623824;
+  font: 650 12.5px/1.4 var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
+.tin-iff tr > :first-child { white-space: nowrap; overflow-wrap: normal; width: 19%; border-right: 1px solid var(--rule); }
+.tin-iff tbody th, .tin-iff td { border-top: 1px solid var(--rule); }
+.tin-iff tbody th { font-size: 14px; font-weight: 700; }
+.tin-iff tbody tr:first-child th { color: var(--pine); background: #ecf6f1; }
+.tin-iff tbody tr:last-child th { color: var(--clay); background: #fcefe7; }
+.tin-iff td { font-size: 19px; }
+.tin-iff td span { display: inline-block; white-space: nowrap; line-height: 1.7; }
+.tin-iff td b { font: 650 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--clay); margin: 0 5px 0 2px; }
+.tin-classification .tin-meaning { font-size: 13px; margin: 10px 0 0; color: var(--copy); line-height: 1.58; }
+.tin-note-facts { grid-column: 1/-1; font-size: 13.5px; line-height: 1.6; }
+.tin-note-facts p + p { margin-top: 8px; }
+.tin-note-facts a { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+.tin-note-facts p:first-child { color: var(--sepia); padding-bottom: 11px; margin-bottom: 11px; border-bottom: 1px solid var(--rule); }
 @container tin-note (max-width: 420px) {
-  .tin-note-cases > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .tin-iff th, .tin-iff td { padding: 8px; }
+  .tin-iff td { font-size: 17px; }
 }
-@container tin-note (max-width: 264px) {
-  .tin-test .tin-clause { display: block; }
-  .tin-test b { margin-left: 0; }
+@container tin-note (min-width: 414px) {
+  .tin-iff td b { display: inline-block; width: 2em; text-align: center; }
 }
-@container tin-note (min-width: 540px) {
+@container tin-note (max-width: 413px) {
+  .tin-iff td span { display: block; }
+  .tin-iff td b { margin-left: 0; }
+}
+@container tin-note (min-width: 608px) {
   .tin-note-plot {
     display: block;
-    width: clamp(180px, 29cqi, 215px);
+    width: clamp(185px, 31cqi, 262px);
     height: auto;
     margin-inline-start: clamp(16px, 3cqi, 30px);
   }
@@ -179,4 +225,9 @@
 @media print {
   .tin-note { break-inside: avoid; }
   .tin-links { display: none; }
+}
+@container tin-note (max-width: 265px) {
+  .tin-iff th, .tin-iff td { padding-inline: 4px; }
+  .tin-iff td b { margin-right: 1px; font-size: 12px; }
+  .tin-iff td { font-size: 16px; }
 }

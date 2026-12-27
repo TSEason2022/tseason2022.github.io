@@ -25,3 +25,15 @@ The templates use uppercase tokens wrapped in `@`. Only trusted, author-written 
 ## Separate supplemental projects
 
 Set the parent publication's `supplement` field to a unique slug. Under `templates/supplements/<slug>/`, edit `card.html` for the standalone description after the publication and `index.html` for the page at `/projects/<slug>/`. Use the shared tokens `@PATH@` and `@PARENT@` for the two URLs. The card uses `@HEADING@` to follow the heading hierarchy and `@ANCHOR@` to preserve links. These projects do not add a publication, a citation, or a next-publication link.
+
+## TIN supplement formulas
+
+Edit the TeX between \(...\) or \[...\] in the supplement templates. The static pages use native MathML. Only after changing a formula, refresh the checked-in formulas.json before running the normal build and check.
+
+~~~sh
+uv run --no-project --with latex2mathml==3.81.1 python _src/tin_math.py
+python3 _src/build.py
+python3 _src/build.py --check
+~~~
+
+The locally served TIN Math font is a renamed WOFF2 subset of STIX Two Math 2.12 for these formulas, licensed under the [SIL Open Font License 1.1](../assets/fonts/OFL.txt). The math layout tables and script glyphs are retained. For new symbols outside the subset, check font coverage and the narrowest supported layout.

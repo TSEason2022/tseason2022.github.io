@@ -1,13 +1,19 @@
-<div>
-  <dt>Some</dt>
-  <dd>For <span class="parameter">u₁, u₂ &gt; 0</span> outside the closed quarter disk, TIN is optimal on some but not all compatible channels exactly when
-    <span class="tin-test"><strong class="parameter">min(u₁, u₂) &lt; 1</strong> <span class="tin-clause"><b>or</b> <strong class="parameter">max(u₁, u₂) &lt; √e</strong>.</span></span>
-  </dd>
-</div>
-<div>
-  <dt>None</dt>
-  <dd>No compatible channel achieves sum capacity with TIN when
-    <span class="tin-test"><strong class="parameter">min(u₁, u₂) ≥ 1</strong> <span class="tin-clause"><b>and</b> <strong class="parameter">max(u₁, u₂) ≥ √e</strong>.</span></span>
-    The hatched region includes its stepped boundary. On either axis, TIN ceases to be optimal beyond the unit intercept.
-  </dd>
+<div class="tin-classification">
+  <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with \(u_1,u_2>0\) and \(u_1^2+u_2^2>1\).</p>
+  <table class="tin-iff" aria-label="TIN optimality outside the closed quarter disk for positive reduced parameters">
+    <thead>
+      <tr><th scope="col">Class</th><th scope="col">Necessary and sufficient condition</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Some</th>
+        <td aria-label="The smaller coordinate is less than one or the larger coordinate is less than the square root of e"><span>\(\min(u_1,u_2)<1\)</span> <span><b>or</b> \(\max(u_1,u_2)<\sqrt{e}\)</span></td>
+      </tr>
+      <tr>
+        <th scope="row">None</th>
+        <td aria-label="The smaller coordinate is at least one and the larger coordinate is at least the square root of e"><span>\(\min(u_1,u_2)\ge 1\)</span> <span><b>and</b> \(\max(u_1,u_2)\ge\sqrt{e}\)</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="tin-meaning"><strong>Some</strong> means TIN achieves sum capacity on some but not all compatible channels. <strong>None</strong> rules it out for all of them.</p>
 </div>
