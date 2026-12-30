@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/assets/utilities.css?v=75476ddce7c4">
   <link rel="stylesheet" href="/assets/home.css?v=e14125ea998d">
   <link rel="stylesheet" href="/assets/publications.css?v=6252abcc73d5">
-  <link rel="stylesheet" href="/assets/supplements.css?v=ad140259830e">
+  <link rel="stylesheet" href="/assets/supplements.css?v=13e983317d48">
   <link rel="stylesheet" href="/assets/typography.css?v=e0919e9a3d70">
   <script defer src="/assets/site.js?v=ea2e26455108"></script>
   <script defer src="/assets/home.js?v=4225a1094d69"></script>
@@ -307,6 +307,24 @@
                   <a class="tin-doi" href="https://doi.org/10.5281/zenodo.25643817">DOI <span>10.5281/zenodo.25643817</span> <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
+              <div class="tin-symmetry">
+                <p><a href="/projects/tin-beyond-the-quarter-disk/#symmetric">TIN optimality under symmetry</a> · Power <math><mrow><mi>P</mi><mo>&gt;</mo><mn>0</mn></mrow></math> per user, cross-gain magnitude <span class="math-inline"><math><mrow><mi>g</mi></mrow></math>,</span> <span class="math-inline"><math><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>g</mi><mn>2</mn></msup><mi>P</mi></mrow></math>.</span></p>
+                <dl class="tin-tests" aria-label="Conditions for TIN sum optimality and the weak-interference limit">
+                  <div>
+                    <dt>Necessary</dt>
+                    <dd><math class="math-display"><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mi>g</mi><mo>+</mo><msup><mi>g</mi><mn>3</mn></msup><mi>P</mi><mo>&lt;</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></dd>
+                  </div>
+                  <div>
+                    <dt>Sufficient</dt>
+                    <dd><span><math class="math-display"><mrow><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo><mspace width="0.167em" /><mi>log</mi><mrow><mo stretchy="true" fence="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>B</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">)</mo></mrow></mrow></math></span> <span><math class="math-display"><mrow><mo>≥</mo><mn>2</mn><mi>B</mi><mspace width="0.167em" /><mi>log</mi><mspace width="0.167em" /><mi>B</mi><mo>−</mo><mi>B</mi><mo>+</mo><mn>1</mn></mrow></math></span></dd>
+                  </div>
+                  <div class="tin-leading">
+                    <dt>Weak interference</dt>
+                    <dd><span><math class="math-display"><mrow><munder><mo>lim</mo><mrow><mi>g</mi><mo>↓</mo><mn>0</mn></mrow></munder><mspace width="0.167em" /><msup><mi>g</mi><mn>3</mn></msup><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></math></span> <span><math class="math-display"><mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>g</mi><mo>↓</mo><mn>0</mn></mrow></munder><mspace width="0.167em" /><msup><mi>g</mi><mn>3</mn></msup><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt></mrow></math></span></dd>
+                  </div>
+                </dl>
+                <p>The logarithmic condition implies <math><mrow><msub><mi>C</mi><mrow><mi>Σ</mi></mrow></msub><mo>=</mo><mi>log</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>P</mi><mo lspace="0.05em" rspace="0.05em">/</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></math> nats per channel use. Its power threshold <math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub></mrow></math> and the true TIN threshold <math><mrow><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub></mrow></math> are both asymptotic to <span class="math-inline"><math><mrow><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo lspace="0.05em" rspace="0.05em">/</mo><msup><mi>g</mi><mn>3</mn></msup></mrow></math>.</span></p>
+              </div>
               <div class="tin-note-body">
                 <div class="tin-classification">
                   <p class="tin-domain">Fix the cross-gain signs. The proposed classification applies to reduced pairs with <math><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <span class="math-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>&gt;</mo><mn>1</mn></mrow></math>.</span></p>
@@ -387,10 +405,9 @@
               </g>
             </svg></div>
               <div class="tin-note-facts">
-                <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if <span class="math-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>,</span> including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
-                <p><a href="/projects/tin-beyond-the-quarter-disk/#symmetric">Symmetric channels</a> · As the cross-gain magnitude <math><mrow><mi>g</mi></mrow></math> tends to zero, the logarithmic test matches the TIN power threshold to first order, <span class="math-inline"><math><mrow><msub><mi>P</mi><mrow><mi>log</mi></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msub><mi>P</mi><mrow><mo>⋆</mo></mrow></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∼</mo><msqrt class="math-root"><mrow><mspace height="0.65em" /><mi>e</mi><mspace width="0.06em" /></mrow></msqrt><mo lspace="0.05em" rspace="0.05em">/</mo><msup><mi>g</mi><mn>3</mn></msup></mrow></math>.</span></p>
-                <p><a href="/projects/tin-beyond-the-quarter-disk/#weights">Unequal gains</a> · An exact test for the two weighted entropy comparisons gives a sufficient condition for TIN optimality.</p>
-                <p><a href="/projects/tin-beyond-the-quarter-disk/#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math> and <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math>,</span> where every two-level choice fails.</p>
+                <p>TIN is optimal on <strong>every</strong> compatible channel if and only if <span class="math-inline"><math><mrow><msubsup><mi>u</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>.</span> <strong>None</strong> includes the stepped boundary and each axis beyond its unit intercept.</p>
+                <p><a href="/projects/tin-beyond-the-quarter-disk/#weights">Unequal gains</a> · A closed-form test determines when two weighted entropy comparisons certify TIN optimality.</p>
+                <p><a href="/projects/tin-beyond-the-quarter-disk/#mixtures">Beyond two levels</a> · Path mixtures certify TIN optimality at <math><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>,</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0.5813</mn><mo stretchy="false">)</mo></mrow></math> and <span class="math-inline"><math><mrow><mo stretchy="false">(</mo><mn>10</mn><mo>,</mo><mn>0.3821</mn><mo stretchy="false">)</mo></mrow></math>,</span> where the optimized two-level test fails.</p>
               </div>
               <div class="tin-note-end">
                 <p>The curators have not verified these extensions or proofs. <a href="/projects/tin-beyond-the-quarter-disk/#lean">What Lean checked</a></p>
