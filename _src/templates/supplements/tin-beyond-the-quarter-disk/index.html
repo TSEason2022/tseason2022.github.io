@@ -28,15 +28,15 @@
       <div>
         <div class="tin-kicker">
           <span class="tin-tag">AI-assisted material</span>
-          <span>Supplement to <a href="https://arxiv.org/abs/2612.33640">arXiv:2612.33640</a></span>
+          <span>Supplement to <a href="https://arxiv.org/abs/2612.33640v2">arXiv:2612.33640v2</a></span>
         </div>
         <h1>TIN beyond the quarter disk</h1>
         <p class="tin-question">When can treating interference as noise (TIN) achieve sum capacity outside the universal quarter disk?</p>
         @CASES@
         <p class="tin-credit">Curated by Shuo Tan and Syed A. Jafar</p>
         <div class="tin-links" role="group" aria-label="Project files">
-          <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/Tan-Jafar-Beyond-the-Quarter-Disk.pdf">Supplemental PDF <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/TIN-Lean.zip">Lean 4 ZIP <span aria-hidden="true">↓</span></a>
+          <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.2/Tan-Jafar-Beyond-the-Quarter-Disk.pdf">Supplemental PDF <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.2/TIN-Lean.zip">Lean 4 ZIP <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel">GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <p class="tin-status"><strong>The curators have not verified the proposed extensions, proof strategies or derivations.</strong> <a href="#lean">What Lean checked</a></p>
@@ -81,7 +81,7 @@
         <div><dt>None</dt><dd>For positive coordinates, exclusion is equivalent to \(\min(u_1,u_2)\ge 1\) and \(\max(u_1,u_2)\ge\sqrt{e}\). The hatched region includes its stepped boundary. On either axis, TIN is optimal on every compatible channel up to and including the unit intercept. Beyond it, TIN is optimal on none.</dd></div>
       </dl>
       <p><strong>What the classification leaves open.</strong> The two <a href="#weights">weighted entropy comparisons</a> recover both region boundaries when their coefficients may depend on the channel. Even so, they can miss individual channels where TIN is optimal.</p>
-      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/docs/Results.md">Full statements and hypotheses ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L25-L41">Theorem 1 and the axis cases in Lean ↗</a></div>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/docs/Results.md">Full statements and hypotheses ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L25-L41">Theorem 1 and the axis cases in Lean ↗</a></div>
     </section>
     <section id="example" aria-labelledby="example-title">
       <p class="tin-label">A worked example</p>
@@ -99,7 +99,7 @@
           <p>TIN achieves \(\log\,21\). The proposed logarithmic test gives a matching upper bound for this channel.</p>
         </div>
       </div>
-      <a class="tin-ref" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Opening.lean#L121-L155">Both examples in Lean ↗</a>
+      <a class="tin-ref" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Opening.lean#L121-L155">Both examples in Lean ↗</a>
     </section>
 
     <section id="symmetric" aria-labelledby="symmetric-title">
@@ -116,15 +116,15 @@
       <details>
         <summary>How much does the two-level test improve the threshold?</summary>
         <p>For \(0<g<1/\sqrt{2}\), the optimized two-level test certifies a strictly larger power than the logarithmic test if and only if \(g<g_c\), where \(0.4177404<g_c<0.4177405\). For \(g_c\le g<1/\sqrt{2}\), the two thresholds coincide.</p>
-        <p>Let \(P_{\mathrm{two}}\) denote the optimized two-level threshold. The increase in certified power as \(g\downarrow 0\) satisfies \(g^2(P_{\mathrm{two}}-P_{\log})\to 1/2\). <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/TransitionAxes.lean#L270-L291">Proposition 3 in Lean ↗</a></p>
+        <p>Let \(P_{\mathrm{two}}\) denote the optimized two-level threshold. The increase in certified power as \(g\downarrow 0\) satisfies \(g^2(P_{\mathrm{two}}-P_{\log})\to 1/2\). <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/TransitionAxes.lean#L270-L291">Proposition 3 in Lean ↗</a></p>
       </details>
-      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L43-L51">Theorem 2 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L91-L94">Threshold ratio ↗</a></div>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L43-L51">Theorem 2 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L91-L94">Threshold ratio ↗</a></div>
     </section>
     <section id="weights" aria-labelledby="weights-title">
       <p class="tin-label">Theorem 3 · Necessary and sufficient for the comparisons</p>
       <h2 id="weights-title">An exact test for weighted entropy comparisons</h2>
       <p>With nonzero cross gains, the users may have different powers and gains. The test determines whether a single set of coefficients makes both entropy comparisons hold at every block length for every pair of independent, centered, full-power input blocks. <strong>Passing certifies TIN optimality. Failure leaves it open.</strong> In the symmetric case the test reduces to the logarithmic inequality above.</p>
-      <p>Diagonal Gaussian input blocks already impose all the necessary restrictions on the coefficients. A <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/LemmaOne.lean#L271-L286">sharp relative entropy inequality</a> extends sufficiency to general input blocks.</p>
+      <p>Diagonal Gaussian input blocks already impose all the necessary restrictions on the coefficients. A <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/LemmaOne.lean#L271-L286">sharp relative entropy inequality</a> extends sufficiency to general input blocks.</p>
       <details>
         <summary>Which two inequalities must hold?</summary>
         <p>Take independent, centered length-\(n\) inputs with \(\mathbb{E}\Vert X_i\Vert^2=nP_i\). Let \(Z_i\) be independent standard Gaussian noise vectors, independent of the inputs. Set \(V_i=h_{ij}X_j+Z_i\) and \(Y_i=X_i+V_i\). Write \(\gamma_v=\mathcal{N}(0,v I_n)\) and \(S_i=P_i+B_i\).</p>
@@ -143,7 +143,7 @@
         <div class="tin-eq"><span>\[\varphi(z_2p_1/\bar{r}_2)+\varphi(z_1p_1)\le\varphi(p_1).\]</span></div>
         <p>The coefficients exist if and only if all three steps pass.</p>
       </details>
-      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L53-L62">Theorem 3 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Weights.lean#L108-L115">Explicit test ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/SymmetricRows.lean#L15-L35">Symmetric reduction ↗</a></div>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L53-L62">Theorem 3 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Weights.lean#L108-L115">Explicit test ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/SymmetricRows.lean#L15-L35">Symmetric reduction ↗</a></div>
     </section>
     <section id="mixtures" aria-labelledby="mixtures-title">
       <p class="tin-label">Theorem 4 · Sufficient condition for TIN optimality</p>
@@ -155,7 +155,7 @@
         <summary>Corollary 1 · An explicit test for asymmetric channels</summary>
         <p>Choose <strong>one</strong> of the two displayed pairs as \((P_0,g_0)\) for both users. With \(q_i=h_{ji}^2\), TIN is optimal if both inequalities hold for each user.</p>
         <div class="tin-eq"><span>\[q_iP_i\le P_0g_0^2,\]</span><span>\[\frac{q_i B_i}{B_j}\le g_0^2.\]</span></div>
-        <p>This test also allows zero cross gains. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/MatrixBoxes.lean#L370-L385">Asymmetric regions in Lean ↗</a></p>
+        <p>This test also allows zero cross gains. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/MatrixBoxes.lean#L370-L385">Asymmetric regions in Lean ↗</a></p>
       </details>
       <details>
         <summary>When does the mixture test reduce to a linear program?</summary>
@@ -165,21 +165,21 @@
         <div class="tin-eq"><span>\[\sum_{i,\ell}\alpha_{i\ell} K_{ir}^{(\ell)}([\tau,1))\ge 0.\]</span></div>
         <p>For a fixed list with finitely many constant-density pieces and atoms, it suffices to check the right limit at zero and both the inclusive value and the right limit at each interior breakpoint. The resulting linear program decides exactly whether this list admits such weights.</p>
       </details>
-      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L64-L81">Theorem 4 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Rectangles.lean#L112-L163">Strict improvement ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/docs/Certificates.md">Finite certificates ↗</a></div>
+      <div class="tin-sources"><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L64-L81">Theorem 4 in Lean ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Rectangles.lean#L112-L163">Strict improvement ↗</a><a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/docs/Certificates.md">Finite certificates ↗</a></div>
     </section>
     <section id="lean" aria-labelledby="lean-title">
-      <p class="tin-label">Verification · v1.0.1</p>
+      <p class="tin-label">Verification · v1.0.2</p>
       <h2 id="lean-title">What Lean 4 checked</h2>
-      <p>Lean 4 checked the proofs of the <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/TIN/Theorems.lean#L25-L81">formal statements labeled Theorems 1–4</a> under the definitions and assumptions encoded in the companion files. The correspondence between these statements and the intended claims still requires independent review.</p>
+      <p>Lean 4 checked the proofs of the <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/TIN/Theorems.lean#L25-L81">formal statements labeled Theorems 1–4</a> under the definitions and assumptions encoded in the companion files. The correspondence between these statements and the intended claims still requires independent review.</p>
       <div class="tin-links" role="group" aria-label="Lean 4 package and guides">
-        <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.1/TIN-Lean.zip">Download ZIP · 2.56 MB <span aria-hidden="true">↓</span></a>
-        <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/lean/docs/Reproduce.md">How to run the checks <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/docs/Verification.md#supplemental-material">Verification guide <span aria-hidden="true">↗</span></a>
+        <a class="tin-main" href="https://github.com/TSEason2022/tin-gaussian-interference-channel/releases/download/v1.0.2/TIN-Lean.zip">Download ZIP · 2.56 MB <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/lean/docs/Reproduce.md">How to run the checks <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/docs/Verification.md#supplemental-material">Verification guide <span aria-hidden="true">↗</span></a>
       </div>
       <p class="tin-small">Lean 4.36.0 · Unzip the package and open <code>index.html</code> for the interactive diagram or <code>evidence/Index.html</code> for the offline theorem index.</p>
       <details open>
         <summary>Provenance and disclaimer</summary>
-        <p>The authors established the universal quarter-disk criterion for TIN optimality in the <a href="https://arxiv.org/abs/2612.33640">original preprint</a>. They curated this AI-assisted supplement from a series of guided exchanges with GPT-6.2 and GPT-6.3 Astra.</p>
+        <p>The authors established the universal quarter-disk criterion for TIN optimality in the <a href="https://arxiv.org/abs/2612.33640v2">original preprint</a>. They curated this AI-assisted supplement from a series of guided exchanges with GPT-6.2 and GPT-6.3 Astra.</p>
         <p>The curators have not verified the extensions, proof strategies or derivations proposed by the models. The arguments may omit assumptions, overlook boundary cases or contain logical or algebraic errors. References and citations have not been independently checked. Please verify all claims and sources before relying on them.</p>
       </details>
     </section>
@@ -190,7 +190,7 @@
         <div><h3>AI-assisted supplement · 26 pages</h3><a href="https://doi.org/10.5281/zenodo.25643817">10.5281/zenodo.25643817 ↗</a></div>
         <div><h3>Lean 4 software archive</h3><a href="https://doi.org/10.5281/zenodo.25643783">10.5281/zenodo.25643783 ↗</a></div>
       </div>
-      <p class="tin-small">The PDF and its figures remain under copyright. All rights reserved. The original software is licensed under MIT and the project documentation and diagrams under CC BY 4.0. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.1/LICENSE.md">License details</a></p>
+      <p class="tin-small">The PDF and its figures remain under copyright. All rights reserved. The original software is licensed under MIT and the project documentation and diagrams under CC BY 4.0. <a href="https://github.com/TSEason2022/tin-gaussian-interference-channel/blob/v1.0.2/LICENSE.md">License details</a></p>
     </section>
   </main>
   <footer class="footer">

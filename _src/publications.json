@@ -124,35 +124,37 @@
       "Syed A. Jafar"
     ],
     "date": "2026-12-20",
+    "updated": "2026-12-29",
+    "display_revision": true,
     "role": "First Author",
-    "source": "arXiv:2612.33640v1",
+    "source": "arXiv:2612.33640v2",
     "question": "In 2009, three teams stopped at the same triangle. Was that the limit?",
     "answer": "17 years later, we prove the exact region is a quarter disk.",
     "summary": "With independent full-power Gaussian codebooks, treating interference as noise achieves sum capacity on <em>every</em> channel with a given pair <span class=\"parameter\">\\((u_1,u_2)\\)</span> if and only if <strong class=\"parameter\">\\(u_1^2+u_2^2\\le 1\\)</strong>.",
     "resources": [
       [
         "arXiv",
-        "https://arxiv.org/abs/2612.33640",
+        "https://arxiv.org/abs/2612.33640v2",
         "Abstract and version history."
       ],
       [
         "PDF",
-        "https://arxiv.org/pdf/2612.33640",
+        "https://arxiv.org/pdf/2612.33640v2",
         "Full paper with the converse and necessity proofs."
       ],
       [
         "The regions in pictures",
-        "https://arxiv.org/pdf/2612.33640#page=2",
+        "https://arxiv.org/pdf/2612.33640v2#page=2",
         "Figures 1 and 2 compare the conditions in reduced and symmetric channel parameters."
       ],
       [
         "Theorems 1 and 2",
-        "https://arxiv.org/pdf/2612.33640#page=3",
+        "https://arxiv.org/pdf/2612.33640v2#page=3",
         "The universal region and a broader sufficient condition for individual channels."
       ],
       [
         "Time division outside the disk",
-        "https://arxiv.org/pdf/2612.33640#page=12",
+        "https://arxiv.org/pdf/2612.33640v2#page=14",
         "Appendix B constructs a counterexample for each point outside the quarter disk."
       ]
     ],
@@ -161,7 +163,7 @@
       "PDF"
     ],
     "supplement": "tin-beyond-the-quarter-disk",
-    "arxiv": "2612.33640",
+    "arxiv": "2612.33640v2",
     "category": "cs.IT",
     "author_note": "Electrical Engineering & Computer Science · UC Irvine",
     "intro": "<a href=\"https://doi.org/10.1109/TIT.2008.2009793\">Shang, Kramer &amp; Chen</a>, <a href=\"https://doi.org/10.1109/TIT.2008.2009807\">Motahari &amp; Khandani</a>, and <a href=\"https://doi.org/10.1109/TIT.2009.2021380\">Annapureddy &amp; Veeravalli</a> independently proved that treating interference as noise achieves sum capacity whenever <strong class=\"parameter\">\\(u_1+u_2\\le 1\\)</strong>."

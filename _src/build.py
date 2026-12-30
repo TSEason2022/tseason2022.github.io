@@ -79,9 +79,15 @@ def bibtex(p):
     return "@" + kind + "{" + p["key"] + ",\n" + fields + "\n}"
 
 
+def visible_date(p):
+    # A revision can be highlighted without changing the initial publication date.
+    return p["updated"] if p.get("display_revision") else p["date"]
+
+
 def display_date(p):
-    day = date.fromisoformat(p["date"])
-    return f"{day:%B} {day.day}, {day.year}"
+    day = date.fromisoformat(visible_date(p))
+    prefix = "Revised " if p.get("display_revision") else ""
+    return f"{prefix}{day:%B} {day.day}, {day.year}"
 
 
 def source(p):
@@ -135,12 +141,12 @@ def supplement(p, template, **fields):
 def card(p, newest):
     url = {name: escape(link) for name, link, _ in p["resources"]}
     venue = source(p)
-    if newest:
+    if newest and not p.get("display_revision"):
         venue += " · New preprint"
     if p["kind"] == "patent":
         venue += " · Granted"
     meta = (f'<a href="{next(iter(url.values()))}">{venue}</a>'
-            f'<time datetime="{p["date"]}">{display_date(p)}</time>'
+            f'<time datetime="{visible_date(p)}">{display_date(p)}</time>'
             f'<span class="role">{escape(p["role"])}</span>')
     doi = p.get("doi")
     doi_line = f'<p class="doi"><a href="https://doi.org/{doi}">doi.org/{doi}</a></p>' if doi else ""
