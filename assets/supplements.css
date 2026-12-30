@@ -96,21 +96,61 @@
   line-height: 1.7;
 }
 .tin-note-body, .tin-note-end { min-width: 0; }
+.tin-note-head { grid-column: 1/-1; min-width: 0; }
 .tin-note p { margin: 0; text-wrap: pretty; }
 .tin-note strong { color: var(--earth); font-weight: 650; }
-.tin-note-body :is(h2, h3, h4) {
-  margin: 12px 0 8px;
+.tin-note-head :is(h2, h3, h4) {
+  margin: 11px 0 6px;
+  text-wrap: balance;
   font-size: 20px;
   line-height: 1.35;
   font-weight: 650;
   letter-spacing: -.02em;
 }
-.tin-note-body a {
+.tin-note-head :is(h2, h3, h4) a {
+  display: block;
+  width: fit-content;
   color: var(--earth);
   text-decoration: none;
   text-underline-offset: 4px;
 }
-.tin-note-body a:hover { color: var(--clay); text-decoration: underline; }
+.tin-note-head :is(h2, h3, h4) a:hover { color: var(--clay); text-decoration: underline; }
+.tin-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  font: 550 13px/1.5 var(--sans);
+}
+.tin-record a { display: inline-flex; align-items: center; min-height: 28px; }
+/* Official borderless wordmark from https://about.zenodo.org/static/img/logos/zenodo-black.svg */
+.tin-archive img { display: block; width: 56px; height: auto; opacity: .73; }
+.tin-archive:hover img { opacity: 1; }
+.tin-record .tin-doi { gap: 5px; color: var(--sepia); text-decoration: none; }
+.tin-doi::before {
+  content: "";
+  height: 1.1em;
+  margin-right: 5px;
+  border-left: 1px solid #d6ac95;
+}
+.tin-doi span:first-child {
+  color: var(--clay);
+  text-decoration: underline;
+  text-decoration-color: #d6ac95;
+  text-underline-offset: 3px;
+}
+.tin-doi:hover span:first-child { text-decoration-color: currentColor; }
+@container tin-note (max-width: 300px) {
+  .tin-record { column-gap: 7px; font-size: 12px; }
+  .tin-archive img { width: 50px; }
+  .tin-doi::before { margin-right: 2px; }
+}
+@container tin-note (max-width: 270px) {
+  .tin-record { column-gap: 5px; }
+  .tin-archive img { width: 42px; }
+  .tin-record .tin-doi { gap: 4px; }
+  .tin-doi::before, .tin-doi [aria-hidden] { display: none; }
+}
 .tin-note-body { grid-column: 1/-1; }
 .tin-note-plot {
   grid-column: 1/-1;
@@ -119,7 +159,6 @@
 }
 .tin-region-names { font-family: var(--sans); }
 .tin-note-plot .tin-region-names { font-size: 20px; }
-.tin-note-body :is(h2,h3,h4) a { display: block; width: fit-content; }
 .tin-note-end {
   grid-column: 1 / -1;
   padding-top: 14px;
@@ -198,7 +237,7 @@
   }
 }
 @container tin-note (max-width: 465px) {
-  .tin-note-body :is(h2, h3, h4) { font-size: 18px; }
+  .tin-note-head :is(h2, h3, h4) { font-size: 18px; }
   .tin-note .tin-links a { flex: 1 1 auto; padding-inline: 9px; }
   .tin-note .tin-links .tin-main { flex-basis: 100%; }
 }
