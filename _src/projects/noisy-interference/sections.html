@@ -51,7 +51,7 @@
     <details>
       <summary>How do we prove the two directions?</summary>
       <p>One transmitter’s signal carries information at its own receiver and creates interference at the other. We compare the entropy changes at the two receivers when we move away from Gaussian signaling. A sequence of rotations in a higher-dimensional space makes the intermediate terms cancel. The resulting sum-rate bound matches TIN throughout the quarter disk.</p>
-      <p>For the other direction, we keep the reduced pair fixed and choose powers and gains for which time division beats TIN. A single such channel rules out a universal guarantee at that point. See <a href="https://arxiv.org/pdf/2612.33640#page=3">Section III</a> and <a href="https://arxiv.org/pdf/2612.33640#page=12">Appendix B</a>.</p>
+      <p>For the other direction, we keep the reduced pair fixed and choose powers and gains for which time division beats TIN. A single such channel rules out a universal guarantee at that point. See <a href="https://arxiv.org/pdf/2612.33640v2#page=4">Section III</a> and <a href="https://arxiv.org/pdf/2612.33640v2#page=14">Appendix B</a>.</p>
     </details>
   </div>
 </section>
@@ -66,13 +66,13 @@
   <div class="section-body">
     <div class="columns">
       <article class="channel">
-        <span class="label">Channel A · Appendix B, Eq. (81)</span>
+        <span class="label">Channel A · Appendix B, Eq. (95)</span>
         <h3>Time division beats TIN</h3>
         <div class="params"><span class="math">\(\left|h\right|=2/3\)</span><span class="math">\(P=9/20\)</span><span class="math">\(B=6/5\)</span></div>
         <p>Each user transmits alone for half the time at twice its usual power. This gives a strictly higher sum rate than treating interference as noise.</p>
       </article>
       <article class="channel">
-        <span class="label">Channel B · Theorem 2, Eq. (9)</span>
+        <span class="label">Channel B · Theorem 2, Eq. (10)</span>
         <h3>TIN achieves sum capacity</h3>
         <div class="params"><span class="math">\(\left|h\right|=2/5\)</span><span class="math">\(P=25/4\)</span><span class="math">\(B=2\)</span></div>
         <p>Both users transmit at full power at the same time. Each receiver decodes only its own message. No strategy can improve their sum rate.</p>
