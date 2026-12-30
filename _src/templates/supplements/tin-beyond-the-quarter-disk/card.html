@@ -12,15 +12,32 @@
       <a class="tin-doi" href="https://doi.org/10.5281/zenodo.25643817">DOI <span>10.5281/zenodo.25643817</span> <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <div class="tin-symmetry">
+    <p><a href="@PATH@#symmetric">TIN optimality under symmetry</a> · Power \(P>0\) per user, cross-gain magnitude \(g\), \(B=1+g^2P\).</p>
+    <dl class="tin-tests" aria-label="Conditions for TIN sum optimality and the weak-interference limit">
+      <div>
+        <dt>Necessary</dt>
+        <dd>\[u_1=u_2=g+g^3P<\sqrt{e}\]</dd>
+      </div>
+      <div>
+        <dt>Sufficient</dt>
+        <dd><span>\[g^2(P+B)\,\log\left(1+\frac{P}{B}\right)\]</span> <span>\[\ge 2B\,\log\,B-B+1\]</span></dd>
+      </div>
+      <div class="tin-leading">
+        <dt>Weak interference</dt>
+        <dd><span>\[\lim\limits_{g\downarrow 0}\,g^3P_{\log}(g)\]</span> <span>\[=\lim\limits_{g\downarrow 0}\,g^3P_{\star}(g)=\sqrt{e}\]</span></dd>
+      </div>
+    </dl>
+    <p>The logarithmic condition implies \(C_{\Sigma}=\log(1+P/B)\) nats per channel use. Its power threshold \(P_{\log}\) and the true TIN threshold \(P_{\star}\) are both asymptotic to \(\sqrt{e}/g^3\).</p>
+  </div>
   <div class="tin-note-body">
     @CASES@
   </div>
   <div class="tin-note-plot">@REGIONS@</div>
   <div class="tin-note-facts">
-    <p>TIN is optimal on all compatible channels (<strong>Every</strong>) if and only if \(u_1^2+u_2^2\le 1\), including the arc. The stepped boundary and the part of each axis beyond its unit intercept belong to <strong>None</strong>.</p>
-    <p><a href="@PATH@#symmetric">Symmetric channels</a> · As the cross-gain magnitude \(g\) tends to zero, the logarithmic test matches the TIN power threshold to first order, \(P_{\log}(g)\sim P_{\star}(g)\sim\sqrt{e}/g^3\).</p>
-    <p><a href="@PATH@#weights">Unequal gains</a> · An exact test for the two weighted entropy comparisons gives a sufficient condition for TIN optimality.</p>
-    <p><a href="@PATH@#mixtures">Beyond the two-level test</a> · Mixtures certify TIN optimality at the symmetric points \((P,g)=(1,0.5813)\) and \((10,0.3821)\), where every two-level choice fails.</p>
+    <p>TIN is optimal on <strong>every</strong> compatible channel if and only if \(u_1^2+u_2^2\le 1\). <strong>None</strong> includes the stepped boundary and each axis beyond its unit intercept.</p>
+    <p><a href="@PATH@#weights">Unequal gains</a> · A closed-form test determines when two weighted entropy comparisons certify TIN optimality.</p>
+    <p><a href="@PATH@#mixtures">Beyond two levels</a> · Path mixtures certify TIN optimality at \((P,g)=(1,0.5813)\) and \((10,0.3821)\), where the optimized two-level test fails.</p>
   </div>
   <div class="tin-note-end">
     <p>The curators have not verified these extensions or proofs. <a href="@PATH@#lean">What Lean checked</a></p>
